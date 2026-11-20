@@ -7,7 +7,7 @@ export type FontId = (typeof FONTS)[number]
 
 // CSS family per choice. Magey Huseynu, Faruma, MV Waheed and MV Faseyha are not shipped with the
 // site (their licences do not say they may be): they show where the computer has them installed,
-// through the local() faces in index.css, and fall back to Noto Sans Thaana elsewhere.
+// through the local() faces in index.css, and fall back to Dhanbumaa elsewhere.
 const FAMILY: Record<FontId, string> = {
   dhanbumaa: '"Dhanbumaa"',
   bodu: '"MV Bodu"',
@@ -27,8 +27,10 @@ export type Theme = (typeof THEMES)[number]
 export const ACCENTS = { red: ['#a3271f', '#e0574c'], sea: ['#1c5a96', '#6aa8ea'], lagoon: ['#0f6b6b', '#4cc0bd'], palm: ['#2f6b1f', '#7cc56a'] } as const
 export type Accent = keyof typeof ACCENTS
 
-export interface Look { text: FontId; head: FontId; theme: Theme; accent: Accent }
-export const DEFAULT_LOOK: Look = { text: 'dhanbumaa', head: 'bodu', theme: 'auto', accent: 'red' }
+// text: the interface (buttons, tabs, labels); word: the words themselves (lexicon, word bank, app
+// labels); head: headings.
+export interface Look { text: FontId; word: FontId; head: FontId; theme: Theme; accent: Accent }
+export const DEFAULT_LOOK: Look = { text: 'magey', word: 'dhanbumaa', head: 'bodu', theme: 'auto', accent: 'red' }
 
 const KEY = 'corpus.look'
 
@@ -38,6 +40,7 @@ export function loadLook(): Look {
     const pick = <T extends string>(v: unknown, ok: readonly T[], d: T): T => (ok.includes(v as T) ? (v as T) : d)
     return {
       text: pick(raw.text, FONTS, DEFAULT_LOOK.text),
+      word: pick(raw.word, FONTS, DEFAULT_LOOK.word),
       head: pick(raw.head, FONTS, DEFAULT_LOOK.head),
       theme: pick(raw.theme, THEMES, DEFAULT_LOOK.theme),
       accent: pick(raw.accent, Object.keys(ACCENTS) as Accent[], DEFAULT_LOOK.accent),
@@ -56,8 +59,11 @@ const darkQuery = () => (typeof matchMedia === 'function' ? matchMedia('(prefers
 export function applyLook(look: Look) {
   const root = document.documentElement
   const s = root.style
-  s.setProperty('--font-dv', `${FAMILY[look.text]}, "Noto Sans Thaana", var(--font-ui)`)
-  s.setProperty('--font-dv-head', `${FAMILY[look.head]}, "Noto Sans Thaana", var(--font-ui)`)
+  // A face the computer lacks (the local ones) falls back to Dhanbumaa, then Noto Sans Thaana.
+  const stack = (f: FontId) => `${FAMILY[f]}, "Dhanbumaa", "Noto Sans Thaana", var(--font-ui)`
+  s.setProperty('--font-dv', stack(look.text))
+  s.setProperty('--font-word', stack(look.word))
+  s.setProperty('--font-dv-head', stack(look.head))
   if (look.theme === 'auto') delete root.dataset.theme
   else root.dataset.theme = look.theme
   const dark = look.theme === 'dark' || (look.theme === 'auto' && !!darkQuery()?.matches)

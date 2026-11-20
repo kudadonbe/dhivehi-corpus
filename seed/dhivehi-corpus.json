@@ -663,8 +663,17 @@
     },
     {
       "key": "look.textFont",
-      "dv": "ލިޔުމުގެ ފޮންޓު",
-      "en": "Text font",
+      "dv": "ސައިޓުގެ ލިޔުމުގެ ފޮންޓު",
+      "en": "Interface font",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.wordFont",
+      "dv": "ބަސްތަކުގެ ފޮންޓު",
+      "en": "Words font",
       "group": "look",
       "where": [
         "src/ui/text.ts"
@@ -681,8 +690,8 @@
     },
     {
       "key": "look.localHint",
-      "dv": "* މި ފޮންޓު ފެންނާނީ މި ކޮމްޕިއުޓަރުގައި އެ ފޮންޓު އިންސްޓޯލްކޮށްފައިވާނަމަ. ނެތްނަމަ ނޮޓޯ ސޭންސް ތާނަ ފެންނާނެ. ހިޔާރުތައް ރައްކާވަނީ މި ބްރައުޒަރުގައި.",
-      "en": "* Shows only where the font is installed on this computer; elsewhere Noto Sans Thaana shows. Your choices are kept in this browser.",
+      "dv": "* މި ފޮންޓު ފެންނާނީ މި ކޮމްޕިއުޓަރުގައި އެ ފޮންޓު އިންސްޓޯލްކޮށްފައިވާނަމަ. ނެތްނަމަ ދަނބުމާ ފެންނާނެ. ހިޔާރުތައް ރައްކާވަނީ މި ބްރައުޒަރުގައި.",
+      "en": "* Shows only where the font is installed on this computer; elsewhere Dhanbumaa shows. Your choices are kept in this browser.",
       "group": "look",
       "where": [
         "src/ui/text.ts"
@@ -701,6 +710,15 @@
       "key": "look.sampleText",
       "dv": "ބަހަކީ ޤައުމެއްގެ ރޫޙެވެ. ކޮންމެ ބަހެއް ރަނގަޅަށް ލިޔުމަކީ އަހަރެމެންގެ ޒިންމާއެކެވެ.",
       "en": "A language is the soul of a nation. Writing every word correctly is our duty.",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.sampleWords",
+      "dv": "ބަސް · ދިވެހިރާއްޖެ · ޤާނޫނު",
+      "en": "word · Maldives · law (in the words font)",
       "group": "look",
       "where": [
         "src/ui/text.ts"
