@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { LogoMark, LogoName } from './components/Logo'
 import { useAuth } from './auth'
 import { configured } from './firebase'
 import { Apps } from './components/Apps'
@@ -24,9 +25,9 @@ export default function App() {
     <div className="shell">
       <header className="top">
         <div className="brand">
-          <span className="mark" aria-hidden="true">ބަސް</span>
+          <span className="mark" aria-hidden="true"><LogoMark /></span>
           <div>
-            <h1>{t('app.title')}</h1>
+            <h1><LogoName /><span className="sr">{t('app.title')}</span></h1>
             <p className="tag">{t('app.tagline')}</p>
           </div>
         </div>

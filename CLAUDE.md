@@ -58,6 +58,9 @@ English content) goes in `<bdi dir="ltr">`, or `dir="auto"` on inputs.
 `firestore.rules` is edited directly. `scripts/build-rules.py` (+ `rules-head/tail.txt`) only
 records how the lexicon section was lifted from TaxiQ; do not re-run it.
 
+`scripts/logo.py` draws the logo (`src/components/Logo.tsx`) as outlines from Easa Idhi Bold, a font
+the site may not ship; re-run it on a PC with the font only to change the logo's words.
+
 Scripts: `export-fc-eforms.py`, `export-madhoshi.py` and `export-fc-website.py` (shared code in
 `dvexport.py`) produce `seed/{app}.json` from a checkout of that app's repo (checked by
 `src/core/seed.test.ts`); they leave out other apps' copies (eForms specs), tests, and people's names;
