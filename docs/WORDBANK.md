@@ -1,12 +1,14 @@
 # Word bank
 
-The word bank collects every distinct Thaana word found on Dhivehi websites, so editors can review
-the words and correct misspellings. It is a review queue: a word in the bank is not verified and
+The word bank collects every **new, unique** Thaana word found on Dhivehi websites, so editors can
+review the words and correct misspellings. A word is kept once, when it is first found: a word
+already in the bank, or in the lexicon, is not collected again from any site. No counts, no repeated
+data. It is a review queue: a word in the bank is not verified and
 not part of the lexicon until an editor moves it into `corpusWords`.
 
 ```
  Dhivehi sites ──► scripts/crawl-words.ts ──► data/wordbank/bank.json ──► (next) Firestore import
-                   (robots.txt, 1.5 s/host)    words + counts only          + review screen ──► corpusWords
+                   (robots.txt, 1.5 s/host)    new words only               + review screen ──► corpusWords
 ```
 
 ## Running a crawl
@@ -14,16 +16,17 @@ not part of the lexicon until an editor moves it into `corpusWords`.
 ```sh
 pnpm crawl https://mihaaru.com/ --max-pages 200
 node scripts/crawl-words.ts <startUrl...> [--max-pages 200] [--max-fetches N] [--delay 1500]
-                            [--same-host | --all-hosts] [--out data/wordbank/bank.json]
+                            [--same-host | --all-hosts] [--out data/wordbank/bank.json] [--known words.txt]
 ```
 
 | Option | |
 |---|---|
-| `--max-pages` | New pages to count (default 200). |
-| `--max-fetches` | Requests in all, counted pages included (default 4 × `--max-pages`). |
+| `--max-pages` | New pages to read (default 200). |
+| `--max-fetches` | Requests in all, read pages included (default 4 × `--max-pages`). |
 | `--delay` | Milliseconds between two requests to one host (default 1500); a longer robots.txt `Crawl-delay` wins. |
 | `--same-host` | Stay on the start hosts, `www.` or not (the default). `--all-hosts` follows links anywhere: use with care. |
 | `--out` | The bank file (default `data/wordbank/bank.json`); the summary goes beside it as `<name>.summary.json`. |
+| `--known` | Words to pass over, never collected (the lexicon's words, say): a word bank, a JSON array of words, or one word a line. |
 
 Node 24 runs the TypeScript script directly (type stripping); the logic is in `src/core/words.ts`
 and `src/core/crawl.ts`, unit tested, and the script is type-checked by `pnpm build`.
@@ -31,20 +34,20 @@ and `src/core/crawl.ts`, unit tested, and the script is type-checked by `pnpm bu
 **Polite.** User agent `dhivehi-corpus-wordbank/0.1 (+https://github.com/kudadonbe/dhivehi-corpus)`,
 no email or personal details. robots.txt is read per host (the `dhivehi-corpus-wordbank` group, else
 `*`; Allow, Disallow with `*` and `$`, Crawl-delay; a 401/403 robots.txt means keep out). Pages with
-`<meta name="robots" content="noindex">` are not counted, `nofollow` links are not followed. Only
+`<meta name="robots" content="noindex">` are not read, `nofollow` links are not followed. Only
 http(s) and `text/html`; images, PDFs and other files are never fetched; 20 s timeout and 3 MB
 per page. Breadth first, each URL once.
 
-**Resumable.** An existing bank is loaded first. A page already counted (its URL hash is in
-`pages`) is fetched again only for its links and never counted twice. The bank is saved every 10
+**Resumable.** An existing bank is loaded first. A page already read (its URL hash is in
+`pages`) is fetched again only for its links and never read twice. The bank is saved every 10
 pages and at the end; Ctrl+C stops after the current page and saves.
 
 ## What is stored
 
-Only words and numbers: per word its count, pages, hostnames (at most 20), first and last crawl
-date, spelling issues and fold key; per page only the SHA-256 of its URL. No page text, no
+Only new words: per word the site and date it was first found, its spelling issues and fold key;
+per page only the SHA-256 of its URL. A word found again, on any site, changes nothing. No page text, no
 sentences, no addresses, no personal data: the source sites keep their copyright, the bank holds
-facts about word use. The format is in `data/wordbank/README.md`. The bank files are not committed.
+only the words. The format is in `data/wordbank/README.md`. The bank files are not committed.
 
 ## Words and checks (`src/core/words.ts`)
 
@@ -73,5 +76,5 @@ facts about word use. The format is in `data/wordbank/README.md`. The bank files
 ## Next
 
 Import the bank into Firestore (a review collection, every write with its history entry) and a
-review screen: words by issue and by fold group, most frequent first; an editor corrects a word or
+review screen: words by issue and by fold group; an editor corrects a word or
 moves it into `corpusWords`. Both need a rules change, reviewed with the project lead.

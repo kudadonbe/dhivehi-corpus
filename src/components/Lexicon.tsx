@@ -6,7 +6,7 @@ import {
   type Root, type RootData, type Sentence, type SentenceData, type Source, type SourceData,
   type Word, type WordData,
 } from '../core/corpus'
-import { groupByRoot, historyValue, wordSortKey } from '../core/lexicon'
+import { existingWord, groupByRoot, historyValue, wordSortKey } from '../core/lexicon'
 import {
   deleteForm, deleteRoot, deleteSentence, deleteSource, deleteWord, exportLexicon, saveForm, saveRoot, saveSentence, saveSource, saveWord,
   useAllForms, useForms, useHistory, useRoots, useSentences, useSources, useWords, verifyRoot, verifyWord,
@@ -375,7 +375,7 @@ function WordsTab({ id, open, openRoot, words, roots, sources, forms }: {
   if (id) {
     const word = id === 'new' ? null : words.find((w) => w.id === id)
     if (word === undefined) return <><BackButton onClick={() => open(null)} /><p className="empty">{t('lex.wordGone')}</p></>
-    return <WordEditor key={id} word={word} roots={roots} sources={sources} onClose={() => open(null)} onCreated={open} />
+    return <WordEditor key={id} word={word} words={words} roots={roots} sources={sources} onClose={() => open(null)} onCreated={open} onOpen={open} />
   }
   const shown = groups.reduce((n, g) => n + g.words.length, 0)
   return (
@@ -423,7 +423,7 @@ function WordsTab({ id, open, openRoot, words, roots, sources, forms }: {
   )
 }
 
-function WordEditor({ word, roots, sources, onClose, onCreated }: { word: Word | null; roots: Root[]; sources: Source[]; onClose: () => void; onCreated: (id: string) => void }) {
+function WordEditor({ word, words, roots, sources, onClose, onCreated, onOpen }: { word: Word | null; words: Word[]; roots: Root[]; sources: Source[]; onClose: () => void; onCreated: (id: string) => void; onOpen: (id: string) => void }) {
   const t = useT()
   const [d, setD] = useState<WordData>(() => (word ? pick(emptyWord(), word) : emptyWord()))
   const saver = useSaver()
@@ -432,6 +432,8 @@ function WordEditor({ word, roots, sources, onClose, onCreated }: { word: Word |
   const dirty = !word || !same(word, d)
   const set = (p: Partial<WordData>) => { setD({ ...d, ...p }); saver.reset() }
   const forms = useForms(word?.id ?? null)
+  // One entry per spelling: a word already in the lexicon is opened, never added again.
+  const twin = existingWord(words, d.thaana, word?.id ?? null)
   const plantish = d.category === 'medicine' || d.category === 'plant' || !!d.scientificName || !!d.partUsed
   return (
     <div className="editor-page">
@@ -460,7 +462,7 @@ function WordEditor({ word, roots, sources, onClose, onCreated }: { word: Word |
         <Field label={t(FIELD('notes'))} err={errs.notes}><Text multiline value={d.notes} max={LIMITS.notes} onChange={(v) => set({ notes: v })} /></Field>
         <SourcePicker value={d.sources} sources={sources} onChange={(v) => set({ sources: v })} />
         <SaveRow
-          state={saver.state} disabled={!isValid(errs) || !dirty}
+          state={saver.state} disabled={!isValid(errs) || !dirty || !!twin}
           onSave={() => saver.run(async () => {
             const id = await saveWord(d, word)
             if (!word) onCreated(id)
@@ -473,6 +475,7 @@ function WordEditor({ word, roots, sources, onClose, onCreated }: { word: Word |
             </>
           )}
         </SaveRow>
+        {twin && <p className="problem" role="alert">{t('lex.duplicate')} <button type="button" className="quiet" onClick={() => onOpen(twin.id)}>{t('lex.openExisting')}</button></p>}
         {word && dirty && <p className="hint">{t('lex.saveBeforeVerify')}</p>}
         {verifier.state === 'failed' && <p className="problem" role="alert">{t('common.notSavedRetry')}</p>}
       </div>

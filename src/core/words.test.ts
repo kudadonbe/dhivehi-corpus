@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import {
-  checkWord, emptyBank, extractWords, fold, MAX_SITES, MAX_WORD, mergePage, parseBank, sortBank, splitAkuru, splitSyllables, summarise, urlHash,
-  type PageWords, type WordBank,
+  checkWord, emptyBank, extractWords, fold, MAX_WORD, mergePage, parseBank, parseKnown, sortBank, splitAkuru, splitSyllables, summarise, urlHash,
+  type PageWords,
 } from './words'
 
 // Broken spellings built from code points, so the fault is plain to see.
@@ -135,52 +135,64 @@ describe('the bank', () => {
     expect(await urlHash(url)).toBe(createHash('sha256').update(url, 'utf8').digest('hex'))
   })
 
-  it('counts words, pages and sites, with issues and fold', () => {
+  it('keeps each new word once, with the site and date it was first read on', () => {
     const b = mergePage(emptyBank(), page('h1', ['ދިވެހި', 'ކޯޓު', 'ދިވެހި', 'ކޯޓ']))
     expect(b.pages).toEqual({ h1: '2026-11-18' })
-    expect(b.words['ދިވެހި']).toEqual({ count: 2, pages: 1, sites: ['example.mv'], firstSeen: '2026-11-18', lastSeen: '2026-11-18', issues: [], fold: 'ދިވެހި' })
+    expect(Object.keys(b.words)).toEqual(['ދިވެހި', 'ކޯޓު', 'ކޯޓ'])
+    expect(b.words['ދިވެހި']).toEqual({ site: 'example.mv', firstSeen: '2026-11-18', issues: [], fold: 'ދިވެހި' })
     expect(b.words['ކޯޓ'].issues).toEqual(['ends_bare'])
-    const c = mergePage(b, page('h2', ['ޤާނޫނު', 'ދިވެހި'], 'news.mv', '2026-11-20'))
-    expect(c.words['ދިވެހި']).toMatchObject({ count: 3, pages: 2, sites: ['example.mv', 'news.mv'], firstSeen: '2026-11-18', lastSeen: '2026-11-20' })
-    expect(c.words['ޤާނޫނު'].fold).toBe('ގާނޫނު')
   })
 
-  it('never counts a page twice', () => {
+  it('never collects a word again, from the same site or another', () => {
+    const b = mergePage(emptyBank(), page('h1', ['ދިވެހި']))
+    const c = mergePage(b, page('h2', ['ޤާނޫނު', 'ދިވެހި'], 'news.mv', '2026-11-20'))
+    expect(c.words['ދިވެހި']).toBe(b.words['ދިވެހި'])
+    expect(c.words['ޤާނޫނު']).toEqual({ site: 'news.mv', firstSeen: '2026-11-20', issues: [], fold: 'ގާނޫނު' })
+    expect(Object.keys(c.words)).toHaveLength(2)
+  })
+
+  it('passes over the known words (the lexicon’s, say)', () => {
+    const known = parseKnown('ދިވެހި\nކޯޓު\n')
+    const b = mergePage(emptyBank(), page('h1', ['ދިވެހި', 'ކޯޓު', 'ޤާނޫނު']), known)
+    expect(Object.keys(b.words)).toEqual(['ޤާނޫނު'])
+    expect(b.pages).toEqual({ h1: '2026-11-18' })
+  })
+
+  it('reads known words from a word bank, a JSON array or lines', () => {
+    const bank = mergePage(emptyBank(), page('h1', ['ދިވެހި']))
+    expect([...parseKnown(JSON.stringify(bank))]).toEqual(['ދިވެހި'])
+    expect([...parseKnown('["ކޯޓު", 3, "ދިވެހި"]')]).toEqual(['ކޯޓު', 'ދިވެހި'])
+    expect([...parseKnown('ކޯޓު\r\n\r\n ދިވެހި \n')]).toEqual(['ކޯޓު', 'ދިވެހި'])
+  })
+
+  it('never reads a page twice', () => {
     const b = mergePage(emptyBank(), page('h1', ['ދިވެހި']))
     const again = mergePage(b, page('h1', ['ދިވެހި', 'ކޯޓު'], 'example.mv', '2026-12-01'))
     expect(again).toBe(b)
-    expect(again.words['ދިވެހި'].count).toBe(1)
   })
 
   it('does not change the bank it is given', () => {
     const a = emptyBank()
     const b = mergePage(a, page('h1', ['ދިވެހި']))
-    mergePage(b, page('h2', ['ދިވެހި']))
+    mergePage(b, page('h2', ['ކޯޓު']))
     expect(a).toEqual(emptyBank())
-    expect(b.words['ދިވެހި'].count).toBe(1)
+    expect(Object.keys(b.words)).toEqual(['ދިވެހި'])
   })
 
-  it('is deterministic: the same pages in any order give the same sorted bank', () => {
-    const p1 = page('h1', ['ކޯޓު', 'ދިވެހި'], 'b.mv', '2026-11-18')
-    const p2 = page('h2', ['ދިވެހި', 'އަދާލަތު'], 'a.mv', '2026-11-19')
-    const x = sortBank(mergePage(mergePage(emptyBank(), p1), p2))
-    const y = sortBank(mergePage(mergePage(emptyBank(), p2), p1))
-    expect(JSON.stringify(x)).toBe(JSON.stringify(y))
+  it('sorts words in code-point order for stable files', () => {
+    const x = sortBank(mergePage(emptyBank(), page('h1', ['ކޯޓު', 'ދިވެހި', 'އަދާލަތު'])))
     expect(Object.keys(x.words)).toEqual([...Object.keys(x.words)].sort())
-    expect(x.words['ދިވެހި'].sites).toEqual(['a.mv', 'b.mv'])
   })
 
-  it('keeps at most MAX_SITES hostnames per word', () => {
-    let b: WordBank = emptyBank()
-    for (let i = 0; i < MAX_SITES + 5; i++) b = mergePage(b, page('h' + i, ['ދިވެހި'], 'site' + String(i).padStart(2, '0') + '.mv'))
-    expect(b.words['ދިވެހި'].sites).toHaveLength(MAX_SITES)
-    expect(b.words['ދިވެހި'].pages).toBe(MAX_SITES + 5)
+  it('takes in a wordbank-1 file, dropping the counts', () => {
+    const v1 = { format: 'dhivehi-corpus/wordbank-1', version: 1, pages: { h1: '2026-11-18' }, words: { 'ދިވެހި': { count: 9, pages: 3, sites: ['a.mv', 'b.mv'], firstSeen: '2026-11-17', lastSeen: '2026-11-19', issues: [], fold: 'ދިވެހި' } } }
+    expect(parseBank(JSON.stringify(v1))).toEqual({ format: 'dhivehi-corpus/wordbank-2', version: 2, pages: { h1: '2026-11-18' }, words: { 'ދިވެހި': { site: 'a.mv', firstSeen: '2026-11-17', issues: [], fold: 'ދިވެހި' } } })
   })
 
   it('summarises and round-trips through JSON', () => {
     const b = mergePage(emptyBank(), page('h1', ['ދިވެހި', 'ދިވެހި', 'ކޯޓ', 'ޤާނޫނު', 'ގާނޫނު']))
     expect(summarise(b)).toEqual({
-      format: 'dhivehi-corpus/wordbank-1', pages: 1, uniqueWords: 4, tokens: 5, withIssues: 1, folds: 3,
+      format: 'dhivehi-corpus/wordbank-2', pages: 1, uniqueWords: 4, withIssues: 1, folds: 3,
       issues: { orphan_sign: 0, double_sign: 0, bare_letter: 0, ends_bare: 1, arabic_mixed: 0, too_long: 0 },
     })
     expect(parseBank(JSON.stringify(b))).toEqual(b)

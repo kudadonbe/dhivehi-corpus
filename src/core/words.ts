@@ -1,4 +1,4 @@
-// The word bank: every distinct Thaana word read from Dhivehi web pages, with counts and spelling
+// The word bank: every distinct Thaana word read from Dhivehi web pages, each once, with spelling
 // checks, waiting for editors to review (docs/WORDBANK.md). Pure logic, no Firebase, no network.
 // Not the lexicon: a verified word moves into corpusWords through the editors.
 //
@@ -164,34 +164,41 @@ export function fold(word: string): string {
 
 /* ------------------------------------------------------------------ the bank */
 
-export const WORDBANK_FORMAT = 'dhivehi-corpus/wordbank-1'
-export const MAX_SITES = 20 // hostnames kept per word
+// Only new, unique words are kept (the owner, 2026-11-20): a word is stored once, when it is first
+// read, and never collected again, from that site or any other. No counts, no repeated data: a
+// word already in the bank, or in the known list (the lexicon's words, say), is passed over.
+export const WORDBANK_FORMAT = 'dhivehi-corpus/wordbank-2'
+const WORDBANK_V1 = 'dhivehi-corpus/wordbank-1'
 
 export interface BankWord {
-  count: number // times read, over all pages
-  pages: number // pages it was read on
-  sites: string[] // hostnames it was read on, sorted, at most MAX_SITES
-  firstSeen: string // ISO date (YYYY-MM-DD) of the first crawl that read it
-  lastSeen: string
+  site: string // hostname it was first read on
+  firstSeen: string // ISO date (YYYY-MM-DD) of the crawl that first read it
   issues: Issue[] // checkWord
   fold: string // fold
 }
 export interface WordBank {
   format: typeof WORDBANK_FORMAT
-  version: 1
-  pages: Record<string, string> // SHA-256 (hex) of each counted page URL → ISO date counted
+  version: 2
+  pages: Record<string, string> // SHA-256 (hex) of each read page URL → ISO date read
   words: Record<string, BankWord>
 }
 
-export const emptyBank = (): WordBank => ({ format: WORDBANK_FORMAT, version: 1, pages: {}, words: {} })
+export const emptyBank = (): WordBank => ({ format: WORDBANK_FORMAT, version: 2, pages: {}, words: {} })
 
-// A bank read from JSON: the right format, or an error.
+// A bank read from JSON: the right format, or an error. A wordbank-1 file (with counts) is taken
+// in: each word keeps its first site and date, the counts are dropped.
 export function parseBank(json: string): WordBank {
-  const b = JSON.parse(json) as Partial<WordBank>
-  if (!b || b.format !== WORDBANK_FORMAT || b.version !== 1 || typeof b.pages !== 'object' || typeof b.words !== 'object') {
-    throw new Error('not a ' + WORDBANK_FORMAT + ' file')
+  const b = JSON.parse(json) as { format?: string; version?: number; pages?: unknown; words?: unknown }
+  if (!b || typeof b.pages !== 'object' || !b.pages || typeof b.words !== 'object' || !b.words) throw new Error('not a ' + WORDBANK_FORMAT + ' file')
+  if (b.format === WORDBANK_FORMAT && b.version === 2) return b as WordBank
+  if (b.format === WORDBANK_V1 && b.version === 1) {
+    const words: Record<string, BankWord> = {}
+    for (const [w, old] of Object.entries(b.words as Record<string, { sites?: string[]; firstSeen: string }>)) {
+      words[w] = { site: old.sites?.[0] ?? '', firstSeen: old.firstSeen, issues: checkWord(w), fold: fold(w) }
+    }
+    return { ...emptyBank(), pages: b.pages as Record<string, string>, words }
   }
-  return b as WordBank
+  throw new Error('not a ' + WORDBANK_FORMAT + ' file')
 }
 
 // SHA-256 (hex) of a URL: a page is remembered by this, never by its address or text.
@@ -204,41 +211,33 @@ export interface PageWords {
   urlHash: string // urlHash(canonical URL)
   host: string // hostname
   date: string // ISO date of the crawl, YYYY-MM-DD
-  words: readonly string[] // extractWords of the page text, repeats kept
+  words: readonly string[] // extractWords of the page text
 }
 
 const byCodePoint = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
 
-// Add one page's words to the bank. Returns a new bank (the old one is not changed), or the same
-// bank when the page was already counted: re-reading a page never counts it twice. The result
-// depends only on the bank and the pages added, not on the clock.
-export function mergePage(bank: WordBank, page: PageWords): WordBank {
+// Add one page's new words to the bank. A word already in the bank or in `known` is passed over,
+// untouched. Returns a new bank (the old one is not changed), or the same bank when the page was
+// read before: a page is never read twice.
+export function mergePage(bank: WordBank, page: PageWords, known: ReadonlySet<string> = new Set()): WordBank {
   if (bank.pages[page.urlHash] !== undefined) return bank
-  const tally = new Map<string, number>()
+  const words = { ...bank.words }
   for (const raw of page.words) {
     const w = raw.normalize('NFC')
-    if (w) tally.set(w, (tally.get(w) ?? 0) + 1)
-  }
-  const words = { ...bank.words }
-  for (const [w, n] of tally) {
-    const old = words[w]
-    if (!old) {
-      words[w] = { count: n, pages: 1, sites: [page.host], firstSeen: page.date, lastSeen: page.date, issues: checkWord(w), fold: fold(w) }
-      continue
-    }
-    const sites = old.sites.includes(page.host) || old.sites.length >= MAX_SITES ? old.sites : [...old.sites, page.host].sort(byCodePoint)
-    words[w] = {
-      ...old,
-      issues: checkWord(w), // recomputed, so improved checks reach words already in the bank
-      fold: fold(w),
-      count: old.count + n,
-      pages: old.pages + 1,
-      sites,
-      firstSeen: page.date < old.firstSeen ? page.date : old.firstSeen,
-      lastSeen: page.date > old.lastSeen ? page.date : old.lastSeen,
-    }
+    if (!w || words[w] || known.has(w)) continue
+    words[w] = { site: page.host, firstSeen: page.date, issues: checkWord(w), fold: fold(w) }
   }
   return { ...bank, pages: { ...bank.pages, [page.urlHash]: page.date }, words }
+}
+
+// Words to pass over, read from a file: a word bank (its words), a JSON array, or one word a line.
+export function parseKnown(text: string): Set<string> {
+  const t = text.trim()
+  let list: string[]
+  if (t.startsWith('{')) list = Object.keys(parseBank(t).words)
+  else if (t.startsWith('[')) list = (JSON.parse(t) as unknown[]).filter((x): x is string => typeof x === 'string')
+  else list = t.split(/\r?\n/)
+  return new Set(list.map((w) => w.trim().normalize('NFC')).filter(Boolean))
 }
 
 // The bank with pages and words in code-point order, for stable diffs.
@@ -251,7 +250,6 @@ export interface BankSummary {
   format: typeof WORDBANK_FORMAT
   pages: number
   uniqueWords: number
-  tokens: number
   withIssues: number
   issues: Record<Issue, number>
   folds: number // distinct fold keys
@@ -259,14 +257,12 @@ export interface BankSummary {
 
 export function summarise(bank: WordBank): BankSummary {
   const issues = Object.fromEntries(ISSUES.map((x) => [x, 0])) as Record<Issue, number>
-  let tokens = 0
   let withIssues = 0
   const folds = new Set<string>()
   for (const w of Object.values(bank.words)) {
-    tokens += w.count
     if (w.issues.length) withIssues++
     for (const x of w.issues) issues[x]++
     folds.add(w.fold)
   }
-  return { format: bank.format, pages: Object.keys(bank.pages).length, uniqueWords: Object.keys(bank.words).length, tokens, withIssues, issues, folds: folds.size }
+  return { format: bank.format, pages: Object.keys(bank.pages).length, uniqueWords: Object.keys(bank.words).length, withIssues, issues, folds: folds.size }
 }

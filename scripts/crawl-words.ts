@@ -1,21 +1,23 @@
 // Crawl Dhivehi web pages into the word bank (docs/WORDBANK.md).
 //
 //   node scripts/crawl-words.ts <startUrl...> [--max-pages 200] [--max-fetches N] [--delay 1500]
-//                               [--same-host | --all-hosts] [--out data/wordbank/bank.json]
+//                               [--same-host | --all-hosts] [--out data/wordbank/bank.json] [--known words.txt]
 //
-// Reads each page's visible text, keeps only its Thaana words and their counts (never the text, a
-// sentence or the page address: a page is remembered by the SHA-256 of its URL). Polite: robots.txt
+// Reads each page's visible text and keeps only its NEW Thaana words: a word already in the bank, or
+// in the --known file (a word bank, a JSON array, or one word a line: the lexicon's words, say), is
+// not collected again, from this site or any other. No counts; never the text, a sentence or the
+// page address (a page is remembered by the SHA-256 of its URL). Polite: robots.txt
 // (Allow, Disallow, Crawl-delay), one request per host every --delay ms or the Crawl-delay if longer,
 // HTML only, 3 MB and 20 s per page at most, start hosts only unless --all-hosts.
 //
-// Resumable: an existing --out bank is loaded; a page already counted is fetched again only for its
-// links (up to --max-fetches requests in all, default 4 × --max-pages) and never counted twice.
-// --max-pages is the number of new pages counted. The bank is saved every 10 pages and at the end,
+// Resumable: an existing --out bank is loaded; a page already read is fetched again only for its
+// links (up to --max-fetches requests in all, default 4 × --max-pages) and never read twice.
+// --max-pages is the number of new pages read. The bank is saved every 10 pages and at the end,
 // with a summary beside it (<out>.summary.json). Logic lives in src/core/words.ts and crawl.ts.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { canonicalUrl, htmlLinks, htmlText, metaRobots, parseRobots, robotsAllows, siteOf, type Robots } from '../src/core/crawl.ts'
-import { emptyBank, extractWords, mergePage, parseBank, sortBank, summarise, urlHash, type WordBank } from '../src/core/words.ts'
+import { emptyBank, extractWords, mergePage, parseBank, parseKnown, sortBank, summarise, urlHash, type WordBank } from '../src/core/words.ts'
 
 const PRODUCT = 'dhivehi-corpus-wordbank'
 const USER_AGENT = PRODUCT + '/0.1 (+https://github.com/kudadonbe/dhivehi-corpus)'
@@ -27,7 +29,7 @@ const SAVE_EVERY = 10
 
 function usage(msg?: string): never {
   if (msg) console.error(msg)
-  console.error('usage: node scripts/crawl-words.ts <startUrl...> [--max-pages 200] [--max-fetches N] [--delay 1500] [--same-host | --all-hosts] [--out data/wordbank/bank.json]')
+  console.error('usage: node scripts/crawl-words.ts <startUrl...> [--max-pages 200] [--max-fetches N] [--delay 1500] [--same-host | --all-hosts] [--out data/wordbank/bank.json] [--known words.txt]')
   process.exit(2)
 }
 
@@ -38,6 +40,7 @@ let maxFetches = 0
 let delayMs = 1500
 let allHosts = false
 let out = 'data/wordbank/bank.json'
+let knownPath = ''
 for (let i = 0; i < args.length; i++) {
   const a = args[i]
   const num = () => {
@@ -51,6 +54,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--same-host') allHosts = false
   else if (a === '--all-hosts') allHosts = true
   else if (a === '--out') out = args[++i] ?? usage('--out needs a path')
+  else if (a === '--known') knownPath = args[++i] ?? usage('--known needs a path')
   else if (a === '--help' || a === '-h') usage()
   else if (a.startsWith('--')) usage('unknown option ' + a)
   else {
@@ -62,6 +66,8 @@ for (let i = 0; i < args.length; i++) {
 if (!starts.length) usage()
 if (!maxFetches) maxFetches = Math.max(maxPages * 4, maxPages + 10)
 const summaryPath = out.replace(/\.json$/i, '') + '.summary.json'
+const known = knownPath ? parseKnown(readFileSync(knownPath, 'utf8')) : new Set<string>()
+if (knownPath) console.log(`known: ${known.size} words passed over (${knownPath})`)
 const startSites = new Set(starts.map((u) => siteOf(new URL(u).hostname)))
 
 /* ------------------------------------------------------------------ the bank on disk */
@@ -167,6 +173,7 @@ const queue: string[] = [...new Set(starts)]
 const seen = new Set<string>(queue)
 let fetched = 0
 let counted = 0
+let newWords = 0
 let skipped = 0
 const today = new Date().toISOString().slice(0, 10)
 
@@ -225,14 +232,16 @@ while (queue.length && counted < maxPages && fetched < maxFetches && !stop) {
   const before = bank
   const hash = await urlHash(finalUrl)
   if (finalUrl !== url) seen.add(finalUrl)
-  bank = mergePage(bank, { urlHash: hash, host: new URL(finalUrl).hostname, date: today, words: extractWords(htmlText(html)) })
-  if (bank === before) continue // counted on an earlier crawl
+  bank = mergePage(bank, { urlHash: hash, host: new URL(finalUrl).hostname, date: today, words: extractWords(htmlText(html)) }, known)
+  if (bank === before) continue // read on an earlier crawl
   counted++
-  console.log(`${counted}/${maxPages} ${Object.keys(bank.words).length} words  ${finalUrl}`)
+  const added = Object.keys(bank.words).length - Object.keys(before.words).length
+  newWords += added
+  console.log(`${counted}/${maxPages} +${added} new, ${Object.keys(bank.words).length} words  ${finalUrl}`)
   if (counted % SAVE_EVERY === 0) save()
 }
 
 save()
 const s = summarise(bank)
-console.log(`done: ${counted} new pages counted, ${fetched} fetched, ${skipped} skipped, ${queue.length} left in the queue`)
-console.log(`bank: ${s.pages} pages, ${s.uniqueWords} unique words, ${s.tokens} tokens, ${s.withIssues} with issues → ${out}`)
+console.log(`done: ${counted} new pages read, ${newWords} new words, ${fetched} fetched, ${skipped} skipped, ${queue.length} left in the queue`)
+console.log(`bank: ${s.pages} pages, ${s.uniqueWords} unique words, ${s.withIssues} with issues → ${out}`)

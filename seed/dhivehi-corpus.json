@@ -1508,6 +1508,24 @@
       ]
     },
     {
+      "key": "lex.duplicate",
+      "dv": "މި ބަސް ބަސްފޮތުގައި އެބަހުރި. ކޮންމެ ބަހެއް ހުންނާނީ އެއްފަހަރު.",
+      "en": "This word is already in the lexicon. Each word is kept once.",
+      "group": "lex",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "lex.openExisting",
+      "dv": "އެ ބަސް ހުޅުވާ",
+      "en": "Open that word",
+      "group": "lex",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
       "key": "lex.saveWordFirst",
       "dv": "ފުރަތަމަ ބަސް ރައްކާކުރައްވާ، ދެން ލަހެޖާތަކުގައި ބުނާގޮތްތަކާއި ޖުމްލަތައް އިތުރުކުރައްވާ.",
       "en": "Save the word first, then add its dialect forms and sentences.",

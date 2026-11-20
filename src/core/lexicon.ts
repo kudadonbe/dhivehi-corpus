@@ -49,3 +49,13 @@ export function historyValue(v: unknown, field: string, sourceTitle: (id: string
   const s = typeof v === 'object' ? JSON.stringify(v) : String(v)
   return s.length > 120 ? `${s.slice(0, 120)}…` : s
 }
+
+// One entry per word (the owner, 2026-11-20: only new, unique words are kept). Spellings compare as
+// NFC with spaces collapsed. The word already in the lexicon with this spelling, other than `selfId`
+// (the word being edited), or undefined. A draft with no Thaana yet is never a duplicate.
+export const spellingKey = (thaana: string) => thaana.normalize('NFC').replace(/\s+/g, ' ').trim()
+export function existingWord<W extends { id: string; thaana: string }>(words: readonly W[], thaana: string, selfId: string | null): W | undefined {
+  const k = spellingKey(thaana)
+  if (!k) return undefined
+  return words.find((w) => w.id !== selfId && spellingKey(w.thaana) === k)
+}

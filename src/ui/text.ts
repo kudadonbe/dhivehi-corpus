@@ -186,6 +186,8 @@ export const UI = {
   'lex.dialectsN': ['{n} ލަހެޖާ', '{n} dialects'],
   'lex.formsFold': ['ލަހެޖާތަކުގައި ({n} / {all})', 'Dialect forms ({n} of {all})'],
   'lex.sentences': ['ޖުމްލަތައް', 'Sentences'],
+  'lex.duplicate': ['މި ބަސް ބަސްފޮތުގައި އެބަހުރި. ކޮންމެ ބަހެއް ހުންނާނީ އެއްފަހަރު.', 'This word is already in the lexicon. Each word is kept once.'],
+  'lex.openExisting': ['އެ ބަސް ހުޅުވާ', 'Open that word'],
   'lex.saveWordFirst': ['ފުރަތަމަ ބަސް ރައްކާކުރައްވާ، ދެން ލަހެޖާތަކުގައި ބުނާގޮތްތަކާއި ޖުމްލަތައް އިތުރުކުރައްވާ.', 'Save the word first, then add its dialect forms and sentences.'],
   'lex.noSentences': ['އަދި ޖުމްލައެއް ނެތް.', 'No sentences yet.'],
   'lex.addSentence': ['+ ޖުމްލައެއް އިތުރުކުރޭ', '+ Add a sentence'],

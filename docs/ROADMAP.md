@@ -21,4 +21,7 @@
 - Its own Firebase project (not TaxiQ's `kd-taxiq`, not the court's `aqd-fc`).
 - TaxiQ's corpus moves out; TaxiQ becomes a client.
 - Repo name `dhivehi-corpus`.
+- **Only new, unique words are kept** (2026-11-20): shared data is welcome, but the corpus collects
+  a word once. A word already in the lexicon or the word bank is never collected again, from any
+  site or contribution; no counts, no repeated data. The lexicon has one entry per spelling.
 - **The corpus is a public project** (2026-11-18): everyone welcome to contribute; data CC BY-SA 4.0, code MIT; hosted on Firebase (project `kd-dhivehi-corpus`) until the owner's VPS, then moved there.

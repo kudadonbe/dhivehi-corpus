@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { emptyRoot, emptyWord } from './corpus'
-import { groupByRoot, historyValue, wordSortKey } from './lexicon'
+import { existingWord, groupByRoot, historyValue, wordSortKey } from './lexicon'
 
 const root = (id: string, thaana: string, extra = {}) => ({ ...emptyRoot(), id, thaana, ...extra })
 const word = (id: string, rootId: string, extra = {}) => ({ ...emptyWord(), id, rootId, ...extra })
@@ -51,5 +51,18 @@ describe('history values', () => {
     expect(historyValue(['w1'], 'wordIds', () => 'never')).toBe('w1')
     expect(historyValue(true, 'verified')).toBe('true')
     expect(historyValue('x'.repeat(130), 'notes')).toBe(`${'x'.repeat(120)}…`)
+  })
+})
+
+describe('existingWord: one entry per spelling', () => {
+  const words = [{ id: 'a', thaana: 'ދިވެހި' }, { id: 'b', thaana: '' }, { id: 'c', thaana: 'ކޯޓު ' }]
+  it('finds the word already spelled so, NFC and spaces aside', () => {
+    expect(existingWord(words, 'ދިވެހި', null)?.id).toBe('a')
+    expect(existingWord(words, '  ކޯޓު', null)?.id).toBe('c')
+  })
+  it('does not count the word being edited, a new spelling, or an empty draft', () => {
+    expect(existingWord(words, 'ދިވެހި', 'a')).toBeUndefined()
+    expect(existingWord(words, 'ޤާނޫނު', null)).toBeUndefined()
+    expect(existingWord(words, '', null)).toBeUndefined()
   })
 })
