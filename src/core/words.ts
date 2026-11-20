@@ -1,0 +1,272 @@
+// The word bank: every distinct Thaana word read from Dhivehi web pages, with counts and spelling
+// checks, waiting for editors to review (docs/WORDBANK.md). Pure logic, no Firebase, no network.
+// Not the lexicon: a verified word moves into corpusWords through the editors.
+//
+// Self-contained (no imports) so scripts/crawl-words.ts can run it with Node's type stripping.
+
+/* ------------------------------------------------------------------ Thaana characters */
+
+// Thaana block U+0780 to U+07BF (as in corpus.ts). Letters (consonants) U+0780 to U+07A5 and
+// U+07B1 (naa); fili (vowel signs) U+07A6 to U+07AF; sukun U+07B0. U+07B2 to U+07BF are unassigned.
+export const isLetter = (c: string) => (c >= '\u0780' && c <= '\u07A5') || c === '\u07B1'
+export const isFili = (c: string) => c >= '\u07A6' && c <= '\u07AF'
+export const isSukun = (c: string) => c === '\u07B0'
+export const isSign = (c: string) => isFili(c) || isSukun(c)
+
+// The ligature ﷲ (U+FDF2) is written inside Dhivehi text (ޢަބްދުﷲ) and is allowed.
+export const ALLAH = '\uFDF2'
+// Arabic letters and marks that can stick to a Thaana word. Arabic punctuation (، ؛ ؟ ٪ ٫ ٬ ٭ ۔)
+// and Arabic digits are separators, not part of a word.
+// (Code points, not regex classes: Thaana signs are combining marks, which regex classes mishandle.)
+const ARABIC_IN_WORD: [number, number][] = [[0x0610, 0x061a], [0x0620, 0x065f], [0x0670, 0x06d3], [0x06d5, 0x06ef], [0x06fa, 0x06ff]]
+const cp = (c: string) => c.codePointAt(0) ?? 0
+const isArabic = (c: string) => ARABIC_IN_WORD.some(([a, b]) => cp(c) >= a && cp(c) <= b)
+const isThaana = (c: string) => cp(c) >= 0x0780 && cp(c) <= 0x07b1
+
+// Removed before splitting: ZWNJ, ZWJ (joiners), Arabic tatweel, soft hyphen, BOM.
+const INVISIBLE = new Set([0x200c, 0x200d, 0x0640, 0x00ad, 0xfeff])
+// In a token: Thaana, Arabic in-word characters and the ligature. Everything else separates words.
+const inToken = (c: string) => isThaana(c) || isArabic(c) || c === ALLAH
+
+// The Thaana words of a text, in order, repeats kept. NFC first; joiners and tatweel removed;
+// punctuation, spaces, Latin and digits separate words; a token with no Thaana (Arabic alone) is
+// left out.
+export function extractWords(text: string): string[] {
+  const out: string[] = []
+  let cur = ''
+  const flush = () => {
+    if ([...cur].some(isThaana)) out.push(cur)
+    cur = ''
+  }
+  for (const c of text.normalize('NFC')) {
+    if (INVISIBLE.has(cp(c))) continue
+    if (inToken(c)) cur += c
+    else flush()
+  }
+  flush()
+  return out
+}
+
+/* ------------------------------------------------------------------ akuru */
+
+// One written syllable: a letter and its fili or sukun. letter null: a sign with no letter of its
+// own (a fault). sign null: a bare letter. A non-Thaana character (Arabic, ﷲ) is its own unit.
+export interface Akuru {
+  letter: string | null
+  sign: string | null
+}
+
+export function splitAkuru(word: string): Akuru[] {
+  const out: Akuru[] = []
+  for (const c of word.normalize('NFC')) {
+    const last = out[out.length - 1]
+    if (isSign(c)) {
+      if (last && last.letter !== null && isLetter(last.letter) && last.sign === null) last.sign = c
+      else out.push({ letter: null, sign: c })
+    } else {
+      out.push({ letter: c, sign: null })
+    }
+  }
+  return out
+}
+
+// Syllables, the owner's convention: from `split_thaana_word` in his Silujehun work
+// (github.com/kudadonbe/ML-Eng-Test, getsentance.py). A letter starts a new unit, a fili joins the
+// current unit, and a letter with sukun closes the PREVIOUS syllable (ސިލްޖަހަންޏާ → ސިލް ޖަ ހަން ޏާ,
+// ޕޯސްޓް → ޕޯސްޓް). Where the Python version fails (a sukun first in the word) the sign stays a unit
+// of its own; checkWord reports it as orphan_sign. A sukun on a letter that already has a fili stays
+// on that letter (checkWord: double_sign).
+export function splitSyllables(word: string): string[] {
+  const out: string[] = []
+  let bareLetter = false // the last unit is a letter with no sign yet
+  for (const c of word.normalize('NFC')) {
+    if (isLetter(c) || !isSign(c)) {
+      out.push(c)
+      bareLetter = isLetter(c)
+    } else if (out.length === 0) {
+      out.push(c)
+      bareLetter = false
+    } else if (isSukun(c) && bareLetter && out.length > 1) {
+      const closing = out.pop() as string
+      out[out.length - 1] += closing + c
+      bareLetter = false
+    } else {
+      out[out.length - 1] += c
+      bareLetter = false
+    }
+  }
+  return out
+}
+
+/* ------------------------------------------------------------------ checks */
+
+export const ISSUES = ['orphan_sign', 'double_sign', 'bare_letter', 'ends_bare', 'arabic_mixed', 'too_long'] as const
+export type Issue = (typeof ISSUES)[number]
+// Longer than this (in characters, signs included) is suspicious: usually two words run together.
+export const MAX_WORD = 32
+
+// Noonu (U+0782) with no sign before baa, dhaalu, daviyani or gaafu (U+0784, U+078B, U+0791, U+078E).
+const PRENASAL = new Set([0x0784, 0x078b, 0x0791, 0x078e])
+const prenasal = (u: Akuru, next: Akuru | undefined) =>
+  u.letter === String.fromCodePoint(0x0782) && next !== undefined && next.letter !== null && PRENASAL.has(next.letter.codePointAt(0) ?? 0)
+
+// What may be wrong with a word, as codes in ISSUES order (empty: nothing found):
+//   orphan_sign  a fili or sukun with no letter before it (first in the word, or after a non-Thaana character)
+//   double_sign  a second fili or sukun on a letter that already has one
+//   bare_letter  a letter inside the word with neither fili nor sukun (a bare noonu before ބ ދ ޑ ގ is
+//                the prenasalised stop, as in ހިނގި, އުޅަނދު, ފަނޑިޔާރު, and is not flagged)
+//   ends_bare    the word ends in a letter with neither fili nor sukun
+//   arabic_mixed Arabic letters or marks inside the word (ﷲ is allowed)
+//   too_long     more than MAX_WORD characters
+export function checkWord(word: string): Issue[] {
+  const w = word.normalize('NFC')
+  const found = new Set<Issue>()
+  const units = splitAkuru(w)
+  units.forEach((u, i) => {
+    if (u.letter === null) {
+      const prev = units[i - 1]
+      found.add(prev && prev.letter !== null && isLetter(prev.letter) ? 'double_sign' : 'orphan_sign')
+    } else if (isLetter(u.letter) && u.sign === null && !prenasal(u, units[i + 1])) {
+      found.add(i === units.length - 1 ? 'ends_bare' : 'bare_letter')
+    }
+  })
+  if ([...w].some(isArabic)) found.add('arabic_mixed')
+  if ([...w].length > MAX_WORD) found.add('too_long')
+  return ISSUES.filter((x) => found.has(x))
+}
+
+/* ------------------------------------------------------------------ fold */
+
+// Dotted letters borrowed from Arabic, folded onto the plain letter they are often confused with
+// (as aqd's normaliser does), so spelling variants (ޤާނޫނު / ގާނޫނު) group under one key. Only a key:
+// the word as written stays the identity.
+const FOLD: Record<string, string> = {
+  '\u0781': '\u0790', // ށ → ސ
+  '\u079D': '\u0790', // ޝ → ސ
+  '\u079E': '\u0790', // ޞ → ސ
+  '\u079F': '\u0790', // ޟ → ސ
+  '\u0792': '\u0790', // ޒ → ސ
+  '\u079B': '\u0790', // ޛ → ސ
+  '\u079C': '\u0790', // ޜ → ސ
+  '\u07A1': '\u0790', // ޡ → ސ
+  '\u0798': '\u0790', // ޘ → ސ
+  '\u0799': '\u0780', // ޙ → ހ
+  '\u079A': '\u0780', // ޚ → ހ
+  '\u07A0': '\u078C', // ޠ → ތ
+  '\u07A2': '\u0787', // ޢ → އ
+  '\u07A3': '\u078E', // ޣ → ގ
+  '\u07A4': '\u078E', // ޤ → ގ
+  '\u07A5': '\u0788', // ޥ → ވ
+}
+export function fold(word: string): string {
+  return [...word.normalize('NFC')].map((c) => FOLD[c] ?? c).join('')
+}
+
+/* ------------------------------------------------------------------ the bank */
+
+export const WORDBANK_FORMAT = 'dhivehi-corpus/wordbank-1'
+export const MAX_SITES = 20 // hostnames kept per word
+
+export interface BankWord {
+  count: number // times read, over all pages
+  pages: number // pages it was read on
+  sites: string[] // hostnames it was read on, sorted, at most MAX_SITES
+  firstSeen: string // ISO date (YYYY-MM-DD) of the first crawl that read it
+  lastSeen: string
+  issues: Issue[] // checkWord
+  fold: string // fold
+}
+export interface WordBank {
+  format: typeof WORDBANK_FORMAT
+  version: 1
+  pages: Record<string, string> // SHA-256 (hex) of each counted page URL → ISO date counted
+  words: Record<string, BankWord>
+}
+
+export const emptyBank = (): WordBank => ({ format: WORDBANK_FORMAT, version: 1, pages: {}, words: {} })
+
+// A bank read from JSON: the right format, or an error.
+export function parseBank(json: string): WordBank {
+  const b = JSON.parse(json) as Partial<WordBank>
+  if (!b || b.format !== WORDBANK_FORMAT || b.version !== 1 || typeof b.pages !== 'object' || typeof b.words !== 'object') {
+    throw new Error('not a ' + WORDBANK_FORMAT + ' file')
+  }
+  return b as WordBank
+}
+
+// SHA-256 (hex) of a URL: a page is remembered by this, never by its address or text.
+export async function urlHash(url: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(url))
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+export interface PageWords {
+  urlHash: string // urlHash(canonical URL)
+  host: string // hostname
+  date: string // ISO date of the crawl, YYYY-MM-DD
+  words: readonly string[] // extractWords of the page text, repeats kept
+}
+
+const byCodePoint = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
+
+// Add one page's words to the bank. Returns a new bank (the old one is not changed), or the same
+// bank when the page was already counted: re-reading a page never counts it twice. The result
+// depends only on the bank and the pages added, not on the clock.
+export function mergePage(bank: WordBank, page: PageWords): WordBank {
+  if (bank.pages[page.urlHash] !== undefined) return bank
+  const tally = new Map<string, number>()
+  for (const raw of page.words) {
+    const w = raw.normalize('NFC')
+    if (w) tally.set(w, (tally.get(w) ?? 0) + 1)
+  }
+  const words = { ...bank.words }
+  for (const [w, n] of tally) {
+    const old = words[w]
+    if (!old) {
+      words[w] = { count: n, pages: 1, sites: [page.host], firstSeen: page.date, lastSeen: page.date, issues: checkWord(w), fold: fold(w) }
+      continue
+    }
+    const sites = old.sites.includes(page.host) || old.sites.length >= MAX_SITES ? old.sites : [...old.sites, page.host].sort(byCodePoint)
+    words[w] = {
+      ...old,
+      issues: checkWord(w), // recomputed, so improved checks reach words already in the bank
+      fold: fold(w),
+      count: old.count + n,
+      pages: old.pages + 1,
+      sites,
+      firstSeen: page.date < old.firstSeen ? page.date : old.firstSeen,
+      lastSeen: page.date > old.lastSeen ? page.date : old.lastSeen,
+    }
+  }
+  return { ...bank, pages: { ...bank.pages, [page.urlHash]: page.date }, words }
+}
+
+// The bank with pages and words in code-point order, for stable diffs.
+export function sortBank(bank: WordBank): WordBank {
+  const sorted = <T>(o: Record<string, T>) => Object.fromEntries(Object.keys(o).sort(byCodePoint).map((k) => [k, o[k]])) as Record<string, T>
+  return { format: bank.format, version: bank.version, pages: sorted(bank.pages), words: sorted(bank.words) }
+}
+
+export interface BankSummary {
+  format: typeof WORDBANK_FORMAT
+  pages: number
+  uniqueWords: number
+  tokens: number
+  withIssues: number
+  issues: Record<Issue, number>
+  folds: number // distinct fold keys
+}
+
+export function summarise(bank: WordBank): BankSummary {
+  const issues = Object.fromEntries(ISSUES.map((x) => [x, 0])) as Record<Issue, number>
+  let tokens = 0
+  let withIssues = 0
+  const folds = new Set<string>()
+  for (const w of Object.values(bank.words)) {
+    tokens += w.count
+    if (w.issues.length) withIssues++
+    for (const x of w.issues) issues[x]++
+    folds.add(w.fold)
+  }
+  return { format: bank.format, pages: Object.keys(bank.pages).length, uniqueWords: Object.keys(bank.words).length, tokens, withIssues, issues, folds: folds.size }
+}

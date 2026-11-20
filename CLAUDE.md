@@ -60,7 +60,9 @@ records how the lexicon section was lifted from TaxiQ; do not re-run it.
 
 Scripts: `export-fc-eforms.py` produces `seed/fc-eforms.json` (checked by `src/core/seed.test.ts`);
 `migrate-taxiq.mjs` copies TaxiQ's corpus with firebase-admin (dry run unless `--write`; takes
-service-account files, docs/MIGRATION.md).
+service-account files, docs/MIGRATION.md); `crawl-words.ts` (`pnpm crawl`, Node 24 runs the .ts directly)
+fills the word bank in `data/wordbank/` (docs/WORDBANK.md), logic in `src/core/words.ts` and `crawl.ts`:
+store only words and counts, never page text.
 
 ## Rules
 

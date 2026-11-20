@@ -32,6 +32,7 @@ Data: [CC BY-SA 4.0](DATA-LICENSE.md). Code: [MIT](LICENSE).
 | [docs/API.md](docs/API.md) | How an app connects: keys, real-time and HTTPS reading, import and export formats |
 | [docs/SETUP.md](docs/SETUP.md) | Creating the Firebase project, the first admin, deploying |
 | [docs/MIGRATION.md](docs/MIGRATION.md) | Moving TaxiQ's corpus here |
+| [docs/WORDBANK.md](docs/WORDBANK.md) | The word bank: crawling Dhivehi sites for words to review |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | What is built, what is next, what was decided |
 
 ## Develop
@@ -48,12 +49,14 @@ pnpm lint      # oxlint
 |---|---|
 | `src/core/corpus.ts` | Lexicon model: shapes, checks, search, export (TaxiQ v2.17.0, unchanged) |
 | `src/core/lexicon.ts` | Lexicon editor helpers: the word list grouped by root, history values as text |
+| `src/core/words.ts`, `src/core/crawl.ts` | Word bank: Thaana words, syllables, spelling checks, fold key, bank merge; robots.txt and HTML text for the crawler |
 | `src/core/strings.ts` | App labels: keys, checks on a correction, import merge, published bundle |
 | `src/strings.ts` | Labels in Firestore: live lists, review (with history and publish in one transaction), import; `put()`, the one write-with-history |
 | `src/lexicon.ts` | Lexicon in Firestore (from TaxiQ's `src/corpus.ts`): live lists, save, verify, delete, export, each with its history entry |
 | `src/components/` | The site: Labels (review), Apps (connect, import, export), Lexicon (words by root, dialect forms, sentences, roots, sources, history, verify, export), Editors |
 | `firestore.rules` | Who may read and write what; every edit leaves an append-only history entry |
-| `scripts/` | `export-fc-eforms.py`, `migrate-taxiq.mjs`, `build-rules.py` |
+| `scripts/` | `export-fc-eforms.py`, `migrate-taxiq.mjs`, `build-rules.py`, `crawl-words.ts` (`pnpm crawl`) |
+| `data/wordbank/` | The word bank a crawl writes (not committed; format in its README) |
 | `seed/` | Import files (`fc-eforms.json`); `taxiq-fixes.json` after the migration |
 
 Fonts: MV Bodu and Dhanbumaa as in TaxiQ (from `kudadonbe.v3`), Noto Sans Thaana behind them.
