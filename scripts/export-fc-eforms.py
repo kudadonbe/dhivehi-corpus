@@ -21,6 +21,8 @@ GROUPS = {
     "class-fc-eforms-spec.php": "ui: wizard and forms list",
     "class-fc-eforms-filing.php": "ui: status",
     "class-fc-eforms-seed.php": "ui: test mode",
+    "class-fc-eforms-draft.php": "ui: drafts",
+    "class-fc-eforms-pages.php": "ui: pages",
     "eforms-flow.js": "ui: in-page checks",
 }
 

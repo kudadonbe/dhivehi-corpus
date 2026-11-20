@@ -21,3 +21,25 @@ describe('seed/fc-eforms.json', () => {
     expect(hit[0].context).toMatch(/HTML/)
   })
 })
+
+// madhoshi and fc-website (scripts/export-madhoshi.py, export-fc-website.py, shared code in
+// dvexport.py): text-style apps like fc-eforms, so the same checks, and no person's name.
+describe.each([
+  ['madhoshi', 100],
+  ['fc-website', 3],
+])('seed/%s.json', (app, least) => {
+  const raw = JSON.parse(readFileSync(new URL(`../../seed/${app}.json`, import.meta.url), 'utf8'))
+  it('is a valid import of that app', () => {
+    const { file, problems } = parseImport(raw)
+    expect(problems).toEqual([])
+    expect(file!.app).toBe(app)
+    expect(file!.strings.length).toBeGreaterThanOrEqual(least)
+  })
+  it('keys each string by its text', async () => {
+    for (const s of raw.strings) expect(await textKey(s.dv)).toBe(s.key)
+  })
+  it('holds no signatory or sample names from the document types', () => {
+    const where = raw.strings.flatMap((s: { where: string[] }) => s.where).join('\n')
+    expect(where).not.toMatch(/(signee|sign_name|sample)/i)
+  })
+})

@@ -1,0 +1,2231 @@
+{
+ "format": "dhivehi-corpus/strings-1",
+ "app": "madhoshi",
+ "name": "Madhoshi (court intranet)",
+ "keyStyle": "text",
+ "strings": [
+  {
+   "key": "t:1508ed7b9a3d63ac",
+   "dv": "އެސްއެމްއެސް · މަދޮށި",
+   "where": [
+    "sms_text.go:158 Title"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "SMS · Madhoshi"
+  },
+  {
+   "key": "t:c9d3c9e35993a187",
+   "dv": "އެއް ފޯނަކަށް، ނުވަތަ ނަންބަރުތަކެއްގެ ލިސްޓަކަށް އެއް މެސެޖެއް ފޮނުވާ. ރެކޯޑުގައި ކޮންމެ ނަންބަރެއް ފޮރުވިފައި؛ މެސެޖުގެ ލިޔުން ރައްކައެއް ނުކުރޭ.",
+   "where": [
+    "sms_text.go:159 Intro"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Send a text message to one phone, or the same message to a list of numbers. The record keeps each number masked and never keeps the text."
+  },
+  {
+   "key": "t:d5434a0e6e40c525",
+   "dv": "ހާލަތު",
+   "where": [
+    "sms_text.go:161 Posture",
+    "sms_text.go:194 Status",
+    "internal/httpserver/queueschedule.go:100"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Where it stands"
+  },
+  {
+   "key": "t:bd8768256cfe1245",
+   "dv": "ލިބެން ނެތް",
+   "where": [
+    "sms_text.go:161 Disabled",
+    "sms_text.go:162 Unreachable"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Not available"
+  },
+  {
+   "key": "t:d390931d10ca1be1",
+   "dv": "މި ސާވަރުގައި ފޮނުވުން ސެޓްކޮށްފައެއް ނެތް",
+   "where": [
+    "sms_text.go:161 NotConfigured"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "sending is not set up on this server"
+  },
+  {
+   "key": "t:50cdc40e5638c6c3",
+   "dv": "އަދި އެކައުންޓެއް ނެތް",
+   "where": [
+    "sms_text.go:162 NoAccount"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "No account yet"
+  },
+  {
+   "key": "t:dfdfb7ea9ede85bd",
+   "dv": "ފޮނުވާ ޚިދުމަތް ޖަވާބުދޭ، އެކަމަކު އަދި ފޮނުވޭކަށް ނެތް",
+   "where": [
+    "sms_text.go:162 AnswersCannotSend"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "the sending service answers, but cannot send yet"
+  },
+  {
+   "key": "t:f41c3d658437c0c9",
+   "dv": "ތައްޔާރު",
+   "where": [
+    "sms_text.go:163 Ready"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Ready"
+  },
+  {
+   "key": "t:2df1826b9b59e7f3",
+   "dv": "މިއަދު:",
+   "where": [
+    "sms_text.go:163 Today"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "today:"
+  },
+  {
+   "key": "t:295077e3bfc95bb7",
+   "dv": "ފޮނުވި",
+   "where": [
+    "sms_text.go:163 SentWord"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "sent"
+  },
+  {
+   "key": "t:0c467192bfc6f736",
+   "dv": "ނާކާމިޔާބު",
+   "where": [
+    "sms_text.go:163 FailedWord"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "failed"
+  },
+  {
+   "key": "t:6aa846736145951d",
+   "dv": "ޓެކްނިކަލް ތަފްސީލު",
+   "where": [
+    "sms_text.go:163 TechLink"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Technical details"
+  },
+  {
+   "key": "t:54e1c65a16532c7c",
+   "dv": "މި ސާވަރުގައި ފޮނުވުން ސެޓްކޮށްފައެއް ނެތް. އެއްވެސް އެއްޗެއް ނުފޮނުވޭނެ.",
+   "where": [
+    "sms_text.go:164 ProblemNotConfigured"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Sending is not set up on this server. Nothing can be sent."
+  },
+  {
+   "key": "t:8826ecde4d2f6396",
+   "dv": "ފޮނުވާ ޚިދުމަތް ޖަވާބެއް ނުދޭ (%s). ޖަވާބުދެންދެން އެއްވެސް އެއްޗެއް ނުފޮނުވޭނެ.",
+   "where": [
+    "sms_text.go:165 ProblemNoAnswer"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "The sending service is not answering (%s). Nothing can be sent until it does."
+  },
+  {
+   "key": "t:d744e572204194a9",
+   "dv": "ފޮނުވާ ޚިދުމަތުގައި އަދި ނެޓްވޯކްގެ އެކައުންޓެއް ނެތް. އެއްވެސް އެއްޗެއް ނުފޮނުވޭނެ.",
+   "where": [
+    "sms_text.go:166 ProblemNoAccount"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "The sending service has no account with the network yet. Nothing can be sent."
+  },
+  {
+   "key": "t:dfc9a49f522dd9ee",
+   "dv": "މެސެޖެއް ފޮނުވާ",
+   "where": [
+    "sms_text.go:168 SendHeading"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Send a message"
+  },
+  {
+   "key": "t:3f0f10636c83a07f",
+   "dv": "ލިޔާނީ ރިފަރެންސް ނަންބަރާއި ހާލަތު، ނުވަތަ ކޯޑު. ފޯމުގެ ބާވަތް، ނަން، ނުވަތަ އެމީހަކު ކޯޓާ ގުޅެނީ ކީއްވެކަން އަންގައިދޭ އެއްވެސް އެއްޗެއް ދުވަހަކުވެސް ނުލިޔާތި: ފޯނު އަތުގައި އޮތް ކޮންމެ މީހަކަށް މެސެޖު ކިޔޭނެ. އެއް ބައިގައި އިނގިރޭސިން 160 އަކުރު، ދިވެހިން 70؛ މެސެޖެއްގައި އެންމެ ގިނަވެގެން %d.",
+   "where": [
+    "sms_text.go:169 Rule"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "Write the reference number and the status, or the code. Never the form type, a name or anything that says why the person is in touch with the court: a message can be read by whoever holds the phone. A part is 160 characters in English and 70 in Dhivehi; a message may run to %d."
+  },
+  {
+   "key": "t:9f308efa8d77c312",
+   "dv": "ފޮނުވަނީ މި ފަރާތުން",
+   "where": [
+    "sms_text.go:170 SendingFor"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Sending for"
+  },
+  {
+   "key": "t:1e8a36f82980a622",
+   "dv": "ވަކި ސެކްޝަނެއް ނެތް",
+   "where": [
+    "sms_text.go:170 NoBody"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "No section"
+  },
+  {
+   "key": "t:b32d4411d671ee2d",
+   "dv": "ފޮނުވަނީ <b>ވަކި ސެކްޝަނެއްގެ ނަމުގައެއް ނޫން</b>.",
+   "where": [
+    "sms_text.go:171 UnderNoBody"
+   ],
+   "group": "sms page",
+   "context": "contains HTML: keep the tags as they are",
+   "en": "Sending under <b>no section</b>."
+  },
+  {
+   "key": "t:9b292f4a2c1aeb3e",
+   "dv": "ލިބޭ ފަރާތްތައް",
+   "where": [
+    "sms_text.go:172 Recipients"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Recipients"
+  },
+  {
+   "key": "t:4be236d43f73c897",
+   "dv": "(އެއް ނަންބަރު، ނުވަތަ ޕޭސްޓްކުރި ލިސްޓެއް)",
+   "where": [
+    "sms_text.go:172 RecipientsHint"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "(one number, or a pasted list)"
+  },
+  {
+   "key": "t:7c7e868d0aa63179",
+   "dv": "ކޮންމެ ގޮތަކަށް ލިޔެފައިވާ ނަންބަރުތައް ޕޭސްޓްކުރޭ: 7905161، +960 790 5161، 960-790-5161 … ކޮންމެ ލައިނެއްގައި އެކަތި، ނުވަތަ ކޮމާ، ސްޕޭސް ނުވަތަ އެހެން އެއްޗަކުން ވަކިކޮށްފައި. ނަންތަކާއި އެހެން ލިޔުންތައް އަޅައެއް ނުލާނެ.",
+   "where": [
+    "sms_text.go:173 RecipientsPlaceholder"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Paste numbers in any shape: 7905161, +960 790 5161, 960-790-5161 … one per line, or separated by commas, spaces or anything else. Names and other text beside them are ignored."
+  },
+  {
+   "key": "t:6a5af0e5051d94eb",
+   "dv": "ބޭނުން",
+   "where": [
+    "sms_text.go:174 Purpose"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Purpose"
+  },
+  {
+   "key": "t:2525d13cbd658597",
+   "dv": "ޓެސްޓް މެސެޖެއް (މުވައްޒަފެއްގެ ފޯނަށް)",
+   "where": [
+    "sms_text.go:174 PurposeTest"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "A test message (to a staff phone)"
+  },
+  {
+   "key": "t:d2d4705c12f21aaf",
+   "dv": "ރައްޔިތަކަށް ފޮނުވާ އެންގުމެއް",
+   "where": [
+    "sms_text.go:174 PurposeNotification"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "A notification to a citizen"
+  },
+  {
+   "key": "t:96768252c4151de3",
+   "dv": "ރިފަރެންސް",
+   "where": [
+    "sms_text.go:175 Reference"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Reference"
+  },
+  {
+   "key": "t:284060fca1acb9e7",
+   "dv": "(އިޚްތިޔާރީ؛ ފައިލިންގ ރިފަރެންސް، ރެކޯޑާއެކު ބަހައްޓާ)",
+   "where": [
+    "sms_text.go:175 ReferenceHint"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "(optional; a filing reference, kept with the record)"
+  },
+  {
+   "key": "t:a5e045d1b1d765d3",
+   "dv": "މެސެޖު",
+   "where": [
+    "sms_text.go:175 Message"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Message"
+  },
+  {
+   "key": "t:e1f81fc680a9eafb",
+   "dv": "ފޮނުވާ",
+   "where": [
+    "sms_text.go:176 Send"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Send"
+  },
+  {
+   "key": "t:0bd63930aa59e74e",
+   "dv": "ލިސްޓު ބަލާ",
+   "where": [
+    "sms_text.go:176 CheckList"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Check the list"
+  },
+  {
+   "key": "t:402ce605f136b019",
+   "dv": "ލިސްޓު އަލުން ބަލާ",
+   "where": [
+    "sms_text.go:176 CheckListAgain"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Check the list again"
+  },
+  {
+   "key": "t:df01ed9d6b53affd",
+   "dv": "އެންމެ ފަހުން:",
+   "where": [
+    "sms_text.go:176 Last"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Last:"
+  },
+  {
+   "key": "t:c9c93c5c96129acc",
+   "dv": "މިވަގުތު ފޮނުވޭކަށް ނެތް",
+   "where": [
+    "sms_text.go:176 CannotSendYet"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "sending is not available"
+  },
+  {
+   "key": "t:d9c4f708698723ba",
+   "dv": "ބައިބައިކޮށް ލިބޭނެ ގޮތް",
+   "where": [
+    "sms_text.go:177 PartsPreview"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "How it arrives, part by part"
+  },
+  {
+   "key": "t:167fcc12cc7812b8",
+   "dv": "ފޮނުވާ ލިސްޓު",
+   "where": [
+    "sms_text.go:179 ListHeading"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "The sending list"
+  },
+  {
+   "key": "t:ce586b158e0f1ac2",
+   "dv": "ނަންބަރު ފެނުނު",
+   "where": [
+    "sms_text.go:179 Recognised"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "recognised"
+  },
+  {
+   "key": "t:fda753fc25a879b8",
+   "dv": "ފޮނުވަނީ",
+   "where": [
+    "sms_text.go:179 SendingTo"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "sending to"
+  },
+  {
+   "key": "t:fa22ccd02a3250a7",
+   "dv": "އެންމެ ފަހުން ނާކާމިޔާބުވި",
+   "where": [
+    "sms_text.go:179 FailedLastTime"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "failed last time"
+  },
+  {
+   "key": "t:c9fd90ff21a3b60f",
+   "dv": "ތަކުރާރު އެއްކޮށްލި",
+   "where": [
+    "sms_text.go:180 RepeatsFolded"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "folded"
+  },
+  {
+   "key": "t:fdbe86a8b4859548",
+   "dv": "އެހެން ޤައުމެއްގެ، ވަކިކޮށްފައި",
+   "where": [
+    "sms_text.go:180 IntlAside"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "from another country, set aside"
+  },
+  {
+   "key": "t:46275e726853987f",
+   "dv": "މޯބައިލް ނަންބަރެއް ނޫން، ވަކިކޮށްފައި",
+   "where": [
+    "sms_text.go:180 UnrecAside"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "not a mobile number, set aside"
+  },
+  {
+   "key": "t:0228f5e97c5e66bc",
+   "dv": "ނަންބަރު",
+   "where": [
+    "sms_text.go:181 ColNumber",
+    "sms_text.go:190 NumbersWord",
+    "assets/views/queue_display.html:204",
+    "internal/httpserver/queueschedule.go:98"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Number"
+  },
+  {
+   "key": "t:2de3da328d83623f",
+   "dv": "ކުރިން",
+   "where": [
+    "sms_text.go:181 ColBefore"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Before"
+  },
+  {
+   "key": "t:4bd087f0e175059d",
+   "dv": "މި ފަހަރު",
+   "where": [
+    "sms_text.go:181 ColThisSend"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "This send"
+  },
+  {
+   "key": "t:0b8c01260dee203b",
+   "dv": "ފޮނުވޭނެ",
+   "where": [
+    "sms_text.go:181 WillBeSent"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "will be sent"
+  },
+  {
+   "key": "t:fc14b1ebfa93619f",
+   "dv": "ދޫކޮށްލާފައި",
+   "where": [
+    "sms_text.go:181 LeftOut"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "left out"
+  },
+  {
+   "key": "t:6648cc572328151c",
+   "dv": "އެންމެ ފަހު މެސެޖު ނާކާމިޔާބުވި ނަންބަރުތައް ދޫކޮށްލާ",
+   "where": [
+    "sms_text.go:182 SkipFailed"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Leave out the numbers whose last message failed"
+  },
+  {
+   "key": "t:7cbcca1302783171",
+   "dv": "އެހެން ޤައުމެއްގެ، ނުފޮނުވާ (މެސެޖު ފޮނުވެނީ ހަމައެކަނި ދިވެހި މޯބައިލް ނަންބަރުތަކަށް):",
+   "where": [
+    "sms_text.go:183 IntlLabel"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "From another country, not sent (messages go to Maldivian mobiles only):"
+  },
+  {
+   "key": "t:90fec75edf409ef8",
+   "dv": "ދިވެހި މޯބައިލް ނަންބަރެއް ނޫން، ނުފޮނުވާ (ތާރީޚެއް، އައިޑީ ނަންބަރެއް، ސީރިއަލެއް؟):",
+   "where": [
+    "sms_text.go:184 UnrecLabel"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Not a Maldivian mobile number, not sent (a date, an ID number, a serial?):"
+  },
+  {
+   "key": "t:2e0dff28ea7c3969",
+   "dv": "%d ނަންބަރަށް ފޮނުވާ",
+   "where": [
+    "sms_text.go:185 SendToN"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "Send to %d"
+  },
+  {
+   "key": "t:6bf60659e82bfe8b",
+   "dv": "ކޮންމެ ނަންބަރަކަށް އެއް މެސެޖު، އެއް ލިޔުން. ލިސްޓު ބަދަލުކުރަން މަތީގައިވާ ފޮށި އިސްލާހުކޮށް <em>ލިސްޓު އަލުން ބަލާ</em> އަށް ފިތާ.",
+   "where": [
+    "sms_text.go:185 SendHint"
+   ],
+   "group": "sms page",
+   "context": "contains HTML: keep the tags as they are",
+   "en": "One message each, the same words. To change the list, edit the box above and press <em>Check the list again</em>."
+  },
+  {
+   "key": "t:fd75263b7f75af16",
+   "dv": "އައު",
+   "where": [
+    "sms_text.go:186 NoteNew"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "new"
+  },
+  {
+   "key": "t:05b25a0bd4a14c92",
+   "dv": "އެންމެ ފަހުން ނާކާމިޔާބު، %[1]s (%[3]d ން %[2]d ނާކާމިޔާބު)",
+   "where": [
+    "sms_text.go:186 NoteFailed"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "failed last time, %s (%d of %d failed)"
+  },
+  {
+   "key": "t:2d3031e137d034ae",
+   "dv": "ކުރިން ލިބިފައި (%d ފޮނުވި)",
+   "where": [
+    "sms_text.go:186 NoteDelivered"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "delivered before (%d sent)"
+  },
+  {
+   "key": "t:be83a992f2642e6c",
+   "dv": "ކުރިން ފޮނުވި، %s (%d ފޮނުވި، އެއްވެސް އެއްޗެއް ކަށަވަރެއް ނުވޭ)",
+   "where": [
+    "sms_text.go:186 NoteSent"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "sent before, %s (%d sent, none confirmed)"
+  },
+  {
+   "key": "t:ba4e8ce1d4b6b407",
+   "dv": "ލިސްޓުގެ ނަން",
+   "where": [
+    "sms_text.go:187 ListName"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "List name"
+  },
+  {
+   "key": "t:1bf72d68a4bd70fa",
+   "dv": "(އިޚްތިޔާރީ؛ ފަހުގެ މެސެޖުތަކުގައި މި ލިސްޓު ފެންނާނެ ގޮތް)",
+   "where": [
+    "sms_text.go:187 ListNameHint"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "(optional; how this list shows in the recent messages)"
+  },
+  {
+   "key": "t:4d18a4e55a0d8494",
+   "dv": "%d ނަންބަރުގެ ލިސްޓު",
+   "where": [
+    "sms_text.go:187 ListDefault"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "List of %d numbers"
+  },
+  {
+   "key": "t:cf6e8c4e3d3afa25",
+   "dv": "ލިސްޓު",
+   "where": [
+    "sms_text.go:189 ListPage"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "The list"
+  },
+  {
+   "key": "t:364935922140ce73",
+   "dv": "އެސްއެމްއެސް އަށް އެނބުރި",
+   "where": [
+    "sms_text.go:189 BackToSMS"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Back to SMS"
+  },
+  {
+   "key": "t:8fbf550427a03608",
+   "dv": "ފޮނުވީ",
+   "where": [
+    "sms_text.go:189 SentBy"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Sent by"
+  },
+  {
+   "key": "t:4864ee7bc0ea1748",
+   "dv": "ނަންބަރުތައް",
+   "where": [
+    "sms_text.go:189 TheNumbers"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "The numbers"
+  },
+  {
+   "key": "t:6832f619d3e43de4",
+   "dv": "ހުރިހާ އެއްޗެއް ލިބުނުތޯ ބަލާ",
+   "where": [
+    "sms_text.go:189 CheckAll"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Check delivery of all"
+  },
+  {
+   "key": "t:6f555a895e9bce63",
+   "dv": "%[2]d ން %[1]d ރެކޯޑުކުރި",
+   "where": [
+    "sms_text.go:190 ReachedOf"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "%d of %d recorded"
+  },
+  {
+   "key": "t:ae2814b3158e027e",
+   "dv": "ކޮންމެ ނަންބަރަކަށް ވީގޮތް",
+   "where": [
+    "sms_text.go:192 ResultsHeading"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "What happened to each number"
+  },
+  {
+   "key": "t:7d340fb4e319bb3c",
+   "dv": "ނަތީޖާ",
+   "where": [
+    "sms_text.go:192 Result"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Result"
+  },
+  {
+   "key": "t:7aabc19c4e1dad48",
+   "dv": "ފަހުގެ މެސެޖުތައް",
+   "where": [
+    "sms_text.go:192 Recent"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Recent messages"
+  },
+  {
+   "key": "t:65ef6438bb33871a",
+   "dv": "އަދި އެއްވެސް އެއްޗެއް ނުފޮނުވާ.",
+   "where": [
+    "sms_text.go:193 NothingYetAll"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Nothing has been sent yet."
+  },
+  {
+   "key": "t:a559db4c054dbcfa",
+   "dv": "%s އަށް އަދި އެއްވެސް އެއްޗެއް ނުފޮނުވާ.",
+   "where": [
+    "sms_text.go:193 NothingYetScope"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "Nothing has been sent for %s yet."
+  },
+  {
+   "key": "t:f39cf799ddf5c2d8",
+   "dv": "ވަގުތު",
+   "where": [
+    "sms_text.go:194 When"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "When"
+  },
+  {
+   "key": "t:bc09d2c677511386",
+   "dv": "ސެކްޝަން",
+   "where": [
+    "sms_text.go:194 Body",
+    "assets/views/queue_display.html:204",
+    "internal/httpserver/queueschedule.go:99"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Section"
+  },
+  {
+   "key": "t:a42deaadf869e770",
+   "dv": "އަށް",
+   "where": [
+    "sms_text.go:194 To"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "To"
+  },
+  {
+   "key": "t:b5b074d760339514",
+   "dv": "ބައިތައް",
+   "where": [
+    "sms_text.go:194 Parts"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Parts"
+  },
+  {
+   "key": "t:c934447915a7e85f",
+   "dv": "ލިބުނުތޯ ބަލާ",
+   "where": [
+    "sms_text.go:194 CheckDelivery"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Check delivery"
+  },
+  {
+   "key": "t:388600da62a0f5b0",
+   "dv": "ފޮނުވާ ޚިދުމަތް ޖަވާބެއް ނުދޭ",
+   "where": [
+    "sms_text.go:194 NotAnswering"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "the sending service is not answering"
+  },
+  {
+   "key": "t:a2d1517036d0ec45",
+   "dv": "ކޯޑު",
+   "where": [
+    "sms_text.go:194 GatewayWord"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "code"
+  },
+  {
+   "key": "t:4684cc04143ac584",
+   "dv": "އެންމެ ފަހުގެ %d، ވަގުތު ރާއްޖޭގެ ގަޑިން.",
+   "where": [
+    "sms_text.go:195 ListFooter"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "The newest %d, times in Maldives time."
+  },
+  {
+   "key": "t:bc5700ca24f8f45e",
+   "dv": "ހުރިހާ ސެކްޝަނެއްގެ މެސެޖުތައް: ތިބާއަށް މުޅި ކޯޓު ފެނޭ.",
+   "where": [
+    "sms_text.go:196 ListFooterAll"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Every section's messages: you see the whole court."
+  },
+  {
+   "key": "t:9ea4f177c786e8ba",
+   "dv": "%s ފޮނުވި މެސެޖުތައް؛ ސެކްޝަނެއްގެ މެންބަރުންނަށް ފެންނާނީ ހަމައެކަނި އެ ސެކްޝަނުގެ މެސެޖުތައް.",
+   "where": [
+    "sms_text.go:197 ListFooterScope"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "What %s sent; members of a section see that section's messages only."
+  },
+  {
+   "key": "t:8c8c3743a933d23e",
+   "dv": "<em>ބަލައިގަތް</em>: ނެޓްވޯކުން ބަލައިގަތީ؛ <em>ލިބިއްޖެ</em>: ފޯނުން ކަށަވަރުކުރީ؛ <em>ނާކާމިޔާބު</em>: ނެޓްވޯކުން ދެކޮޅުހެދީ. <em>ލިބުނުތޯ ބަލާ</em> އަށް ފިތުމުން މެސެޖުގެ ހާލަތު އައުވޭ.",
+   "where": [
+    "sms_text.go:198 Legend"
+   ],
+   "group": "sms page",
+   "context": "contains HTML: keep the tags as they are",
+   "en": "<em>accepted</em>: the network took it; <em>delivered</em>: the phone confirmed; <em>failed</em>: the network refused. <em>Check delivery</em> brings a message up to date."
+  },
+  {
+   "key": "t:4eafe9d398473aaa",
+   "dv": "މުޅި ކޯޓު",
+   "where": [
+    "sms_text.go:199 ScopeCourt"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "the whole court"
+  },
+  {
+   "key": "t:b925a52d14e37173",
+   "dv": "ތިބާ، ވަކި ސެކްޝަނެއް ނެތި",
+   "where": [
+    "sms_text.go:199 ScopeYou"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "you, under no section"
+  },
+  {
+   "key": "t:f5abb13077094b50",
+   "dv": "ތިބާއަށް ފޮނުވޭ ސެކްޝަނެއް ޚިޔާރުކުރޭ.",
+   "where": [
+    "sms_text.go:201 ErrBody"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Choose a section you may send for."
+  },
+  {
+   "key": "t:675fa11a8940fcfc",
+   "dv": "ލިބޭ ފަރާތްތަކުގެ މޯބައިލް ނަންބަރުތައް ޕޭސްޓްކުރޭ ނުވަތަ ލިޔޭ.",
+   "where": [
+    "sms_text.go:201 ErrNoRecipients"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Paste or type the recipients' mobile numbers."
+  },
+  {
+   "key": "t:4eec5138ec006a10",
+   "dv": "މެސެޖު ލިޔޭ.",
+   "where": [
+    "sms_text.go:201 ErrNoText"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Type the message."
+  },
+  {
+   "key": "t:2d4ddfeff1231ec6",
+   "dv": "މެސެޖުގައި %d އަކުރު؛ އެންމެ ގިނަވެގެން %d.",
+   "where": [
+    "sms_text.go:202 ErrTooLong"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "The message is %d characters; the most is %d."
+  },
+  {
+   "key": "t:6bbd2f875c252317",
+   "dv": "ބޭނުން ޚިޔާރުކުރޭ: ޓެސްޓް މެސެޖެއް، ނުވަތަ ރައްޔިތަކަށް އެންގުމެއް.",
+   "where": [
+    "sms_text.go:202 ErrPurpose"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Choose a purpose: a test message, or a notification to a citizen."
+  },
+  {
+   "key": "t:c02a2f32f3d6bd12",
+   "dv": "ރިފަރެންސް މާ ދިގު.",
+   "where": [
+    "sms_text.go:203 ErrRef"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "The reference is too long."
+  },
+  {
+   "key": "t:7829ec139739fea0",
+   "dv": "ޕޭސްޓްކުރި އެއްޗެހީގައި ދިވެހި މޯބައިލް ނަންބަރެއް ނުފެނުނު.",
+   "where": [
+    "sms_text.go:203 ErrNoNumber"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "No Maldivian mobile number was recognised in what you pasted."
+  },
+  {
+   "key": "t:a8ae9a2fd834a232",
+   "dv": "ލިސްޓުގައި %d ނަންބަރު؛ އެއް ފަހަރާ ފޮނުވޭނީ އެންމެ ގިނަވެގެން %d. ލިސްޓު ބައިކުރޭ.",
+   "where": [
+    "sms_text.go:204 ErrOver"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "The list has %d numbers; the most for one send is %d. Split it."
+  },
+  {
+   "key": "t:92070483110f4540",
+   "dv": "ލިސްޓުގެ ހުރިހާ ނަންބަރެއް ދޫކޮށްލާފައި. އެ ނަންބަރުތަކަށްވެސް ފޮނުވަން ފިލްޓަރު ނައްޓާލާ.",
+   "where": [
+    "sms_text.go:204 ErrAllLeftOut"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "Every number on the list is left out. Untick the filter to send to them anyway."
+  },
+  {
+   "key": "t:f853f67e6b20c080",
+   "dv": "ލިސްޓުގެ ނަން މާ ދިގު.",
+   "where": [
+    "sms_text.go:205 ErrLabel"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "The list name is too long."
+  },
+  {
+   "key": "t:63cda711aa9e9f99",
+   "dv": "ނުފޮނުވޭ: %s.",
+   "where": [
+    "sms_text.go:206 NotSent"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "Not sent: %s."
+  },
+  {
+   "key": "t:dfbdb06e07e5e610",
+   "dv": "ނެޓްވޯކުން މެސެޖު ބަލައެއް ނުގަތް. އެއްވެސް އެއްޗެއް ނުލިބޭ.",
+   "where": [
+    "sms_text.go:206 GatewayRefused"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "The network did not accept the message. Nothing was delivered."
+  },
+  {
+   "key": "t:d09412b96d21e52a",
+   "dv": "ނެޓްވޯކުން ބަލައިގެންފި (%d ބައި%s). ފޯނުން ކަށަވަރުކުރުމުން ލިބުނުކަން ތިރީގައި ފެންނާނެ.",
+   "where": [
+    "sms_text.go:207 Accepted"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "Accepted by the network (%d part%s). Delivery shows below once the phone confirms."
+  },
+  {
+   "key": "t:666323d2a176bf1a",
+   "dv": "ހުރިހާ %d ނަންބަރަކަށް ނެޓްވޯކުން ބަލައިގެންފި. ކޮންމެ ފޯނަކުން ކަށަވަރުކުރުމުން ލިބުނުކަން ތިރީގައި ފެންނާނެ.",
+   "where": [
+    "sms_text.go:208 AcceptedAll"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "Accepted by the network for all %d numbers. Delivery shows below once each phone confirms."
+  },
+  {
+   "key": "t:9295284c89323698",
+   "dv": "އެއްވެސް އެއްޗެއް ބަލައެއް ނުގަތް: %d ދެކޮޅުހެދި، %d މަސައްކަތް ނުކުރޭ. ކޮންމެ ނަންބަރެއްގެ ސަބަބު ތިރީގައި.",
+   "where": [
+    "sms_text.go:209 AcceptedNone"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "Nothing was accepted: %d refused, %d not attempted. Each number's reason is below."
+  },
+  {
+   "key": "t:034351542ecafe40",
+   "dv": "%[2]d ނަންބަރުގެ ތެރެއިން %[1]d އަށް ނެޓްވޯކުން ބަލައިގެންފި.",
+   "where": [
+    "sms_text.go:210 AcceptedSome"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "Accepted by the network for %d of %d numbers."
+  },
+  {
+   "key": "t:d47e589161df9d52",
+   "dv": "%d ދެކޮޅުހެދި، %d މަސައްކަތް ނުކުރޭ. ކޮންމެ ނަންބަރެއްގެ ސަބަބު ތިރީގައި.",
+   "where": [
+    "sms_text.go:210 RefusedSome"
+   ],
+   "group": "sms page",
+   "context": "%s, %d … are filled in by the program: keep each one",
+   "en": "%d refused, %d not attempted. Each number's reason is below."
+  },
+  {
+   "key": "t:f50cef6b8ca30a0a",
+   "dv": "ނެޓްވޯކުން ބަލައެއް ނުގަތް",
+   "where": [
+    "sms_text.go:211 GatewayRefusedShort"
+   ],
+   "group": "sms page",
+   "context": "",
+   "en": "the network did not accept it"
+  },
+  {
+   "key": "t:3316c80a01ce4bb3",
+   "dv": "ފެމިލީ ކޯޓު: ތިޔަ ފަރާތުގެ ކޯޑަކީ {code}. {min} މިނެޓަށް.",
+   "where": [
+    "smstemplates.go:54 otp"
+   ],
+   "group": "sms templates",
+   "context": "{name} parts are filled in by the program: keep each one",
+   "en": "Family Court: your code is {code}. It is valid for {min} minutes."
+  },
+  {
+   "key": "t:89fa404d652ce5ff",
+   "dv": "ފެމިލީ ކޯޓު: ފޯމު ލިބިއްޖެ. ރެފަރެންސް {ref}",
+   "where": [
+    "smstemplates.go:56 submitted"
+   ],
+   "group": "sms templates",
+   "context": "{name} parts are filled in by the program: keep each one",
+   "en": "Family Court: your form has been received. Reference {ref}."
+  },
+  {
+   "key": "t:fe990c67c7346dff",
+   "dv": "ފެމިލީ ކޯޓު: {ref} ގެ ޙާލަތު: {status}.",
+   "where": [
+    "smstemplates.go:58 status",
+    "internal/httpserver/eforms_citizen.go:48"
+   ],
+   "group": "sms templates",
+   "context": "{name} parts are filled in by the program: keep each one",
+   "en": "Family Court: reference {ref} status: {status}."
+  },
+  {
+   "key": "t:e81172dca486588c",
+   "dv": "އިންވޮއިސް ނަމްބަރު",
+   "where": [
+    "assets/components/voucher.js:249"
+   ],
+   "group": "ui: voucher",
+   "context": ""
+  },
+  {
+   "key": "t:25a735a926b648ee",
+   "dv": "އިންވޮއިސް ތާރީޚް",
+   "where": [
+    "assets/components/voucher.js:250"
+   ],
+   "group": "ui: voucher",
+   "context": ""
+  },
+  {
+   "key": "t:ded0ebb7b192a358",
+   "dv": "ފައިސާގެ ޢަދަދު",
+   "where": [
+    "assets/components/voucher.js:251"
+   ],
+   "group": "ui: voucher",
+   "context": ""
+  },
+  {
+   "key": "t:b3a1e844de976fa6",
+   "dv": "ދިވެހި ރުފިޔާ",
+   "where": [
+    "assets/components/voucher.js:252"
+   ],
+   "group": "ui: voucher",
+   "context": ""
+  },
+  {
+   "key": "t:8c24fc48c075e5e2",
+   "dv": "ކޮމެންޓް",
+   "where": [
+    "assets/components/voucher.js:262"
+   ],
+   "group": "ui: voucher",
+   "context": ""
+  },
+  {
+   "key": "t:4398c37cfdb54a56",
+   "dv": "ފެށުން",
+   "where": [
+    "assets/doctypes/custom/doctype.json:columns.0.labelDv"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:12fb9eeb8c94e8f9",
+   "dv": "ނަން",
+   "where": [
+    "assets/doctypes/custom/doctype.json:columns.1.labelDv",
+    "assets/doctypes/maps-certificate-a4/doctype.json:columns.1.labelDv",
+    "assets/doctypes/maps-certificate-a5/doctype.json:columns.1.labelDv",
+    "assets/help/editing.html:58"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:e868062f47e8337d",
+   "dv": "އަހަރު",
+   "where": [
+    "assets/doctypes/custom/doctype.json:columns.2.labelDv"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:30a91b502e777c9d",
+   "dv": "ހަރަކާތް",
+   "where": [
+    "assets/doctypes/custom/doctype.json:columns.3.labelDv"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:94a208972d00b2b0",
+   "dv": "މައިގަނޑު ލިޔުން",
+   "where": [
+    "assets/doctypes/custom/doctype.json:columns.4.labelDv"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:114d2d5af7bcd6b7",
+   "dv": "ތާރީޚު",
+   "where": [
+    "assets/doctypes/custom/doctype.json:columns.5.labelDv",
+    "assets/doctypes/maps-certificate-a4/doctype.json:columns.3.labelDv",
+    "assets/doctypes/maps-certificate-a5/doctype.json:columns.3.labelDv",
+    "internal/httpserver/queueschedule.go:101"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:624969826b0658c2",
+   "dv": "ސޮއިކުރާ ފަރާތް",
+   "where": [
+    "assets/doctypes/custom/doctype.json:columns.6.labelDv"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:240ea6e1788b6c54",
+   "dv": "މަޤާމު",
+   "where": [
+    "assets/doctypes/custom/doctype.json:columns.7.labelDv"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:3f135c51a16ef982",
+   "dv": "މިއީ",
+   "where": [
+    "assets/doctypes/custom/text.json:opening"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:e9bcfd2e92574a89",
+   "dv": "2025 ވަނަ އަހަރު",
+   "where": [
+    "assets/doctypes/custom/text.json:year"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:214c9e049550453f",
+   "dv": "ދިވެހިރާއްޖޭގެ އަޑުގެ ޕ.. ޕްރޮގްރާމުގައި",
+   "where": [
+    "assets/doctypes/custom/text.json:event"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:e83086bd08821433",
+   "dv": "ކޯޓު ތަމްސީލުކޮށް ދެއްވާފައިވާތީ އެކަމުގެ އަގުވަޒަންކުރުމުގެ ގޮތުން ދީފައިވާ ހަނދާނީ ލިޔުމެކެވެ.",
+   "where": [
+    "assets/doctypes/custom/text.json:body"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:e49200eafe5d3b48",
+   "dv": "އިސްޤާޟީ",
+   "where": [
+    "assets/doctypes/custom/text.json:designation"
+   ],
+   "group": "document: custom",
+   "context": ""
+  },
+  {
+   "key": "t:fde5041757a7302b",
+   "dv": "އައިޑީ ނަންބަރު",
+   "where": [
+    "assets/doctypes/maps-certificate-a4/doctype.json:columns.0.labelDv",
+    "assets/doctypes/maps-certificate-a5/doctype.json:columns.0.labelDv"
+   ],
+   "group": "document: maps-certificate-a4",
+   "context": ""
+  },
+  {
+   "key": "t:cbad524e24e1edf7",
+   "dv": "ފެމިލީ ކޯޓު",
+   "where": [
+    "assets/doctypes/maps-certificate-a4/template.html:299",
+    "assets/doctypes/maps-certificate-a4/text.json:stamp_label_text",
+    "assets/doctypes/maps-certificate-a5/template.html:299",
+    "assets/doctypes/maps-certificate-a5/text.json:stamp_label_text",
+    "assets/doctypes/post-announcement/template.html:217",
+    "assets/doctypes/post-job/template.html:224",
+    "assets/doctypes/post-job/text.json:place",
+    "assets/views/queue_display.html:184",
+    "internal/httpserver/eforms_print.go:30",
+    "internal/httpserver/organisation.go:120"
+   ],
+   "group": "document: maps-certificate-a4",
+   "context": ""
+  },
+  {
+   "key": "t:9ea6a90bdb469c7c",
+   "dv": "މާލެ، ދިވެހިރާއްޖެ",
+   "where": [
+    "assets/doctypes/maps-certificate-a4/template.html:300",
+    "assets/doctypes/maps-certificate-a5/template.html:300",
+    "assets/doctypes/post-announcement/template.html:218",
+    "assets/doctypes/post-job/template.html:225",
+    "assets/views/queue_display.html:185"
+   ],
+   "group": "document: maps-certificate-a4",
+   "context": ""
+  },
+  {
+   "key": "t:73f4baa7c985a0ec",
+   "dv": "ކާވެންޏަށް ހޭލުންތެރިކުރުމުގެ ޕްރޮގްރާމު ފުރިހަމަކުރިކަމުގެ ލިޔުން",
+   "where": [
+    "assets/doctypes/maps-certificate-a4/text.json:title_text",
+    "assets/doctypes/maps-certificate-a5/text.json:title_text"
+   ],
+   "group": "document: maps-certificate-a4",
+   "context": ""
+  },
+  {
+   "key": "t:0de7b058111a8ca7",
+   "dv": "މި ލިޔުމަކީ",
+   "where": [
+    "assets/doctypes/maps-certificate-a4/text.json:opening_text",
+    "assets/doctypes/maps-certificate-a5/text.json:opening_text"
+   ],
+   "group": "document: maps-certificate-a4",
+   "context": ""
+  },
+  {
+   "key": "t:b2cdb4ea9cf3c1b9",
+   "dv": "އައިޑީކާޑު ނަންބަރު",
+   "where": [
+    "assets/doctypes/maps-certificate-a4/text.json:idlabel_text",
+    "assets/doctypes/maps-certificate-a5/text.json:idlabel_text"
+   ],
+   "group": "document: maps-certificate-a4",
+   "context": ""
+  },
+  {
+   "key": "t:a587200ac7c128a9",
+   "dv": "ކާވެންޏަށް ހޭލުންތެރިކުރުމުގެ ޕްރޮގްރާމު ފުރިހަމަކޮށްފައިވާތީ ދޫކޮށްފައިވާ ލިޔުމެކެވެ.",
+   "where": [
+    "assets/doctypes/maps-certificate-a4/text.json:closing_text",
+    "assets/doctypes/maps-certificate-a5/text.json:closing_text"
+   ],
+   "group": "document: maps-certificate-a4",
+   "context": ""
+  },
+  {
+   "key": "t:298fbc2b1c05623a",
+   "dv": "ޖުޑީޝަލް ޕްރޮގްރާމް ކޯޑިނޭޓަރ",
+   "where": [
+    "assets/doctypes/maps-certificate-a4/text.json:sign_role_text",
+    "assets/doctypes/maps-certificate-a5/text.json:sign_role_text"
+   ],
+   "group": "document: maps-certificate-a4",
+   "context": ""
+  },
+  {
+   "key": "t:5780ae377979781c",
+   "dv": "މިކާޑުގެ މިލްކުވެރިފަރާތަކީ ފެމިލީ ކޯޓު",
+   "where": [
+    "assets/doctypes/office-card/text.json:back_notice_dv_text"
+   ],
+   "group": "document: office-card",
+   "context": ""
+  },
+  {
+   "key": "t:d0d93cf5e70dbac9",
+   "dv": "އިޢުލާން",
+   "where": [
+    "assets/doctypes/post-announcement/text.json:title"
+   ],
+   "group": "document: post-announcement",
+   "context": ""
+  },
+  {
+   "key": "t:ef88f3a446f6329c",
+   "dv": "<span class=\"k\">ބޭނުންވާ އަދަދު:</span> {{slots}}",
+   "where": [
+    "assets/doctypes/post-job/template.html:228"
+   ],
+   "group": "document: post-job",
+   "context": "contains template code {{…}}: keep it as it is; {name} parts are filled in by the program: keep each one"
+  },
+  {
+   "key": "t:c991e923185a3279",
+   "dv": "<span class=\"k\">ރޭންކް / ގްރޭޑް:</span> {{rank}}",
+   "where": [
+    "assets/doctypes/post-job/template.html:229"
+   ],
+   "group": "document: post-job",
+   "context": "contains template code {{…}}: keep it as it is; {name} parts are filled in by the program: keep each one"
+  },
+  {
+   "key": "t:e6ddac21e0ed43c8",
+   "dv": "<span class=\"k\">ތަން:</span> {{place}}",
+   "where": [
+    "assets/doctypes/post-job/template.html:230"
+   ],
+   "group": "document: post-job",
+   "context": "contains template code {{…}}: keep it as it is; {name} parts are filled in by the program: keep each one"
+  },
+  {
+   "key": "t:73d26dfe585beb1a",
+   "dv": "<span class=\"k\">ސުންގަޑި:</span> {{deadline}}",
+   "where": [
+    "assets/doctypes/post-job/template.html:231"
+   ],
+   "group": "document: post-job",
+   "context": "contains template code {{…}}: keep it as it is; {name} parts are filled in by the program: keep each one"
+  },
+  {
+   "key": "t:2a9f1cdd2f145115",
+   "dv": "ވަޒީފާގެ ފުރުޞަތު",
+   "where": [
+    "assets/doctypes/post-job/text.json:title"
+   ],
+   "group": "document: post-job",
+   "context": ""
+  },
+  {
+   "key": "t:6c33e35b446f6f80",
+   "dv": "ޝަރީޢަތް",
+   "where": [
+    "assets/help/callcenter.html:33"
+   ],
+   "group": "help: callcenter",
+   "context": "a Dhivehi example inside English text: change it only if the example itself is wrong",
+   "en": "You do not need the exact spelling. Letters that are easily confused are treated as the same, so is found by typing . Vowel marks do matter. If a question you are asked often is hard to find, tell the person who maintains the answers: they can add the words callers use to that answer."
+  },
+  {
+   "key": "t:6317cb7aa2a46fd9",
+   "dv": "ސަރީއަތް",
+   "where": [
+    "assets/help/callcenter.html:33"
+   ],
+   "group": "help: callcenter",
+   "context": "a Dhivehi example inside English text: change it only if the example itself is wrong",
+   "en": "You do not need the exact spelling. Letters that are easily confused are treated as the same, so is found by typing . Vowel marks do matter. If a question you are asked often is hard to find, tell the person who maintains the answers: they can add the words callers use to that answer."
+  },
+  {
+   "key": "t:1b383b95e60e7b61",
+   "dv": "ނަން ، ތާރީޚު",
+   "where": [
+    "assets/help/editing.html:58"
+   ],
+   "group": "help: editing",
+   "context": "a Dhivehi example inside English text: change it only if the example itself is wrong",
+   "en": "Wording can print another field's value. Click a chip ( …) to insert it where you were typing, or type the label yourself in square brackets — [ ] , [Name] and [name] all work. It shows in the box as ⟦ ⟧ and prints as that row's actual value."
+  },
+  {
+   "key": "t:bc1b6579ada05404",
+   "dv": "މިއީ ⟦ނަން⟧ އަށް ދޫކޮށްފައިވާ ލިޔުމެކެވެ",
+   "where": [
+    "assets/help/editing.html:68"
+   ],
+   "group": "help: editing",
+   "context": ""
+  },
+  {
+   "key": "t:6ee78a7ab88931af",
+   "dv": "މަދޮށި",
+   "where": [
+    "assets/views/about.html:28",
+    "assets/views/header_settings.html:54"
+   ],
+   "group": "page: about",
+   "context": ""
+  },
+  {
+   "key": "t:3bb88139fa2803b3",
+   "dv": "ޢާއިލާއާ ބެހޭ ޤާނޫނު",
+   "where": [
+    "assets/views/callcenter_answer.html:96"
+   ],
+   "group": "page: callcenter_answer",
+   "context": "placeholder (a tooltip, placeholder or label)",
+   "en": "Law 4/2000, section 12 | https://…"
+  },
+  {
+   "key": "t:a740d6e57c9eaabd",
+   "dv": "ކާވެނި",
+   "where": [
+    "assets/views/callcenter_manage.html:89"
+   ],
+   "group": "page: callcenter_manage",
+   "context": "placeholder (a tooltip, placeholder or label)",
+   "en": "kaiveni | | Marriage"
+  },
+  {
+   "key": "t:f27f0030451a235e",
+   "dv": "ފޯމު",
+   "where": [
+    "assets/views/eforms_case.html:313"
+   ],
+   "group": "page: eforms_case",
+   "context": "value (a tooltip, placeholder or label)"
+  },
+  {
+   "key": "t:a2a3986655641139",
+   "dv": "މަދޮށި.",
+   "where": [
+    "assets/views/header_settings.html:79"
+   ],
+   "group": "page: header_settings",
+   "context": "a Dhivehi example inside English text: change it only if the example itself is wrong",
+   "en": "The name is always MV Bodu draws small for its size; around 34&ndash;36 reads like the Latin did at 19."
+  },
+  {
+   "key": "t:7a64d6eaefbc8d78",
+   "dv": "މުވައްޒަފުން، ސެކްޝަން އަދި ޔުނިޓު",
+   "where": [
+    "assets/views/organisation.html:229"
+   ],
+   "group": "page: organisation",
+   "context": "shown beside its English",
+   "en": "staff in sections and units &middot; with a photo &middot; add people and photos"
+  },
+  {
+   "key": "t:ddc506f3e266e0b7",
+   "dv": "ޗާޓު",
+   "where": [
+    "assets/views/organisation.html:233"
+   ],
+   "group": "page: organisation",
+   "context": "shown beside its English",
+   "en": "Chart"
+  },
+  {
+   "key": "t:b1f573ad26432b31",
+   "dv": "ސެކްޝަންތައް",
+   "where": [
+    "assets/views/organisation.html:234"
+   ],
+   "group": "page: organisation",
+   "context": "shown beside its English",
+   "en": "Sections"
+  },
+  {
+   "key": "t:d3cd0c59a2f82932",
+   "dv": "މުވައްޒަފުން",
+   "where": [
+    "assets/views/organisation.html:235"
+   ],
+   "group": "page: organisation",
+   "context": "shown beside its English",
+   "en": "Faces"
+  },
+  {
+   "key": "t:bfdbfcfd18a84c12",
+   "dv": "ކޯޓުގެ އިސްވެރިޔާ",
+   "where": [
+    "assets/views/organisation.html:246"
+   ],
+   "group": "page: organisation",
+   "context": "shown beside its English",
+   "en": "Head of the court"
+  },
+  {
+   "key": "t:861268b6e87de4d7",
+   "dv": "މީހުން، ސެކްޝަން އަދި ޔުނިޓު",
+   "where": [
+    "assets/views/organisation.html:254"
+   ],
+   "group": "page: organisation",
+   "context": "shown beside its English",
+   "en": "people in sections and units"
+  },
+  {
+   "key": "t:31bc8627c6882065",
+   "dv": "ކޮމިޓީތައް",
+   "where": [
+    "assets/views/organisation.html:261"
+   ],
+   "group": "page: organisation",
+   "context": "shown beside its English",
+   "en": "Committees"
+  },
+  {
+   "key": "t:a6fde1b963efd082",
+   "dv": "މީހުން",
+   "where": [
+    "assets/views/organisation.html:271"
+   ],
+   "group": "page: organisation",
+   "context": "shown beside its English",
+   "en": "people"
+  },
+  {
+   "key": "t:5240b150426225d2",
+   "dv": "އެފަދަ މީހަކު ނެތް.",
+   "where": [
+    "assets/views/organisation.html:276",
+    "assets/views/organisation.html:284"
+   ],
+   "group": "page: organisation",
+   "context": "shown beside its English",
+   "en": "Nobody matches that."
+  },
+  {
+   "key": "t:d298fe4a45c63655",
+   "dv": "އާދީއްތަ",
+   "where": [
+    "assets/views/queue_display.html:231"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:9b3b5d2f87198d81",
+   "dv": "ހޯމަ",
+   "where": [
+    "assets/views/queue_display.html:231"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:3cdfbdd351badb18",
+   "dv": "އަންގާރަ",
+   "where": [
+    "assets/views/queue_display.html:231"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:05d8b98f6eb11a41",
+   "dv": "ބުދަ",
+   "where": [
+    "assets/views/queue_display.html:231"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:3e2e804932c6983a",
+   "dv": "ބުރާސްފަތި",
+   "where": [
+    "assets/views/queue_display.html:231"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:2561a368bfac6dd3",
+   "dv": "ހުކުރު",
+   "where": [
+    "assets/views/queue_display.html:231"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:f901f8292cf81a30",
+   "dv": "ހޮނިހިރު",
+   "where": [
+    "assets/views/queue_display.html:231"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:1b8393c533ad6f4c",
+   "dv": "ނިމިފައި",
+   "where": [
+    "assets/views/queue_display.html:272",
+    "internal/httpserver/eforms.go:189",
+    "internal/httpserver/eforms_citizen.go:42"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:4b350e1f5d902d64",
+   "dv": "ކުރިއަށްދަނީ",
+   "where": [
+    "assets/views/queue_display.html:272"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:bcbd2a1d635233a5",
+   "dv": "ދެން އޮތް",
+   "where": [
+    "assets/views/queue_display.html:272"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:fcf958f2a5daf523",
+   "dv": "ކުރިއަށް އޮތް",
+   "where": [
+    "assets/views/queue_display.html:272"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:6506ee446f779ea8",
+   "dv": "ޓޯކަން",
+   "where": [
+    "assets/views/queue_display.html:347"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:b769325cc2f0358b",
+   "dv": "ކައުންޓަރު",
+   "where": [
+    "assets/views/queue_display.html:348"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:80b50b1b895db53a",
+   "dv": "މެސެޖު ވީޑިއޯ",
+   "where": [
+    "assets/views/queue_display.html:193"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:a9ce2f89f2b83a40",
+   "dv": "މިއަދުގެ ޝަރީޢަތުގެ މަޖިލިސްތައް",
+   "where": [
+    "assets/views/queue_display.html:201"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:2d91db15e91dfb65",
+   "dv": "ގަޑި",
+   "where": [
+    "assets/views/queue_display.html:204",
+    "internal/httpserver/queueschedule.go:96"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:f92747b4295221aa",
+   "dv": "ޙާލަތު",
+   "where": [
+    "assets/views/queue_display.html:204",
+    "internal/httpserver/queueschedule.go:100"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:21271750d9252cb7",
+   "dv": "މިއަދު މަޖިލީހެއް ޝެޑިއުލްކުރެވިފައެއް ނެތް",
+   "where": [
+    "assets/views/queue_display.html:208"
+   ],
+   "group": "page: queue_display",
+   "context": ""
+  },
+  {
+   "key": "t:9445fbdfb9ee3839",
+   "dv": "ޕޭމަންޓް ވައުޗަރ",
+   "where": [
+    "assets/views/voucher.html:173"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "PAYMENT VOUCHER"
+  },
+  {
+   "key": "t:bd5cb2687d8d96a4",
+   "dv": "އެކައުންޓް",
+   "where": [
+    "assets/views/voucher.html:174"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Acct.No."
+  },
+  {
+   "key": "t:788cb03114092129",
+   "dv": "ބާވަތް",
+   "where": [
+    "assets/views/voucher.html:178"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Type"
+  },
+  {
+   "key": "t:4371f19759ef2bab",
+   "dv": "އޮފީސް",
+   "where": [
+    "assets/views/voucher.html:182"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Agency"
+  },
+  {
+   "key": "t:963b0de817000493",
+   "dv": "ތާރީޚް",
+   "where": [
+    "assets/views/voucher.html:184",
+    "internal/eforms/spec.go:184"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Date"
+  },
+  {
+   "key": "t:2499007b774c2c0f",
+   "dv": "ބ.އޭރިއާ",
+   "where": [
+    "assets/views/voucher.html:188"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Biz. Area"
+  },
+  {
+   "key": "t:1f3d0f09c3fcde12",
+   "dv": "ޕީވީ",
+   "where": [
+    "assets/views/voucher.html:190"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "PV.No."
+  },
+  {
+   "key": "t:06fd61e609623ef8",
+   "dv": "ލިބޭފަރާތް",
+   "where": [
+    "assets/views/voucher.html:194"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Vendor"
+  },
+  {
+   "key": "t:a5cb1e8f5d14eb52",
+   "dv": "އިންވޮއިސްގެ ޢަދަދު",
+   "where": [
+    "assets/views/voucher.html:196"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Invoice(s)"
+  },
+  {
+   "key": "t:d6c8e5f0d39ebec8",
+   "dv": "ނޯޓް",
+   "where": [
+    "assets/views/voucher.html:200"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Note"
+  },
+  {
+   "key": "t:80933db7e1911a6e",
+   "dv": "އިންވޮއިސްތަކުގެ ތަފްޞީލް",
+   "where": [
+    "assets/views/voucher.html:205"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Invoice Details"
+  },
+  {
+   "key": "t:cb0a83b113a5a80d",
+   "dv": "ފައިސާ",
+   "where": [
+    "assets/views/voucher.html:209"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Doc. Currency"
+  },
+  {
+   "key": "t:9f06d0927f166d57",
+   "dv": "އެކްސްޗޭންޖް ރޭޓް",
+   "where": [
+    "assets/views/voucher.html:211"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Doc. Curr. to MVR Exchange Rate"
+  },
+  {
+   "key": "t:09fa4e141718cad3",
+   "dv": "މުޅި ޖުމްލަ",
+   "where": [
+    "assets/views/voucher.html:221"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Gross Total"
+  },
+  {
+   "key": "t:db8b8df9254dd818",
+   "dv": "ފައިސާ ދެއްކުމަށް ހުއްދަދިނުން",
+   "where": [
+    "assets/views/voucher.html:236"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Payment Authorisation"
+  },
+  {
+   "key": "t:e5d90a71d799bee5",
+   "dv": "ތައްޔާރު ކުރި",
+   "where": [
+    "assets/views/voucher.html:237"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Prepared by"
+  },
+  {
+   "key": "t:07a3c83c74cbc993",
+   "dv": "ޗެކް ކުރި",
+   "where": [
+    "assets/views/voucher.html:238"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Verified by"
+  },
+  {
+   "key": "t:cfa7f0a2577be48e",
+   "dv": "ހުއްދަ ދިން",
+   "where": [
+    "assets/views/voucher.html:239",
+    "assets/views/voucher.html:240"
+   ],
+   "group": "page: voucher",
+   "context": "shown beside its English",
+   "en": "Authorised by"
+  },
+  {
+   "key": "t:ca1b47fb20e10e35",
+   "dv": "ޖަނަވަރީ",
+   "where": [
+    "internal/dhivehidate/dhivehidate.go:22"
+   ],
+   "group": "ui: dhivehidate",
+   "context": ""
+  },
+  {
+   "key": "t:affd7875d24e18b7",
+   "dv": "ފެބުރުވަރީ",
+   "where": [
+    "internal/dhivehidate/dhivehidate.go:23"
+   ],
+   "group": "ui: dhivehidate",
+   "context": ""
+  },
+  {
+   "key": "t:4d5c54eba51e1cc2",
+   "dv": "މާރިޗު",
+   "where": [
+    "internal/dhivehidate/dhivehidate.go:24"
+   ],
+   "group": "ui: dhivehidate",
+   "context": ""
+  },
+  {
+   "key": "t:31ebf0f6abeff02f",
+   "dv": "އެޕްރީލު",
+   "where": [
+    "internal/dhivehidate/dhivehidate.go:25"
+   ],
+   "group": "ui: dhivehidate",
+   "context": ""
+  },
+  {
+   "key": "t:4efafbd02dd8b1bc",
+   "dv": "ޖޫން",
+   "where": [
+    "internal/dhivehidate/dhivehidate.go:27"
+   ],
+   "group": "ui: dhivehidate",
+   "context": ""
+  },
+  {
+   "key": "t:f7c19629f53facf3",
+   "dv": "ޖުލައި",
+   "where": [
+    "internal/dhivehidate/dhivehidate.go:28"
+   ],
+   "group": "ui: dhivehidate",
+   "context": ""
+  },
+  {
+   "key": "t:a3366ae30455aa59",
+   "dv": "އޮގަސްޓު",
+   "where": [
+    "internal/dhivehidate/dhivehidate.go:29"
+   ],
+   "group": "ui: dhivehidate",
+   "context": ""
+  },
+  {
+   "key": "t:c6662da1ae71f5dc",
+   "dv": "ސެޕްޓެންބަރު",
+   "where": [
+    "internal/dhivehidate/dhivehidate.go:30"
+   ],
+   "group": "ui: dhivehidate",
+   "context": ""
+  },
+  {
+   "key": "t:46e231482b1a6bae",
+   "dv": "އޮކްޓޫބަރު",
+   "where": [
+    "internal/dhivehidate/dhivehidate.go:31"
+   ],
+   "group": "ui: dhivehidate",
+   "context": ""
+  },
+  {
+   "key": "t:ac12ef9a5864aa6a",
+   "dv": "ނޮވެންބަރު",
+   "where": [
+    "internal/dhivehidate/dhivehidate.go:32"
+   ],
+   "group": "ui: dhivehidate",
+   "context": ""
+  },
+  {
+   "key": "t:6cac2c5820672c3c",
+   "dv": "ޑިސެންބަރު",
+   "where": [
+    "internal/dhivehidate/dhivehidate.go:33"
+   ],
+   "group": "ui: dhivehidate",
+   "context": ""
+  },
+  {
+   "key": "t:d42b97a938847e9d",
+   "dv": "ފޯމު ހުށަހަޅަނީ",
+   "where": [
+    "internal/eforms/spec.go:176"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:07ba355c5aee0d3f",
+   "dv": "ހުށަހަޅާ ފަރާތުގެ ނަން",
+   "where": [
+    "internal/eforms/spec.go:177"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:b23a93633be6a45e",
+   "dv": "ހުށަހަޅާ ފަރާތުގެ ފޯނު ނަންބަރު",
+   "where": [
+    "internal/eforms/spec.go:178"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:f0cbe74d30113b17",
+   "dv": "ބާރުދިން ފަރާތުގެ އައިޑީ ކާޑު",
+   "where": [
+    "internal/eforms/spec.go:179"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:530eee890d91acd6",
+   "dv": "ބާރުލިބުނު ފަރާތުގެ އައިޑީ ކާޑު",
+   "where": [
+    "internal/eforms/spec.go:180"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:1343973e7db131f6",
+   "dv": "ބާރުދިން ލިޔުން",
+   "where": [
+    "internal/eforms/spec.go:181"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:454bf09e84eaa753",
+   "dv": "ބާރުދިން ލިޔުންތައް",
+   "where": [
+    "internal/eforms/spec.go:182"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:a1bc89868a887ec5",
+   "dv": "ހުށަހަޅާފަރާތުގެ ނަން",
+   "where": [
+    "internal/eforms/spec.go:183"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:b1a3d28ef0093ab2",
+   "dv": "ސޮއި",
+   "where": [
+    "internal/eforms/spec.go:185"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:16af0c57036d8a78",
+   "dv": "ފޮޓޯ",
+   "where": [
+    "internal/eforms/spec.go:186",
+    "internal/eforms/spec.go:187"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:fc8312b790092224",
+   "dv": "ފައިސާ ދެއްކި ރަސީދު",
+   "where": [
+    "internal/eforms/spec.go:188"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:7038f1aa56c95c44",
+   "dv": "އެސްއެމްއެސް ފޮނުވާ ނަންބަރު",
+   "where": [
+    "internal/eforms/spec.go:189"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:98658a555a30e228",
+   "dv": "އީމެއިލް",
+   "where": [
+    "internal/eforms/spec.go:190"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:19a60efa005271d0",
+   "dv": "(ޕާސްޕޯޓު)",
+   "where": [
+    "internal/eforms/spec.go:305"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:02767cffed50ca38",
+   "dv": "އިޤްރާރު",
+   "where": [
+    "internal/eforms/spec.go:440",
+    "internal/eforms/spec.go:457"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:69ce39bbcdb2a7b5",
+   "dv": "ނޮޓިފިކޭޝަން",
+   "where": [
+    "internal/eforms/spec.go:441",
+    "internal/eforms/spec.go:458"
+   ],
+   "group": "ui: eforms",
+   "context": ""
+  },
+  {
+   "key": "t:367c42bfec5c4a48",
+   "dv": "ހުށަހެޅިފައި",
+   "where": [
+    "internal/httpserver/eforms.go:182",
+    "internal/httpserver/eforms_citizen.go:36"
+   ],
+   "group": "ui: httpserver",
+   "context": ""
+  },
+  {
+   "key": "t:edb664552083b8b2",
+   "dv": "ޕްރޮސެސް ކުރަނީ",
+   "where": [
+    "internal/httpserver/eforms.go:183",
+    "internal/httpserver/eforms.go:186",
+    "internal/httpserver/eforms_citizen.go:37"
+   ],
+   "group": "ui: httpserver",
+   "context": ""
+  },
+  {
+   "key": "t:672a88f57207276f",
+   "dv": "ޕެންޑިންގް",
+   "where": [
+    "internal/httpserver/eforms.go:184",
+    "internal/httpserver/eforms_citizen.go:38"
+   ],
+   "group": "ui: httpserver",
+   "context": ""
+  },
+  {
+   "key": "t:ddf84bf4944a5f4b",
+   "dv": "އިޞްލާޙަށް ފޮނުވިފައި",
+   "where": [
+    "internal/httpserver/eforms.go:185",
+    "internal/httpserver/eforms_citizen.go:41"
+   ],
+   "group": "ui: httpserver",
+   "context": ""
+  },
+  {
+   "key": "t:f0765372db8c56c7",
+   "dv": "ޤަބޫލު ކުރެވިފައި",
+   "where": [
+    "internal/httpserver/eforms.go:187",
+    "internal/httpserver/eforms_citizen.go:39"
+   ],
+   "group": "ui: httpserver",
+   "context": ""
+  },
+  {
+   "key": "t:05c0d41d6b1a6536",
+   "dv": "ބޭރު ކުރެވިފައި",
+   "where": [
+    "internal/httpserver/eforms.go:188",
+    "internal/httpserver/eforms_citizen.go:40"
+   ],
+   "group": "ui: httpserver",
+   "context": ""
+  },
+  {
+   "key": "t:30cc33343dedbcb3",
+   "dv": "ޤަޟިއްޔާ ނަންބަރު",
+   "where": [
+    "internal/httpserver/queueschedule.go:98"
+   ],
+   "group": "ui: httpserver",
+   "context": ""
+  },
+  {
+   "key": "t:456347372de2886a",
+   "dv": "ތާރީޙް",
+   "where": [
+    "internal/httpserver/queueschedule.go:101"
+   ],
+   "group": "ui: httpserver",
+   "context": ""
+  }
+ ]
+}

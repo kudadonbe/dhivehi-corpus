@@ -1,0 +1,55 @@
+{
+ "format": "dhivehi-corpus/strings-1",
+ "app": "fc-website",
+ "name": "Family Court website (theme)",
+ "keyStyle": "text",
+ "strings": [
+  {
+   "key": "t:3515f91d35d743a6",
+   "dv": "<span class=\"light\">ހޯއްދެވި</span> <span class=\"highlight\">\"%1$s\"</span>",
+   "where": [
+    "functions.php:6"
+   ],
+   "group": "theme: functions",
+   "context": "contains HTML: keep the tags as they are; %s, %d … are filled in by the program: keep each one"
+  },
+  {
+   "key": "t:3f7296fb2c98c07a",
+   "dv": "ތިޔަ ހޯއްދަވާ މަޢުލޫމާތެއް ނުފެނުނު",
+   "where": [
+    "functions.php:123",
+    "functions.php:103",
+    "functions.php:105"
+   ],
+   "group": "theme: functions",
+   "context": ""
+  },
+  {
+   "key": "t:e376def671bfdcac",
+   "dv": "އަލުން ސާޗް ކޮށްލައްވާ!",
+   "where": [
+    "functions.php:128"
+   ],
+   "group": "theme: functions",
+   "context": ""
+  },
+  {
+   "key": "t:0e9ec82bb45a2c49",
+   "dv": "ހޯދާ",
+   "where": [
+    "functions.php:140"
+   ],
+   "group": "theme: functions",
+   "context": ""
+  },
+  {
+   "key": "t:d32ab2ea8b06927a",
+   "dv": "އީ-ފޯމް",
+   "where": [
+    "functions.php:198"
+   ],
+   "group": "theme: functions",
+   "context": ""
+  }
+ ]
+}

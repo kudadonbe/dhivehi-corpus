@@ -58,7 +58,9 @@ English content) goes in `<bdi dir="ltr">`, or `dir="auto"` on inputs.
 `firestore.rules` is edited directly. `scripts/build-rules.py` (+ `rules-head/tail.txt`) only
 records how the lexicon section was lifted from TaxiQ; do not re-run it.
 
-Scripts: `export-fc-eforms.py` produces `seed/fc-eforms.json` (checked by `src/core/seed.test.ts`);
+Scripts: `export-fc-eforms.py`, `export-madhoshi.py` and `export-fc-website.py` (shared code in
+`dvexport.py`) produce `seed/{app}.json` from a checkout of that app's repo (checked by
+`src/core/seed.test.ts`); they leave out other apps' copies (eForms specs), tests, and people's names;
 `migrate-taxiq.mjs` copies TaxiQ's corpus with firebase-admin (dry run unless `--write`; takes
 service-account files, docs/MIGRATION.md); `crawl-words.ts` (`pnpm crawl`, Node 24 runs the .ts directly)
 fills the word bank in `data/wordbank/` (docs/WORDBANK.md), logic in `src/core/words.ts` and `crawl.ts`:

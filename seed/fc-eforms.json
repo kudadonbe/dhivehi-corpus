@@ -5,10 +5,38 @@
  "keyStyle": "text",
  "strings": [
   {
+   "key": "t:0c258d0ebed68dbd",
+   "dv": "ފޮޓޯ، PDF ނުވަތަ ވޯޑް ފައިލެއް ހުށަހަޅުއްވާ",
+   "where": [
+    "class-fc-eforms-draft.php:449",
+    "eforms-flow.js:332"
+   ],
+   "group": "ui: drafts",
+   "context": ""
+  },
+  {
+   "key": "t:62bb9394bb40c30e",
+   "dv": "ފައިލް",
+   "where": [
+    "class-fc-eforms-draft.php:453"
+   ],
+   "group": "ui: drafts",
+   "context": ""
+  },
+  {
+   "key": "t:9742766955eb9f5c",
+   "dv": "MB އަށްވުރެ ބޮޑުވެގެން ނުވާނެ",
+   "where": [
+    "class-fc-eforms-draft.php:453"
+   ],
+   "group": "ui: drafts",
+   "context": ""
+  },
+  {
    "key": "t:367c42bfec5c4a48",
    "dv": "ހުށަހެޅިފައި",
    "where": [
-    "class-fc-eforms-filing.php:96"
+    "class-fc-eforms-filing.php:122"
    ],
    "group": "ui: status",
    "context": ""
@@ -17,7 +45,7 @@
    "key": "t:edb664552083b8b2",
    "dv": "ޕްރޮސެސް ކުރަނީ",
    "where": [
-    "class-fc-eforms-filing.php:97"
+    "class-fc-eforms-filing.php:123"
    ],
    "group": "ui: status",
    "context": ""
@@ -26,7 +54,7 @@
    "key": "t:672a88f57207276f",
    "dv": "ޕެންޑިންގް",
    "where": [
-    "class-fc-eforms-filing.php:98"
+    "class-fc-eforms-filing.php:124"
    ],
    "group": "ui: status",
    "context": ""
@@ -35,7 +63,7 @@
    "key": "t:f0765372db8c56c7",
    "dv": "ޤަބޫލު ކުރެވިފައި",
    "where": [
-    "class-fc-eforms-filing.php:99"
+    "class-fc-eforms-filing.php:125"
    ],
    "group": "ui: status",
    "context": ""
@@ -44,7 +72,7 @@
    "key": "t:05c0d41d6b1a6536",
    "dv": "ބޭރު ކުރެވިފައި",
    "where": [
-    "class-fc-eforms-filing.php:100"
+    "class-fc-eforms-filing.php:126"
    ],
    "group": "ui: status",
    "context": ""
@@ -53,7 +81,7 @@
    "key": "t:ddf84bf4944a5f4b",
    "dv": "އިޞްލާޙަށް ފޮނުވިފައި",
    "where": [
-    "class-fc-eforms-filing.php:101"
+    "class-fc-eforms-filing.php:127"
    ],
    "group": "ui: status",
    "context": ""
@@ -62,7 +90,7 @@
    "key": "t:1b8393c533ad6f4c",
    "dv": "ނިމިފައި",
    "where": [
-    "class-fc-eforms-filing.php:102"
+    "class-fc-eforms-filing.php:128"
    ],
    "group": "ui: status",
    "context": ""
@@ -71,7 +99,7 @@
    "key": "t:1d78ddfed6bc7789",
    "dv": "މި ޞަފްޙާއެއް ނުފެނުނެވެ.",
    "where": [
-    "class-fc-eforms-flow.php:133"
+    "class-fc-eforms-flow.php:148"
    ],
    "group": "ui: messages",
    "context": ""
@@ -80,8 +108,8 @@
    "key": "t:b5c2998f20bf7c64",
    "dv": "މި ފޯމު މިވަގުތު ލިބެން ނެތެވެ.",
    "where": [
-    "class-fc-eforms-flow.php:226",
-    "class-fc-eforms-flow.php:269"
+    "class-fc-eforms-flow.php:243",
+    "class-fc-eforms-flow.php:302"
    ],
    "group": "ui: messages",
    "context": ""
@@ -90,7 +118,7 @@
    "key": "t:c892fa1e6ada41fb",
    "dv": "މިވަގުތު ފޯމު ފުރުއްވޭކަށް ނެތެވެ. ކޮޅަކަށްފަހު އަލުން މަސައްކަތް ކުރައްވާ.",
    "where": [
-    "class-fc-eforms-flow.php:229"
+    "class-fc-eforms-flow.php:246"
    ],
    "group": "ui: messages",
    "context": ""
@@ -99,9 +127,9 @@
    "key": "t:36302aa13af47b82",
    "dv": "މި ރެފަރެންސް ނަންބަރަށް ފޯމެއް ނުފެނުނު. ނަންބަރު ޗެކް ކުރައްވާ.",
    "where": [
-    "class-fc-eforms-flow.php:276",
-    "class-fc-eforms-flow.php:742",
-    "class-fc-eforms-render.php:1032"
+    "class-fc-eforms-flow.php:290",
+    "class-fc-eforms-flow.php:950",
+    "class-fc-eforms-render.php:1328"
    ],
    "group": "ui: messages",
    "context": ""
@@ -110,16 +138,7 @@
    "key": "t:f7f960506c94b1b7",
    "dv": "މި ޞަފްޙާގެ މުއްދަތު ހަމަވެއްޖެއެވެ. ފޯމު އަލުން ހުޅުއްވާ.",
    "where": [
-    "class-fc-eforms-flow.php:323"
-   ],
-   "group": "ui: messages",
-   "context": ""
-  },
-  {
-   "key": "t:7b4a04e830939c09",
-   "dv": "ކޯޑު ފޮނުވޭނީ ދިވެހިރާއްޖޭގެ މޯބައިލް ނަންބަރަކަށެވެ.",
-   "where": [
-    "class-fc-eforms-flow.php:633"
+    "class-fc-eforms-flow.php:423"
    ],
    "group": "ui: messages",
    "context": ""
@@ -128,7 +147,7 @@
    "key": "t:dcd5214224a51e6e",
    "dv": "އަލުން ކޯޑެއް ފޮނުވޭނީ",
    "where": [
-    "class-fc-eforms-flow.php:684"
+    "class-fc-eforms-flow.php:879"
    ],
    "group": "ui: messages",
    "context": ""
@@ -137,7 +156,7 @@
    "key": "t:fa9a0530c0e15d06",
    "dv": "ސިކުންތު ފަހުންނެވެ.",
    "where": [
-    "class-fc-eforms-flow.php:684"
+    "class-fc-eforms-flow.php:879"
    ],
    "group": "ui: messages",
    "context": ""
@@ -146,7 +165,7 @@
    "key": "t:9d5a14c2d109c78e",
    "dv": "މި ނަންބަރަށް މިހާރު އިތުރު ކޯޑެއް ނުފޮނުވޭނެއެވެ. ކޮޅަކަށްފަހު އަލުން މަސައްކަތް ކުރައްވާ.",
    "where": [
-    "class-fc-eforms-flow.php:686"
+    "class-fc-eforms-flow.php:881"
    ],
    "group": "ui: messages",
    "context": ""
@@ -155,7 +174,7 @@
    "key": "t:dbc5872f4c566106",
    "dv": "ޞައްޙަ ފޯނު ނަންބަރެއް ޖައްސަވާ",
    "where": [
-    "class-fc-eforms-flow.php:688"
+    "class-fc-eforms-flow.php:883"
    ],
    "group": "ui: messages",
    "context": ""
@@ -164,8 +183,8 @@
    "key": "t:c45bf9f42f8c4a28",
    "dv": "ޖެއްސެވި ކޯޑު ރަނގަޅެއް ނޫނެވެ.",
    "where": [
-    "class-fc-eforms-flow.php:690",
-    "class-fc-eforms-flow.php:701"
+    "class-fc-eforms-flow.php:887",
+    "class-fc-eforms-flow.php:898"
    ],
    "group": "ui: messages",
    "context": ""
@@ -174,7 +193,7 @@
    "key": "t:4bd26691cc09be2c",
    "dv": "ކޯޑުގެ މުއްދަތު ހަމަވެއްޖެއެވެ. އައު ކޯޑެއް ފޮނުއްވާ.",
    "where": [
-    "class-fc-eforms-flow.php:693"
+    "class-fc-eforms-flow.php:890"
    ],
    "group": "ui: messages",
    "context": ""
@@ -183,7 +202,7 @@
    "key": "t:e7cd25e102ef2ae2",
    "dv": "ކޯޑު ގިނަ ފަހަރު ނުބައިކޮށް ޖެއްސެވިއްޖެއެވެ. އައު ކޯޑެއް ފޮނުއްވާ.",
    "where": [
-    "class-fc-eforms-flow.php:695"
+    "class-fc-eforms-flow.php:892"
    ],
    "group": "ui: messages",
    "context": ""
@@ -192,7 +211,7 @@
    "key": "t:1408aad649a20a4b",
    "dv": "މިވަގުތު SMS ފޮނުވޭކަށް ނެތެވެ. ކޮޅަކަށްފަހު އަލުން މަސައްކަތް ކުރައްވާ.",
    "where": [
-    "class-fc-eforms-flow.php:699"
+    "class-fc-eforms-flow.php:896"
    ],
    "group": "ui: messages",
    "context": ""
@@ -201,7 +220,7 @@
    "key": "t:fcf9c169c0a44098",
    "dv": "މިވަގުތު ފޯމު ހުށަހެޅޭކަށް ނެތެވެ. ކޮޅަކަށްފަހު އަލުން މަސައްކަތް ކުރައްވާ.",
    "where": [
-    "class-fc-eforms-flow.php:707"
+    "class-fc-eforms-flow.php:904"
    ],
    "group": "ui: messages",
    "context": ""
@@ -210,7 +229,7 @@
    "key": "t:10d62481b162b102",
    "dv": "ފޯމު ހުށަހެޅުމުގައި މައްސަލައެއް ދިމާވިއެވެ. އަލުން މަސައްކަތް ކުރައްވާ.",
    "where": [
-    "class-fc-eforms-flow.php:727"
+    "class-fc-eforms-flow.php:929"
    ],
    "group": "ui: messages",
    "context": ""
@@ -219,16 +238,79 @@
    "key": "t:d32ab2ea8b06927a",
    "dv": "އީ-ފޯމް",
    "where": [
-    "class-fc-eforms-pages.php:58"
+    "class-fc-eforms-pages.php:59"
    ],
-   "group": "ui",
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:1aa46aa1e7e86df5",
+   "dv": "ޞަފްޙާ އަލުން ލޯޑްވުމުގެ ކުރިން ތިޔަ ލިޔުއްވި ޖަވާބުތައް އަނބުރާ ގެނެވިއްޖެ.",
+   "where": [
+    "class-fc-eforms-render.php:37"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:2e9f98127b7c4902",
+   "dv": "ކުރީ ގޮތަށް",
+   "where": [
+    "class-fc-eforms-render.php:38"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:d43c69428f03afa9",
+   "dv": "ތިޔަ ލިޔުއްވާ ޖަވާބުތައް ފޯމު ހުށަހަޅަންދެން މި ފޯނުގައި ވެސް ރައްކާވެއެވެ. އެހެން މީހުންނާ ހިއްސާކުރާ ފޯނެއް ނަމަ، އެ ޖަވާބުތައް ފޮހެލައްވާ.",
+   "where": [
+    "class-fc-eforms-render.php:39"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:f11adaa765941865",
+   "dv": "މި ފޯނުން ފޮހެލާ",
+   "where": [
+    "class-fc-eforms-render.php:40"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:cbfec0cbbbfe7b8a",
+   "dv": "މި ފޯނުން ފޮހެލެވިއްޖެ.",
+   "where": [
+    "class-fc-eforms-render.php:41"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:9eb66a687ee8a91a",
+   "dv": "ކޯޑު ފޮނުވިއްޖެއެވެ.",
+   "where": [
+    "class-fc-eforms-render.php:167"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:be5237f83c4e479c",
+   "dv": "މިނެޓުގެ ތެރޭގައި ކޯޑު ޖައްސަވާ.",
+   "where": [
+    "class-fc-eforms-render.php:167"
+   ],
+   "group": "ui: pages",
    "context": ""
   },
   {
    "key": "t:ae8e61f6c17b1fdd",
    "dv": "\" class=\"back-link\">→ ފޯމުތައް</a></p></div>",
    "where": [
-    "class-fc-eforms-render.php:165"
+    "class-fc-eforms-render.php:319"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -237,7 +319,7 @@
    "key": "t:336fe298672cc3c5",
    "dv": "</span><div><span class=\"dv step-errors-title\">ފުރިހަމަނުވާ ބައިތައް:</span><ul>",
    "where": [
-    "class-fc-eforms-render.php:201"
+    "class-fc-eforms-render.php:335"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -246,7 +328,7 @@
    "key": "t:ecc6d2ac45c5031a",
    "dv": "ފަހަތަށް",
    "where": [
-    "class-fc-eforms-render.php:211"
+    "class-fc-eforms-render.php:369"
    ],
    "group": "ui: pages",
    "context": ""
@@ -255,7 +337,7 @@
    "key": "t:ad49bad31863221d",
    "dv": "ރިވިއު ކުރުމަށް",
    "where": [
-    "class-fc-eforms-render.php:213"
+    "class-fc-eforms-render.php:371"
    ],
    "group": "ui: pages",
    "context": ""
@@ -264,26 +346,84 @@
    "key": "t:20240f1475f098fa",
    "dv": "ކުރިއަށް",
    "where": [
-    "class-fc-eforms-render.php:213",
-    "class-fc-eforms-render.php:1128"
+    "class-fc-eforms-render.php:371",
+    "class-fc-eforms-render.php:1489"
    ],
    "group": "ui: pages",
    "context": ""
   },
   {
-   "key": "t:c39e797f85c8081d",
-   "dv": "<div class=\"wizard-nav-row no-print form-restart-row\"><button type=\"submit\" name=\"_action\" value=\"restart\" class=\"wizard-restart\" formnovalidate data-confirm=\"ފޯމު އަލުން ފައްޓަވަންތޯ؟ މިހާތަނަށް ފުރުއްވާފައިވާ މަޢުލޫމާތު ފޮހެވޭނެއެވެ.\">↺ އަލުން ފައްޓަވާ</button></div>",
+   "key": "t:3839a125fefd9d74",
+   "dv": "އަލުން ފައްޓަވާ",
    "where": [
-    "class-fc-eforms-render.php:216"
+    "class-fc-eforms-render.php:379"
    ],
    "group": "ui: pages",
-   "context": "contains HTML: keep the tags as they are"
+   "context": ""
+  },
+  {
+   "key": "t:d640e2415da7131c",
+   "dv": "ފޯމު އަލުން ފައްޓަވަންތޯ؟",
+   "where": [
+    "class-fc-eforms-render.php:451"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:5879890ca3116212",
+   "dv": "މިހާތަނަށް ފުރުއްވާފައިވާ މަޢުލޫމާތު ފޮހެވޭނެއެވެ.",
+   "where": [
+    "class-fc-eforms-render.php:452"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:8fb50190cd2bf5a7",
+   "dv": "ނޫނެކޭ",
+   "where": [
+    "class-fc-eforms-render.php:454",
+    "Fm-C-B01:options.1.label_dv",
+    "Fm-C-B02:options.1.label_dv",
+    "Fm-C-B03C:options.1.label_dv",
+    "Fm-C-B04:options.1.label_dv",
+    "Fm-C-B05:options.1.label_dv",
+    "Fm-C-B07:options.1.label_dv",
+    "Fm-C-B12:options.1.label_dv",
+    "Fm-C-B15:options.1.label_dv",
+    "Fm-C-B16:options.1.label_dv",
+    "Fm-C-B17:options.1.label_dv",
+    "Fm-C-B20:options.1.label_dv"
+   ],
+   "group": "form: shared by several forms",
+   "context": ""
+  },
+  {
+   "key": "t:986278165e90b03d",
+   "dv": "އާނއެކޭ",
+   "where": [
+    "class-fc-eforms-render.php:455",
+    "Fm-C-B01:options.0.label_dv",
+    "Fm-C-B02:options.0.label_dv",
+    "Fm-C-B03C:options.0.label_dv",
+    "Fm-C-B04:options.0.label_dv",
+    "Fm-C-B05:options.0.label_dv",
+    "Fm-C-B07:options.0.label_dv",
+    "Fm-C-B12:options.0.label_dv",
+    "Fm-C-B15:options.0.label_dv",
+    "Fm-C-B16:options.0.label_dv",
+    "Fm-C-B17:options.0.label_dv",
+    "Fm-C-B20:options.0.label_dv"
+   ],
+   "group": "form: shared by several forms",
+   "context": ""
   },
   {
    "key": "t:e00f6c81dcb3838c",
    "dv": "<aside class=\"step-nav no-print\" id=\"stepNav\" aria-label=\"ފޯމުގެ ބައިތައް\"><ol class=\"step-list\">",
    "where": [
-    "class-fc-eforms-render.php:257"
+    "class-fc-eforms-render.php:499"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -292,7 +432,7 @@
    "key": "t:823895680352ec05",
    "dv": "ރެފަރެންސް ނަންބަރު:",
    "where": [
-    "class-fc-eforms-render.php:273"
+    "class-fc-eforms-render.php:515"
    ],
    "group": "ui: pages",
    "context": ""
@@ -301,8 +441,8 @@
    "key": "t:32c6ebff880d00ac",
    "dv": "ކޮޕީ ކުރައްވާ",
    "where": [
-    "class-fc-eforms-render.php:275",
-    "eforms-flow.js:385"
+    "class-fc-eforms-render.php:517",
+    "eforms-flow.js:402"
    ],
    "group": "ui: pages",
    "context": ""
@@ -311,7 +451,7 @@
    "key": "t:49b310336f4f3c68",
    "dv": "ނަންބަރު ރައްކާކުރުމަށް — ފޯމުގެ އަޕްޑޭޓް ބެލޭނީ ހަމައެކަނި މި ނަންބަރު ބޭނުންކޮށްގެންނެވެ.",
    "where": [
-    "class-fc-eforms-render.php:276"
+    "class-fc-eforms-render.php:518"
    ],
    "group": "ui: pages",
    "context": ""
@@ -320,7 +460,7 @@
    "key": "t:7d926f647d390333",
    "dv": "ކުރީގެ ބައިތަކުގައި ހުށަހަޅުއްވާފައިވާ ލިޔުންތައް:",
    "where": [
-    "class-fc-eforms-render.php:346"
+    "class-fc-eforms-render.php:588"
    ],
    "group": "ui: pages",
    "context": ""
@@ -329,8 +469,8 @@
    "key": "t:e083806d0b1ae9fb",
    "dv": "ނެތް",
    "where": [
-    "class-fc-eforms-render.php:360",
-    "class-fc-eforms-render.php:386"
+    "class-fc-eforms-render.php:602",
+    "class-fc-eforms-render.php:628"
    ],
    "group": "ui: pages",
    "context": ""
@@ -339,10 +479,10 @@
    "key": "t:abafd68e32471db0",
    "dv": "ފޯމު ހުށަހަޅަނީ ކާކު؟",
    "where": [
-    "class-fc-eforms-render.php:393",
-    "class-fc-eforms-render.php:1092",
-    "class-fc-eforms-spec.php:251",
-    "class-fc-eforms-spec.php:453",
+    "class-fc-eforms-render.php:635",
+    "class-fc-eforms-render.php:1453",
+    "class-fc-eforms-spec.php:836",
+    "class-fc-eforms-spec.php:1038",
     "Fm-C-B01:steps.1.question_dv",
     "Fm-C-B02:steps.1.question_dv",
     "Fm-C-B03C:steps.1.question_dv",
@@ -363,9 +503,9 @@
    "key": "t:02e194044af049e8",
    "dv": "ފޯމު ފީ",
    "where": [
-    "class-fc-eforms-render.php:415",
-    "class-fc-eforms-render.php:416",
-    "class-fc-eforms-spec.php:456"
+    "class-fc-eforms-render.php:657",
+    "class-fc-eforms-render.php:658",
+    "class-fc-eforms-spec.php:1041"
    ],
    "group": "ui: pages",
    "context": ""
@@ -374,7 +514,7 @@
    "key": "t:cfb2b400f201ef95",
    "dv": "އިރުޝާދު ؟",
    "where": [
-    "class-fc-eforms-render.php:416"
+    "class-fc-eforms-render.php:658"
    ],
    "group": "ui: pages",
    "context": ""
@@ -383,7 +523,7 @@
    "key": "t:fc06da3e6a17d5bc",
    "dv": "ބަނޑޭރި ޕޭ މެދުވެރިކޮށް ފީ ދެއްކެވުމަށް: ލިންކުން ބަނޑޭރި ޕޭ ހުޅުއްވައި، ފެމިލީ ކޯޓު ޚިޔާރުކުރައްވައި، ރެފަރެންސް ނަންބަރުގެ ގޮތުގައި ތިޔަ ފަރާތުގެ އައިޑީ ކާޑު ނަންބަރު ޖައްސަވާ. ފައިސާ ދެއްކެވުމަށްފަހު ލިބޭ ރަސީދު ތިރީގައި އަޕްލޯޑް ކުރައްވާ.",
    "where": [
-    "class-fc-eforms-render.php:417"
+    "class-fc-eforms-render.php:659"
    ],
    "group": "ui: pages",
    "context": ""
@@ -392,7 +532,7 @@
    "key": "t:7b7a004339c45951",
    "dv": "ވީޑިއޯ އިރުޝާދު — ތައްޔާރުވަމުން",
    "where": [
-    "class-fc-eforms-render.php:418"
+    "class-fc-eforms-render.php:660"
    ],
    "group": "ui: pages",
    "context": ""
@@ -401,7 +541,7 @@
    "key": "t:fecb68be2e23c843",
    "dv": "ފީ:",
    "where": [
-    "class-fc-eforms-render.php:419"
+    "class-fc-eforms-render.php:661"
    ],
    "group": "ui: pages",
    "context": ""
@@ -410,7 +550,7 @@
    "key": "t:ab363763ae3b199b",
    "dv": ".00 ރުފިޔާ",
    "where": [
-    "class-fc-eforms-render.php:419"
+    "class-fc-eforms-render.php:661"
    ],
    "group": "ui: pages",
    "context": ""
@@ -419,7 +559,7 @@
    "key": "t:c3fbfbd9262e8db9",
    "dv": "ޕޭމަންޓް ގޭޓްވޭ ހުޅުއްވާ",
    "where": [
-    "class-fc-eforms-render.php:420"
+    "class-fc-eforms-render.php:662"
    ],
    "group": "ui: pages",
    "context": ""
@@ -428,8 +568,8 @@
    "key": "t:e36860c9b76776eb",
    "dv": "ފައިސާ ދެއްކިކަމުގެ ރަސީދު",
    "where": [
-    "class-fc-eforms-render.php:421",
-    "class-fc-eforms-spec.php:255"
+    "class-fc-eforms-render.php:663",
+    "class-fc-eforms-spec.php:840"
    ],
    "group": "ui: pages",
    "context": ""
@@ -438,7 +578,7 @@
    "key": "t:20b3cd64ad071603",
    "dv": "ރަސީދުގެ ފޮޓޯ ނުވަތަ PDF",
    "where": [
-    "class-fc-eforms-render.php:423"
+    "class-fc-eforms-render.php:665"
    ],
    "group": "ui: pages",
    "context": ""
@@ -447,7 +587,7 @@
    "key": "t:0109d0fc996e2b4a",
    "dv": "މި ފޯމުގައި ހިމެނިފައިވާ މައުލޫމާތަކީ ތެދު ސައްހަ މައުލޫމާތެވެ.",
    "where": [
-    "class-fc-eforms-render.php:428"
+    "class-fc-eforms-render.php:670"
    ],
    "group": "ui: pages",
    "context": ""
@@ -456,8 +596,8 @@
    "key": "t:02767cffed50ca38",
    "dv": "އިޤްރާރު",
    "where": [
-    "class-fc-eforms-render.php:429",
-    "class-fc-eforms-spec.php:459"
+    "class-fc-eforms-render.php:671",
+    "class-fc-eforms-spec.php:1044"
    ],
    "group": "ui: pages",
    "context": ""
@@ -466,7 +606,7 @@
    "key": "t:aba3a3106743ebc8",
    "dv": "މިފޯމު ހުށަހެޅުމަށް",
    "where": [
-    "class-fc-eforms-render.php:434"
+    "class-fc-eforms-render.php:676"
    ],
    "group": "ui: pages",
    "context": ""
@@ -475,7 +615,7 @@
    "key": "t:da359a8eb72ebfc2",
    "dv": ".00ރ ދައްކައިފީމެވެ.",
    "where": [
-    "class-fc-eforms-render.php:434"
+    "class-fc-eforms-render.php:676"
    ],
    "group": "ui: pages",
    "context": ""
@@ -484,8 +624,8 @@
    "key": "t:7ddaa54b39c868f6",
    "dv": "ހުށަހަޅާފަރާތުގެ ނަން:",
    "where": [
-    "class-fc-eforms-render.php:443",
-    "class-fc-eforms-spec.php:259",
+    "class-fc-eforms-render.php:685",
+    "class-fc-eforms-spec.php:844",
     "Fm-C-B01:steps.8.name_label_dv",
     "Fm-C-B02:steps.9.name_label_dv",
     "Fm-C-B04:steps.9.name_label_dv",
@@ -503,7 +643,7 @@
    "key": "t:f9c09289288746b6",
    "dv": "ޕަވަރ އޮފް އެޓާރނީ ޙަވާލުވާ ފަރާތުގެ ނަން އޮޓޯއިން ފެނިފައި",
    "where": [
-    "class-fc-eforms-render.php:445"
+    "class-fc-eforms-render.php:687"
    ],
    "group": "ui: pages",
    "context": ""
@@ -512,8 +652,8 @@
    "key": "t:278402b442f69f14",
    "dv": "ތާރީޚް:",
    "where": [
-    "class-fc-eforms-render.php:448",
-    "class-fc-eforms-spec.php:260",
+    "class-fc-eforms-render.php:690",
+    "class-fc-eforms-spec.php:845",
     "Fm-C-B01:steps.8.date_label_dv",
     "Fm-C-B02:steps.9.date_label_dv",
     "Fm-C-B03C:steps.11.date_label_dv",
@@ -540,8 +680,8 @@
    "key": "t:c9389890f48e1a14",
    "dv": "ސޮއި:",
    "where": [
-    "class-fc-eforms-render.php:451",
-    "class-fc-eforms-spec.php:261",
+    "class-fc-eforms-render.php:693",
+    "class-fc-eforms-spec.php:846",
     "Fm-C-B01:steps.8.sign_label_dv",
     "Fm-C-B02:steps.9.sign_label_dv",
     "Fm-C-B03C:steps.11.sign_label_dv",
@@ -563,7 +703,7 @@
    "key": "t:f8b34ed3ca45044c",
    "dv": "ތިރީގައިވާ ގޮޅީގައި ސޮއި ކުރައްވާ",
    "where": [
-    "class-fc-eforms-render.php:452"
+    "class-fc-eforms-render.php:694"
    ],
    "group": "ui: pages",
    "context": ""
@@ -572,9 +712,9 @@
    "key": "t:b03b4ca6b50a8c41",
    "dv": "ފޮހެލާ",
    "where": [
-    "class-fc-eforms-render.php:455",
-    "class-fc-eforms-render.php:816",
-    "class-fc-eforms-render.php:826"
+    "class-fc-eforms-render.php:697",
+    "class-fc-eforms-render.php:1109",
+    "class-fc-eforms-render.php:1119"
    ],
    "group": "ui: pages",
    "context": ""
@@ -583,7 +723,7 @@
    "key": "t:6076fc84e0fff500",
    "dv": "✓ ސޮއި ކުރެވިއްޖެ",
    "where": [
-    "class-fc-eforms-render.php:456"
+    "class-fc-eforms-render.php:698"
    ],
    "group": "ui: pages",
    "context": ""
@@ -592,8 +732,8 @@
    "key": "t:36f62f18a5bb1311",
    "dv": "ސެލްފީ (ފޮޓޯ ނެގުން)",
    "where": [
-    "class-fc-eforms-render.php:459",
-    "class-fc-eforms-spec.php:262"
+    "class-fc-eforms-render.php:701",
+    "class-fc-eforms-spec.php:847"
    ],
    "group": "ui: pages",
    "context": ""
@@ -602,7 +742,7 @@
    "key": "t:81de8f162a6ef02e",
    "dv": "ކެމެރާ ހުޅުވާ",
    "where": [
-    "class-fc-eforms-render.php:466"
+    "class-fc-eforms-render.php:708"
    ],
    "group": "ui: pages",
    "context": ""
@@ -611,7 +751,7 @@
    "key": "t:829c4d84f4b91f41",
    "dv": "ފޮޓޯ ނަންގަވާ",
    "where": [
-    "class-fc-eforms-render.php:467"
+    "class-fc-eforms-render.php:709"
    ],
    "group": "ui: pages",
    "context": ""
@@ -620,7 +760,7 @@
    "key": "t:010c5bbaefbec764",
    "dv": "އަލުން ނަންގަވާ",
    "where": [
-    "class-fc-eforms-render.php:468"
+    "class-fc-eforms-render.php:710"
    ],
    "group": "ui: pages",
    "context": ""
@@ -629,7 +769,7 @@
    "key": "t:56cc47400a42b45f",
    "dv": "✓ ފޮޓޯ ނެގިއްޖެ",
    "where": [
-    "class-fc-eforms-render.php:470"
+    "class-fc-eforms-render.php:712"
    ],
    "group": "ui: pages",
    "context": ""
@@ -638,7 +778,7 @@
    "key": "t:9311be914774724e",
    "dv": "ކެމެރާއެއް ނެތްނަމަ ފޮޓޯއެއް އެޓޭޗް ކުރައްވާ",
    "where": [
-    "class-fc-eforms-render.php:471"
+    "class-fc-eforms-render.php:713"
    ],
    "group": "ui: pages",
    "context": ""
@@ -647,8 +787,8 @@
    "key": "t:64e812383dca2d95",
    "dv": "ފޯމު ބަލައި ހުށަހެޅުން",
    "where": [
-    "class-fc-eforms-render.php:478",
-    "class-fc-eforms-spec.php:465"
+    "class-fc-eforms-render.php:720",
+    "class-fc-eforms-spec.php:1050"
    ],
    "group": "ui: pages",
    "context": ""
@@ -657,7 +797,7 @@
    "key": "t:716d6e9c07805f96",
    "dv": "<div class=\"notify-block\" id=\"notifyBlock\"><p class=\"dv\" style=\"margin:0 0 10px;font-weight:600;\">ފޯމު ހުށަހެޅުނުކަމުގެ ނޮޓިފިކޭޝަން މި ނަންބަރު އަދި މި އީމެއިލް އަށް ފޮނުވިފައި ވާނެއެވެ.</p>",
    "where": [
-    "class-fc-eforms-render.php:490"
+    "class-fc-eforms-render.php:732"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -666,9 +806,9 @@
    "key": "t:c63d6f0f0a4a3017",
    "dv": "ފޯނު ނަންބަރު",
    "where": [
-    "class-fc-eforms-render.php:491",
-    "class-fc-eforms-spec.php:162",
-    "class-fc-eforms-spec.php:267",
+    "class-fc-eforms-render.php:733",
+    "class-fc-eforms-spec.php:747",
+    "class-fc-eforms-spec.php:852",
     "Fm-C-B02:fields.6.label_dv",
     "Fm-C-B02:fields.13.label_dv",
     "Fm-C-B12:columns.4.label_dv",
@@ -683,8 +823,8 @@
    "key": "t:98658a555a30e228",
    "dv": "އީމެއިލް",
    "where": [
-    "class-fc-eforms-render.php:492",
-    "class-fc-eforms-spec.php:268"
+    "class-fc-eforms-render.php:734",
+    "class-fc-eforms-spec.php:853"
    ],
    "group": "ui: pages",
    "context": ""
@@ -693,26 +833,16 @@
    "key": "t:17f4c57924ce115d",
    "dv": "ފޯނު ނަންބަރު ކަށަވަރުކުރެވިއްޖެއެވެ.",
    "where": [
-    "class-fc-eforms-render.php:496"
+    "class-fc-eforms-render.php:738"
    ],
    "group": "ui: pages",
    "context": ""
   },
   {
-   "key": "t:c12bd28b03399df0",
-   "dv": "ފޯމު ހުށަހެޅުމުގެ ކުރިން، ފޯނު ނަންބަރު ކަށަވަރުކުރުމަށް SMS އިން ކޯޑެއް ފޮނުވޭނެއެވެ. ކޯޑު ފޮނުވޭނީ ދިވެހިރާއްޖޭގެ މޯބައިލް ނަންބަރަކަށެވެ.",
+   "key": "t:e9fd0f2bf6a85805",
+   "dv": "ފޯމު ހުށަހެޅުމުގެ ކުރިން، ފޯނު ނަންބަރު ކަށަވަރުކުރުމަށް SMS އިން ކޯޑެއް ފޮނުވޭނެއެވެ.",
    "where": [
-    "class-fc-eforms-render.php:498"
-   ],
-   "group": "ui: pages",
-   "context": ""
-  },
-  {
-   "key": "t:f9ab1c3effc9de5e",
-   "dv": "ކޯޑު ފޮނުވިއްޖެއެވެ. 5 މިނެޓުގެ ތެރޭގައި ކޯޑު ޖައްސަވާ.",
-   "where": [
-    "class-fc-eforms-render.php:500",
-    "class-fc-eforms-render.php:1048"
+    "class-fc-eforms-render.php:741"
    ],
    "group": "ui: pages",
    "context": ""
@@ -721,8 +851,8 @@
    "key": "t:d63dd2b002873abe",
    "dv": "ކޯޑު ކަށަވަރުކުރައްވާ",
    "where": [
-    "class-fc-eforms-render.php:502",
-    "class-fc-eforms-render.php:1048"
+    "class-fc-eforms-render.php:745",
+    "class-fc-eforms-render.php:1415"
    ],
    "group": "ui: pages",
    "context": ""
@@ -731,7 +861,7 @@
    "key": "t:7d1dfcf44f536d9f",
    "dv": "އަލުން ފޮނުއްވާ",
    "where": [
-    "class-fc-eforms-render.php:503"
+    "class-fc-eforms-render.php:746"
    ],
    "group": "ui: pages",
    "context": ""
@@ -740,8 +870,8 @@
    "key": "t:fb8f54e691441c1f",
    "dv": "ކޯޑު ފޮނުއްވާ",
    "where": [
-    "class-fc-eforms-render.php:505",
-    "class-fc-eforms-render.php:1050"
+    "class-fc-eforms-render.php:748",
+    "class-fc-eforms-render.php:1417"
    ],
    "group": "ui: pages",
    "context": ""
@@ -750,8 +880,8 @@
    "key": "t:5f46be5bc0943337",
    "dv": "ފޯމު ހުށަހެޅުން",
    "where": [
-    "class-fc-eforms-render.php:513",
-    "class-fc-eforms-render.php:514"
+    "class-fc-eforms-render.php:756",
+    "class-fc-eforms-render.php:757"
    ],
    "group": "ui: pages",
    "context": ""
@@ -760,7 +890,7 @@
    "key": "t:113d717940a4a159",
    "dv": "ކޯޓުގެ ބޭނުމަށް",
    "where": [
-    "class-fc-eforms-render.php:593",
+    "class-fc-eforms-render.php:836",
     "Fm-C-B01:steps.4.title_dv",
     "Fm-C-B01:fields.0.title_dv",
     "Fm-C-B02:steps.4.title_dv",
@@ -799,7 +929,7 @@
    "key": "t:05ea540f16316ffe",
    "dv": "/ޤަޟިއްޔާ ނަންބަރ/u",
    "where": [
-    "class-fc-eforms-render.php:605"
+    "class-fc-eforms-render.php:862"
    ],
    "group": "ui: pages",
    "context": ""
@@ -808,7 +938,7 @@
    "key": "t:62b38efae003786c",
    "dv": "ކޯޓުގެ ލިޔުންތަކުގައިވާ ގޮތަށް ލިޔުއްވާ",
    "where": [
-    "class-fc-eforms-render.php:608"
+    "class-fc-eforms-render.php:865"
    ],
    "group": "ui: pages",
    "context": ""
@@ -817,7 +947,7 @@
    "key": "t:9cc80aa2a81aa999",
    "dv": "ދިގު ވާނަމަ ވާޑު ފައިލެއް ހުށަހެޅުއްވޭނެ",
    "where": [
-    "class-fc-eforms-render.php:624"
+    "class-fc-eforms-render.php:881"
    ],
    "group": "ui: pages",
    "context": ""
@@ -826,7 +956,7 @@
    "key": "t:0f757ab6c2f44680",
    "dv": "\"><button type=\"button\" class=\"date-cal\" title=\"ކަލަންޑަރު\" aria-label=\"ކަލަންޑަރު\">",
    "where": [
-    "class-fc-eforms-render.php:728"
+    "class-fc-eforms-render.php:1021"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -835,7 +965,7 @@
    "key": "t:01e27d3a5444b7a5",
    "dv": "އައިޑީ ކާޑު",
    "where": [
-    "class-fc-eforms-render.php:745"
+    "class-fc-eforms-render.php:1038"
    ],
    "group": "ui: pages",
    "context": ""
@@ -844,7 +974,7 @@
    "key": "t:5ad756cb5a505007",
    "dv": "ޕާސްޕޯޓު",
    "where": [
-    "class-fc-eforms-render.php:746"
+    "class-fc-eforms-render.php:1039"
    ],
    "group": "ui: pages",
    "context": ""
@@ -853,8 +983,8 @@
    "key": "t:b68ebd96b16378b1",
    "dv": "އެޓޭޗް ކުރުމަށް",
    "where": [
-    "class-fc-eforms-render.php:813",
-    "eforms-flow.js:306"
+    "class-fc-eforms-render.php:1106",
+    "eforms-flow.js:322"
    ],
    "group": "ui: pages",
    "context": ""
@@ -863,8 +993,8 @@
    "key": "t:e74b4dbde256f778",
    "dv": "✓ ފައިލް ހުށަހެޅިފައި",
    "where": [
-    "class-fc-eforms-render.php:813",
-    "class-fc-eforms-render.php:826"
+    "class-fc-eforms-render.php:1106",
+    "class-fc-eforms-render.php:1119"
    ],
    "group": "ui: pages",
    "context": ""
@@ -873,7 +1003,7 @@
    "key": "t:8df1e312bb3061f8",
    "dv": "+ އިތުރު ފައިލެއް",
    "where": [
-    "class-fc-eforms-render.php:828"
+    "class-fc-eforms-render.php:1121"
    ],
    "group": "ui: pages",
    "context": ""
@@ -882,7 +1012,7 @@
    "key": "t:16af0c57036d8a78",
    "dv": "ފޮޓޯ",
    "where": [
-    "class-fc-eforms-render.php:837"
+    "class-fc-eforms-render.php:1130"
    ],
    "group": "ui: pages",
    "context": ""
@@ -891,7 +1021,7 @@
    "key": "t:8e8375b070c84933",
    "dv": "ފޯމާއެކު ހުށަހަޅަންޖެހޭ ތަކެތި ހަމައަށް ހުރިކަން ޔަޤީންކުރެއްވުމަށް މި ފާހަގަ ޖަހާށެވެ!",
    "where": [
-    "class-fc-eforms-render.php:855",
+    "class-fc-eforms-render.php:1148",
     "Fm-C-B01:fields.0.title_dv",
     "Fm-C-B02:fields.0.title_dv",
     "Fm-C-B04:fields.0.title_dv",
@@ -913,7 +1043,7 @@
    "key": "t:8ed4fbd8e659c61a",
    "dv": "1 އަތޮޅު",
    "where": [
-    "class-fc-eforms-render.php:896"
+    "class-fc-eforms-render.php:1189"
    ],
    "group": "ui: pages",
    "context": ""
@@ -922,7 +1052,7 @@
    "key": "t:2c7cf7e2848ebc82",
    "dv": "title=\"އަތޮޅު\"",
    "where": [
-    "class-fc-eforms-render.php:897"
+    "class-fc-eforms-render.php:1190"
    ],
    "group": "ui: pages",
    "context": ""
@@ -931,7 +1061,7 @@
    "key": "t:ced46f1e789b2003",
    "dv": "<option value=\"\">އަތޮޅު</option>",
    "where": [
-    "class-fc-eforms-render.php:898"
+    "class-fc-eforms-render.php:1191"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -940,7 +1070,7 @@
    "key": "t:2978c54cc0a32db1",
    "dv": ">ރާއްޖޭން ބޭރު</option>",
    "where": [
-    "class-fc-eforms-render.php:902"
+    "class-fc-eforms-render.php:1195"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -949,7 +1079,7 @@
    "key": "t:256328ed1ede90cd",
    "dv": ">ނޭނގޭ</option>",
    "where": [
-    "class-fc-eforms-render.php:904"
+    "class-fc-eforms-render.php:1197"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -958,8 +1088,8 @@
    "key": "t:011f5b416ed7c066",
    "dv": "2 ޤައުމު",
    "where": [
-    "class-fc-eforms-render.php:907",
-    "eforms-flow.js:229"
+    "class-fc-eforms-render.php:1200",
+    "eforms-flow.js:245"
    ],
    "group": "ui: pages",
    "context": ""
@@ -968,8 +1098,8 @@
    "key": "t:5ed710a48ac522aa",
    "dv": "2 ރަށް",
    "where": [
-    "class-fc-eforms-render.php:907",
-    "eforms-flow.js:229"
+    "class-fc-eforms-render.php:1200",
+    "eforms-flow.js:245"
    ],
    "group": "ui: pages",
    "context": ""
@@ -978,7 +1108,7 @@
    "key": "t:680749fdf4d19785",
    "dv": "title=\"ރަށް\"",
    "where": [
-    "class-fc-eforms-render.php:908"
+    "class-fc-eforms-render.php:1201"
    ],
    "group": "ui: pages",
    "context": ""
@@ -987,7 +1117,7 @@
    "key": "t:d7842e394614886a",
    "dv": "><option value=\"\">ރަށް</option>",
    "where": [
-    "class-fc-eforms-render.php:908"
+    "class-fc-eforms-render.php:1201"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -996,7 +1126,7 @@
    "key": "t:5f63445031419aeb",
    "dv": "title=\"ޤައުމު\"",
    "where": [
-    "class-fc-eforms-render.php:913"
+    "class-fc-eforms-render.php:1206"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1005,7 +1135,7 @@
    "key": "t:74ec0f9165c24d61",
    "dv": "><option value=\"\">ޤައުމު</option>",
    "where": [
-    "class-fc-eforms-render.php:913"
+    "class-fc-eforms-render.php:1206"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -1014,8 +1144,8 @@
    "key": "t:291de8bc91cd91cf",
    "dv": "3 ސިޓީ",
    "where": [
-    "class-fc-eforms-render.php:918",
-    "eforms-flow.js:230"
+    "class-fc-eforms-render.php:1211",
+    "eforms-flow.js:246"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1024,8 +1154,8 @@
    "key": "t:406d5a7787ab3f64",
    "dv": "3 ގޭގެ ނަން",
    "where": [
-    "class-fc-eforms-render.php:918",
-    "eforms-flow.js:230"
+    "class-fc-eforms-render.php:1211",
+    "eforms-flow.js:246"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1034,8 +1164,8 @@
    "key": "t:bcbe20d0a52ee838",
    "dv": "ސިޓީ",
    "where": [
-    "class-fc-eforms-render.php:919",
-    "eforms-flow.js:231"
+    "class-fc-eforms-render.php:1212",
+    "eforms-flow.js:247"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1044,8 +1174,8 @@
    "key": "t:1fe6b0693668af6e",
    "dv": "ގޭގެ ނަން",
    "where": [
-    "class-fc-eforms-render.php:919",
-    "eforms-flow.js:231"
+    "class-fc-eforms-render.php:1212",
+    "eforms-flow.js:247"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1054,7 +1184,7 @@
    "key": "t:4d6d4a193a0b7ff3",
    "dv": "title=\"ގޭގެ ނަން\"",
    "where": [
-    "class-fc-eforms-render.php:919"
+    "class-fc-eforms-render.php:1212"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1063,8 +1193,8 @@
    "key": "t:ae3a891cb3aecbb2",
    "dv": "ދާއިމީ އެޑްރެހާ އެއްގޮތް",
    "where": [
-    "class-fc-eforms-render.php:923",
-    "class-fc-eforms-render.php:928"
+    "class-fc-eforms-render.php:1216",
+    "class-fc-eforms-render.php:1221"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1073,7 +1203,7 @@
    "key": "t:3a4560b4306d5fd4",
    "dv": "+ އިތުރު ކުރޭ",
    "where": [
-    "class-fc-eforms-render.php:961"
+    "class-fc-eforms-render.php:1254"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1082,7 +1212,7 @@
    "key": "t:9a5c0b1cfd36d77f",
    "dv": "− އުނިކުރޭ",
    "where": [
-    "class-fc-eforms-render.php:962"
+    "class-fc-eforms-render.php:1255"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1091,7 +1221,7 @@
    "key": "t:152b2ad650d3c802",
    "dv": "ފޯމު ފުރުމަށް!",
    "where": [
-    "class-fc-eforms-render.php:1010"
+    "class-fc-eforms-render.php:1303"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1100,7 +1230,7 @@
    "key": "t:57e21900ef531ced",
    "dv": "ފަށާ!",
    "where": [
-    "class-fc-eforms-render.php:1010"
+    "class-fc-eforms-render.php:1303"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1109,7 +1239,7 @@
    "key": "t:403beac7e6021ff3",
    "dv": "ހުށަހެޅި ފޯމެއްގެ ސްޓެޓަސް ބެއްލެވުމަށް، ނުވަތަ ސޭވްކުރި ފޯމެއް ކުރިއަށް ގެންދިއުމަށް:",
    "where": [
-    "class-fc-eforms-render.php:1011"
+    "class-fc-eforms-render.php:1304"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1118,7 +1248,7 @@
    "key": "t:d2d50d707b2de649",
    "dv": "ބައްލަވާ",
    "where": [
-    "class-fc-eforms-render.php:1011"
+    "class-fc-eforms-render.php:1304"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1127,7 +1257,7 @@
    "key": "t:decf37d7120b2683",
    "dv": "ފޯމު ހުށަހެޅިއްޖެ!",
    "where": [
-    "class-fc-eforms-render.php:1017"
+    "class-fc-eforms-render.php:1313"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1136,7 +1266,7 @@
    "key": "t:e4e4038e6f71f96b",
    "dv": "<p style=\"margin-bottom:16px;\"><span class=\"dv\">ތިޔަ ފަރާތުން މި ކޯޓަށް މައްސަލަ ފޯމު ހުށަހެޅިކަމުގެ ނޮޓިފިކޭޝަން (<bdi dir=\"ltr\">",
    "where": [
-    "class-fc-eforms-render.php:1018"
+    "class-fc-eforms-render.php:1314"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -1145,7 +1275,7 @@
    "key": "t:6b4c967d840098ca",
    "dv": "</bdi>) އަށް ވަނީ ފޮނުވިފައެވެ. އަދި މައްސަލަ ފޯމު ހުށަހެޅިކަމުގެ ލިޔުން (<bdi dir=\"ltr\">",
    "where": [
-    "class-fc-eforms-render.php:1018"
+    "class-fc-eforms-render.php:1314"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -1154,16 +1284,16 @@
    "key": "t:de2d0802030fd2b2",
    "dv": "</bdi>) އަށް އީމެއިލް ކުރެވިފައިވާނެއެވެ. ފޯމުގެ އަދާހަމަ ބެލުމަށް ރިފަރެންސް ނަންބަރު ބޭނުންކުރައްވާ!</span></p>",
    "where": [
-    "class-fc-eforms-render.php:1018"
+    "class-fc-eforms-render.php:1314"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
   },
   {
-   "key": "t:d92450774454ce31",
-   "dv": "<div style=\"margin-bottom:16px;\"><span class=\"dv\" style=\"font-size:0.9rem;\">ރެފަރެންސް ނަންބަރު:</span><div class=\"ref-code-display\" id=\"submittedRefCode\" style=\"margin-top:8px;font-size:1.3rem;\">",
+   "key": "t:936b751974dbc4ed",
+   "dv": "<div style=\"margin-bottom:16px;\"><span class=\"dv\" style=\"font-size:calc(0.9 * var(--fc-rem));\">ރެފަރެންސް ނަންބަރު:</span><div class=\"ref-code-display\" id=\"submittedRefCode\" dir=\"ltr\" style=\"margin-top:8px;font-size:calc(1.3 * var(--fc-rem));\">",
    "where": [
-    "class-fc-eforms-render.php:1019"
+    "class-fc-eforms-render.php:1315"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -1172,7 +1302,7 @@
    "key": "t:354f9f2a426c6a2e",
    "dv": "މި ނަންބަރު ބޭނުންކޮށްގެން ސްޓެޓަސް ބެލޭނެ.",
    "where": [
-    "class-fc-eforms-render.php:1020"
+    "class-fc-eforms-render.php:1316"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1181,8 +1311,8 @@
    "key": "t:4d6a60034cdc9c0d",
    "dv": "ސްޓެޓަސް ބައްލަވާ",
    "where": [
-    "class-fc-eforms-render.php:1021",
-    "class-fc-eforms-render.php:1030"
+    "class-fc-eforms-render.php:1317",
+    "class-fc-eforms-render.php:1326"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1191,8 +1321,8 @@
    "key": "t:ff4db0706bf2a537",
    "dv": "ފޯމުތައް",
    "where": [
-    "class-fc-eforms-render.php:1021",
-    "class-fc-eforms-render.php:1065"
+    "class-fc-eforms-render.php:1317",
+    "class-fc-eforms-render.php:1426"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1201,7 +1331,7 @@
    "key": "t:033e04c3aee8f85e",
    "dv": "ފޯމުގެ ސްޓެޓަސް ބެލުން",
    "where": [
-    "class-fc-eforms-render.php:1029"
+    "class-fc-eforms-render.php:1325"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1210,7 +1340,7 @@
    "key": "t:34d99fbe8b44a376",
    "dv": "ސޭވް ކުރި ފޯމު ފުރިހަމަ ކުރުމަށް ނުވަތަ ހުށަހަޅާފައިވާ ފޯމުގެ ސްޓޭޓަސް ބެލުމަށް ރިފަރެންސް ނަންބަރު ލިޔުއްވާ!",
    "where": [
-    "class-fc-eforms-render.php:1029"
+    "class-fc-eforms-render.php:1325"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1219,7 +1349,7 @@
    "key": "t:2ffc3439ddf7da77",
    "dv": "މިހާރުގެ ސްޓެޓަސް",
    "where": [
-    "class-fc-eforms-render.php:1035"
+    "class-fc-eforms-render.php:1331"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1228,7 +1358,7 @@
    "key": "t:963b0de817000493",
    "dv": "ތާރީޚް",
    "where": [
-    "class-fc-eforms-render.php:1036"
+    "class-fc-eforms-render.php:1332"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1237,7 +1367,7 @@
    "key": "t:aa972b30f0853cab",
    "dv": "މި ރެފަރެންސް ނަންބަރު ފެނުނީ ސޭވްކޮށްފައިވާ ޑްރާފްޓެއްގެ ގޮތުގައި. ފޯމު އަދި ހުށަހަޅާފައެއް ނުވޭ.",
    "where": [
-    "class-fc-eforms-render.php:1042"
+    "class-fc-eforms-render.php:1357"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1246,16 +1376,16 @@
    "key": "t:c7952793445fc18f",
    "dv": "ޑްރާފްޓު ކުރިއަށް ގެންދޭ",
    "where": [
-    "class-fc-eforms-render.php:1044"
+    "class-fc-eforms-render.php:1359"
    ],
    "group": "ui: pages",
    "context": ""
   },
   {
-   "key": "t:e2ec5f9838a37363",
-   "dv": "\"><p class=\"dv\">މި ޑްރާފްޓު އެހެން ފޯނަކުން ނުވަތަ ކޮމްޕިއުޓަރަކުން ކުރިއަށް ގެންދިއުމަށް، ފޯމުގައި ދެއްވި ފޯނު ނަންބަރަށް ކޯޑެއް ފޮނުވޭނެއެވެ.</p>",
+   "key": "t:bd3ccd8cecc94537",
+   "dv": "<p class=\"dv\">މި ޑްރާފްޓު އެހެން ފޯނަކުން ނުވަތަ ކޮމްޕިއުޓަރަކުން ކުރިއަށް ގެންދިއުމަށް، ފޯމުގައި ދެއްވި ފޯނު ނަންބަރަށް ކޯޑެއް ފޮނުވޭނެއެވެ.</p>",
    "where": [
-    "class-fc-eforms-render.php:1046"
+    "class-fc-eforms-render.php:1361"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -1264,7 +1394,79 @@
    "key": "t:353cae34fc9d8979",
    "dv": "މި ޑްރާފްޓު ކުރިއަށް ގެންދެވޭނީ ފޯމު ފެށި ބްރައުޒަރުންނެވެ. ފޯމުގައި އަދި ފޯނު ނަންބަރެއް ދެއްވާފައެއް ނުވެއެވެ.",
    "where": [
-    "class-fc-eforms-render.php:1057"
+    "class-fc-eforms-render.php:1363"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:c0cfa36434f0cc5a",
+   "dv": "ކޯޓުން ފޮނުވި ލިޔުންތައް",
+   "where": [
+    "class-fc-eforms-render.php:1373"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:33e18130e9c7cd16",
+   "dv": "މި ފޯމާ ގުޅޭ ލިޔުމެއް ކޯޓުން ފޮނުވާފައިވޭ. ލިޔުން ބެއްލެވުމަށް، ފޯމުގައި ދެއްވި ފޯނު ނަންބަރަށް ފޮނުވޭ ކޯޑު ޖައްސަވާ.",
+   "where": [
+    "class-fc-eforms-render.php:1374"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:030ed932e16ff22c",
+   "dv": "މި ފޯމާ ގުޅޭ ލިޔުމެއް ކޯޓުން ފޮނުވާފައިވޭ. މަތީގައިވާ ކޯޑު ޖެއްސެވުމުން، ލިޔުން ވެސް މި ޞަފްޙާގައި ފެންނާނެއެވެ.",
+   "where": [
+    "class-fc-eforms-render.php:1375"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:3ac0a419323360fc",
+   "dv": "މި ފޯމާ ގުޅޭ ލިޔުމެއް ކޯޓުން ފޮނުވާފައިވޭ. އެ ލިޔުން މި ވެބްސައިޓުން ދެއްކޭކަށް ނެތެވެ. ކޯޓާ ގުޅުއްވާ.",
+   "where": [
+    "class-fc-eforms-render.php:1376"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:34a07162e3a491e7",
+   "dv": "މި ލިޔުންތައް ޑައުންލޯޑް ކުރެވޭނީ %d މިނެޓުގެ ތެރޭގައެވެ. އޭގެ ފަހުން އަލުން ކޯޑު ޖައްސަވާ.",
+   "where": [
+    "class-fc-eforms-render.php:1377"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:d57d9f97ce831391",
+   "dv": "ޑައުންލޯޑް ކުރައްވާ",
+   "where": [
+    "class-fc-eforms-render.php:1378"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:b667176e291ef878",
+   "dv": "ލިޔުން ޑައުންލޯޑް ކުރެއްވުމަށް ކުރިން ކޯޑު ޖައްސަވާ.",
+   "where": [
+    "class-fc-eforms-render.php:1379"
+   ],
+   "group": "ui: pages",
+   "context": ""
+  },
+  {
+   "key": "t:8dbc4c803d946b26",
+   "dv": "މި ލިޔުން މިހާރު ނުލިބޭނެއެވެ.",
+   "where": [
+    "class-fc-eforms-render.php:1380"
    ],
    "group": "ui: pages",
    "context": ""
@@ -1273,7 +1475,7 @@
    "key": "t:691e07081d3938ac",
    "dv": "\" class=\"back-link\">→ ފޯމުތައް</a></p>",
    "where": [
-    "class-fc-eforms-render.php:1085"
+    "class-fc-eforms-render.php:1446"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -1282,7 +1484,7 @@
    "key": "t:9b654d22f19852eb",
    "dv": "<button type=\"submit\" name=\"_action\" value=\"back\" class=\"wizard-back\" formnovalidate>→ ފަހަތަށް</button>",
    "where": [
-    "class-fc-eforms-render.php:1088"
+    "class-fc-eforms-render.php:1449"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -1291,7 +1493,7 @@
    "key": "t:be5d709bc0127b4a",
    "dv": "<button type=\"submit\" name=\"_action\" value=\"restart\" class=\"wizard-restart\" formnovalidate>↺ އަލުން ފައްޓަވާ</button></div>",
    "where": [
-    "class-fc-eforms-render.php:1089"
+    "class-fc-eforms-render.php:1450"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -1300,7 +1502,7 @@
    "key": "t:8bb722f921e88a8a",
    "dv": "\"><option value=\"\">އަތޮޅު</option>",
    "where": [
-    "class-fc-eforms-render.php:1111"
+    "class-fc-eforms-render.php:1472"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -1309,7 +1511,7 @@
    "key": "t:e99915ff238c39f1",
    "dv": "_island\"><option value=\"\">ރަށް</option>",
    "where": [
-    "class-fc-eforms-render.php:1118"
+    "class-fc-eforms-render.php:1479"
    ],
    "group": "ui: pages",
    "context": "contains HTML: keep the tags as they are"
@@ -1400,7 +1602,7 @@
    "dv": "ނިމިފައިވާ ތާރީޚެއް",
    "where": [
     "class-fc-eforms-rules.php:31",
-    "eforms-flow.js:406"
+    "eforms-flow.js:426"
    ],
    "group": "ui: field errors",
    "context": ""
@@ -1473,7 +1675,7 @@
    "dv": "ނޭނގޭ",
    "where": [
     "class-fc-eforms-rules.php:434",
-    "class-fc-eforms-spec.php:646",
+    "class-fc-eforms-spec.php:1231",
     "Fm-C-B03C:options.2.label_dv",
     "Fm-C-B04:options.2.label_dv",
     "Fm-C-B20:options.2.label_dv"
@@ -1505,7 +1707,7 @@
    "dv": "ޢުމުރުން",
    "where": [
     "class-fc-eforms-rules.php:624",
-    "eforms-flow.js:410"
+    "eforms-flow.js:430"
    ],
    "group": "ui: field errors",
    "context": ""
@@ -1515,7 +1717,7 @@
    "dv": "އަހަރު ފުރިފައިވާން ޖެހޭނެ",
    "where": [
     "class-fc-eforms-rules.php:624",
-    "eforms-flow.js:410"
+    "eforms-flow.js:430"
    ],
    "group": "ui: field errors",
    "context": ""
@@ -1525,7 +1727,7 @@
    "dv": "މި ތާރީޚު",
    "where": [
     "class-fc-eforms-rules.php:632",
-    "eforms-flow.js:420"
+    "eforms-flow.js:440"
    ],
    "group": "ui: field errors",
    "context": ""
@@ -1535,7 +1737,7 @@
    "dv": "އަށްވުރެ ކުރީގައި ވެގެން ނުވާނެ",
    "where": [
     "class-fc-eforms-rules.php:632",
-    "eforms-flow.js:420"
+    "eforms-flow.js:440"
    ],
    "group": "ui: field errors",
    "context": ""
@@ -1545,7 +1747,7 @@
    "dv": "މި ޢަދަދު",
    "where": [
     "class-fc-eforms-rules.php:641",
-    "eforms-flow.js:415"
+    "eforms-flow.js:435"
    ],
    "group": "ui: field errors",
    "context": ""
@@ -1555,7 +1757,7 @@
    "dv": "އަށްވުރެ ގިނަވެގެން ނުވާނެ",
    "where": [
     "class-fc-eforms-rules.php:641",
-    "eforms-flow.js:415"
+    "eforms-flow.js:435"
    ],
    "group": "ui: field errors",
    "context": ""
@@ -1564,7 +1766,7 @@
    "key": "t:77d01afe23048045",
    "dv": "ޓެސްޓު ގެ",
    "where": [
-    "class-fc-eforms-seed.php:139"
+    "class-fc-eforms-seed.php:153"
    ],
    "group": "ui: test mode",
    "context": ""
@@ -1573,8 +1775,8 @@
    "key": "t:5c7a2c77721a7b41",
    "dv": "ޓެސްޓު",
    "where": [
-    "class-fc-eforms-seed.php:162",
-    "class-fc-eforms-seed.php:164"
+    "class-fc-eforms-seed.php:176",
+    "class-fc-eforms-seed.php:178"
    ],
    "group": "ui: test mode",
    "context": ""
@@ -1583,7 +1785,7 @@
    "key": "t:6f46a68e21126a19",
    "dv": "ރައްދުވާ ފަރާތް",
    "where": [
-    "class-fc-eforms-seed.php:187"
+    "class-fc-eforms-seed.php:201"
    ],
    "group": "ui: test mode",
    "context": ""
@@ -1592,454 +1794,2343 @@
    "key": "t:59d77ac5275b4469",
    "dv": "ޓެސްޓު ނަން",
    "where": [
-    "class-fc-eforms-seed.php:187"
+    "class-fc-eforms-seed.php:201"
    ],
    "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:9052c58ab8d0ced5",
-   "dv": "<p class=\"dv\" lang=\"dv\" dir=\"rtl\">މިއީ ޓެސްޓު ކުރުމަށް ހަދާފައިވާ ސައިޓެކެވެ. ޙަޤީޤީ މަޢުލޫމާތު ނުޖައްސަވާ. SMS ކޯޑު އަންނާނީ ތިޔަ ފަރާތުގެ ފޯނަށެވެ.</p>",
+   "key": "t:aefa446a9dcf99a8",
+   "dv": "ޢަލީ",
    "where": [
-    "class-fc-eforms-seed.php:193"
+    "class-fc-eforms-seed.php:302"
    ],
    "group": "ui: test mode",
-   "context": "contains HTML: keep the tags as they are"
-  },
-  {
-   "key": "t:e2dbdb510880ad29",
-   "dv": "ފެމިލީ ކޯޓު: ތިޔަ ފަރާތުގެ ކޯޑަކީ {code}. 5 މިނެޓަށް.",
-   "where": [
-    "class-fc-eforms-sms.php:56"
-   ],
-   "group": "sms",
    "context": ""
   },
   {
-   "key": "t:89fa404d652ce5ff",
-   "dv": "ފެމިލީ ކޯޓު: ފޯމު ލިބިއްޖެ. ރެފަރެންސް {ref}",
+   "key": "t:608057a85df08840",
+   "dv": "އަޙްމަދު",
    "where": [
-    "class-fc-eforms-sms.php:60"
+    "class-fc-eforms-seed.php:302"
    ],
-   "group": "sms",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:fe990c67c7346dff",
-   "dv": "ފެމިލީ ކޯޓު: {ref} ގެ ޙާލަތު: {status}.",
+   "key": "t:753f02c08a09001b",
+   "dv": "މުޙައްމަދު",
    "where": [
-    "class-fc-eforms-sms.php:64"
+    "class-fc-eforms-seed.php:302"
    ],
-   "group": "sms",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:e658dad25205fa73",
-   "dv": "ހ",
+   "key": "t:076718f3f38f399a",
+   "dv": "އިބްރާހީމް",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:302"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:fdaee07e98f386f9",
-   "dv": "ށ",
+   "key": "t:2e666f328026f0c7",
+   "dv": "ޙުސައިން",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:132"
+    "class-fc-eforms-seed.php:302"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:e42b5ff71197c0b6",
-   "dv": "ނ",
+   "key": "t:07d789603adbfcc5",
+   "dv": "ޙަސަން",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:303"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:d6f881c0e9e66c5e",
-   "dv": "ރ",
+   "key": "t:3b219b9752f9f917",
+   "dv": "މޫސާ",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:303"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:1575f173eeaca97f",
-   "dv": "ބ",
+   "key": "t:b919a586b6763ffc",
+   "dv": "ޢަބްދުﷲ",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:303"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:9b4275493440ed12",
-   "dv": "ޅ",
+   "key": "t:a42df3c916f27196",
+   "dv": "އިސްމާޢީލް",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:132"
+    "class-fc-eforms-seed.php:303"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:1adb77a01c69e569",
-   "dv": "ކ",
+   "key": "t:19c551d893add2d4",
+   "dv": "ޔޫސުފް",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:303"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:acd65495f8441c58",
-   "dv": "އ",
+   "key": "t:074faee436e67da2",
+   "dv": "ޢުމަރު",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:304"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:b360858791c9bce1",
-   "dv": "ވ",
+   "key": "t:ba6af748f599ae40",
+   "dv": "އާދަމް",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:304"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:c909a1368ad433a8",
-   "dv": "މ",
+   "key": "t:406a346a9d08c9f6",
+   "dv": "ނާޒިމް",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:304"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:52fdf2424041de7d",
-   "dv": "ފ",
+   "key": "t:3fa6db87f9520f9f",
+   "dv": "ރިޟްވާން",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:304"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:852e56a917d0ffb8",
-   "dv": "ދ",
+   "key": "t:805e92836e2e9eaa",
+   "dv": "ޝިޔާމް",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:304"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:db4396996588c6fe",
-   "dv": "ތ",
+   "key": "t:19137f6cbca63d39",
+   "dv": "ފައިޞަލް",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:305"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:cb26aed7b73cd40a",
-   "dv": "ލ",
+   "key": "t:499be4a12c436913",
+   "dv": "ޒާހިރު",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:305"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:79a7f048009eea01",
-   "dv": "ގ",
+   "key": "t:45ae939910fe375d",
+   "dv": "ސަޢީދު",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:305"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:fd1571b90f773d46",
-   "dv": "ޏ",
+   "key": "t:1c9d107a00dd3d00",
+   "dv": "ޢީސާ",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:132"
+    "class-fc-eforms-seed.php:305"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:473438213c2c0e4c",
-   "dv": "ސ",
+   "key": "t:98dba910ee92d6e6",
+   "dv": "ޝުޖާޢު",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:305"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:c014273896cc567e",
-   "dv": "ޑ",
+   "key": "t:a0aecf6b3139d7f9",
+   "dv": "އައިޝަތު",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:132"
+    "class-fc-eforms-seed.php:310"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:de476596a8e253a8",
-   "dv": "ޒ",
+   "key": "t:ad94045431b78fcc",
+   "dv": "ފާޠިމަތު",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:310"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:efd8cba9ec1b6c13",
-   "dv": "ޓ",
+   "key": "t:86145df670c3fbfb",
+   "dv": "މަރިޔަމް",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:132"
+    "class-fc-eforms-seed.php:310"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:764f804f00135482",
-   "dv": "ޔ",
+   "key": "t:a524e5bb24ad3f61",
+   "dv": "އާމިނަތު",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:310"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:bb1b3660a47920c0",
-   "dv": "ޕ",
+   "key": "t:bf8cffa8097a2f71",
+   "dv": "ޙައްވާ",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:310"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:bf9ef252198d0325",
-   "dv": "ޖ",
+   "key": "t:7794383ade2c8844",
+   "dv": "ޚަދީޖާ",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:311"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:c0e1599ed53431a3",
-   "dv": "ޗ",
+   "key": "t:5287e96018b83794",
+   "dv": "ޒަހުރާ",
    "where": [
-    "class-fc-eforms-spec.php:60",
-    "eforms-flow.js:131"
+    "class-fc-eforms-seed.php:311"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:fa149275ff0603e1",
-   "dv": "ޕަވަރ އޮފް އެޓާރނީ",
+   "key": "t:65405f0213aa0774",
+   "dv": "ޝިފާ",
    "where": [
-    "class-fc-eforms-spec.php:227"
+    "class-fc-eforms-seed.php:311"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:5ccb6ad64c0edccd",
-   "dv": "ޕަވަރ އޮފް އެޓާރނީ ޙަވާލުކުރާ ފަރާތުގެ އައިޑީ ކާޑު (ބިދޭސީއެއް ނަމަ ޕާސްޕޯޓު)",
+   "key": "t:a2bf7762207110ac",
+   "dv": "ޒުލައިޚާ",
    "where": [
-    "class-fc-eforms-spec.php:228"
+    "class-fc-eforms-seed.php:311"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:00aa6fc9b4cc4b60",
-   "dv": "ޕަވަރ އޮފް އެޓާރނީ ޙަވާލުވާ ފަރާތުގެ އައިޑީ ކާޑު",
+   "key": "t:80beb5163a16f676",
+   "dv": "ނަސީމާ",
    "where": [
-    "class-fc-eforms-spec.php:229"
+    "class-fc-eforms-seed.php:311"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:96ec7df7ff3183e5",
-   "dv": "ޕަވަރ އޮފް އެޓާރނީއާ ޙަވާލުވާ ފަރާތުގެ ނަން",
+   "key": "t:eb8650169aa337ec",
+   "dv": "ރަޝީދާ",
    "where": [
-    "class-fc-eforms-spec.php:230"
+    "class-fc-eforms-seed.php:312"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:d8c48c132f0b60c8",
-   "dv": "ޕަވަރ އޮފް އެޓާރނީއާ ޙަވާލުވާ ފަރާތުގެ ފޯނު ނަންބަރު",
+   "key": "t:741e83e9e9fbfccb",
+   "dv": "ސަލްމާ",
    "where": [
-    "class-fc-eforms-spec.php:231"
+    "class-fc-eforms-seed.php:312"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:345907d11d9b8132",
-   "dv": "ޚަޞްމެއް",
+   "key": "t:798bb93157920b98",
+   "dv": "ނާދިޔާ",
    "where": [
-    "class-fc-eforms-spec.php:238"
+    "class-fc-eforms-seed.php:312"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:9564ef3ada60eace",
-   "dv": "ޚަޞްމުގެ ބަދަލުގައި މައްސަލަ ހުށަހަޅާ ފަރާތެއް",
+   "key": "t:df5a32965f94342a",
+   "dv": "ޝަމީމާ",
    "where": [
-    "class-fc-eforms-spec.php:239"
+    "class-fc-eforms-seed.php:312"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:886e95475c19bbb8",
-   "dv": "ހއ.",
+   "key": "t:e7764fd76d4a4a3b",
+   "dv": "ހުދާ",
    "where": [
-    "class-fc-eforms-spec.php:337"
+    "class-fc-eforms-seed.php:312"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:e9b7b5809a3e7069",
-   "dv": "ހއ. (ތިލަދުންމަތި އުތުރުބުރި)",
+   "key": "t:415ead96043326ad",
+   "dv": "ޙަލީމާ",
    "where": [
-    "class-fc-eforms-spec.php:337"
+    "class-fc-eforms-seed.php:313"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:1092b38e911873dc",
-   "dv": "— ރަށް ނުވަތަ ސިޓީ —",
+   "key": "t:27c1064a962da438",
+   "dv": "ޝާހިދާ",
    "where": [
-    "class-fc-eforms-spec.php:347"
+    "class-fc-eforms-seed.php:313"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:74426fc36e2f88b1",
-   "dv": "މާލެ",
+   "key": "t:7e5a83f14d660bfe",
+   "dv": "ސާރާ",
    "where": [
-    "class-fc-eforms-spec.php:347"
+    "class-fc-eforms-seed.php:313"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:9872a2ef6d14174c",
-   "dv": "ހުޅުމާލެ",
+   "key": "t:d65fbb618536bda2",
+   "dv": "މާޖިދާ",
    "where": [
-    "class-fc-eforms-spec.php:347"
+    "class-fc-eforms-seed.php:313"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:999a219780da7017",
-   "dv": "ވިލިމާލެ",
+   "key": "t:2fc5f1623c36eb39",
+   "dv": "އާމިނަތު ޢަލީ",
    "where": [
-    "class-fc-eforms-spec.php:348"
+    "class-fc-eforms-seed.php:317"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:f484538ab0778f50",
-   "dv": "އައްޑޫ ސިޓީ",
+   "key": "t:9150426ff50b8a47",
+   "dv": "ރޯޒްވިލާ",
    "where": [
-    "class-fc-eforms-spec.php:348"
+    "class-fc-eforms-seed.php:321"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:5e61054b70bd283c",
-   "dv": "ފުވައްމުލައް ސިޓީ",
+   "key": "t:a110fb81a9b9eb8e",
+   "dv": "ނޫރާނީވިލާ",
    "where": [
-    "class-fc-eforms-spec.php:348"
+    "class-fc-eforms-seed.php:321"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:0c47830e3c04f46f",
-   "dv": "ކުޅުދުއްފުށި ސިޓީ",
+   "key": "t:0787423f3b1d52ca",
+   "dv": "ހަވީރީގެ",
    "where": [
-    "class-fc-eforms-spec.php:349"
+    "class-fc-eforms-seed.php:321"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:88cf51c97f1f3cd5",
-   "dv": "އެހެން ރަށެއް",
+   "key": "t:d208e5fd0347f919",
+   "dv": "ފެހިވިލާ",
    "where": [
-    "class-fc-eforms-spec.php:349"
+    "class-fc-eforms-seed.php:321"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
    "context": ""
   },
   {
-   "key": "t:39edddd7ed810065",
-   "dv": "— ކޯޓު —",
+   "key": "t:d06a5d92242661a2",
+   "dv": "ސޯސަންގެ",
    "where": [
-    "class-fc-eforms-spec.php:352"
+    "class-fc-eforms-seed.php:321"
    ],
-   "group": "ui: wizard and forms list",
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:180f3a151f37e097",
+   "dv": "މާގިރި",
+   "where": [
+    "class-fc-eforms-seed.php:321"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:997a3ca60a8a815c",
+   "dv": "ބަހާރުގެ",
+   "where": [
+    "class-fc-eforms-seed.php:321"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:9c4c30e461dee016",
+   "dv": "ނަސީމީވިލާ",
+   "where": [
+    "class-fc-eforms-seed.php:321"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:b4661d6e78937bf6",
+   "dv": "ގުލްޝަންގެ",
+   "where": [
+    "class-fc-eforms-seed.php:321"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:4ad3f3cf291b6577",
+   "dv": "ފިނިފެންމާގެ",
+   "where": [
+    "class-fc-eforms-seed.php:322"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:505dadd6e048cbaa",
+   "dv": "ހިރިހަމަގެ",
+   "where": [
+    "class-fc-eforms-seed.php:322"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:8490dd39db33982d",
+   "dv": "ވައިމާގެ",
+   "where": [
+    "class-fc-eforms-seed.php:322"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:7c1a9459a1e60bf5",
+   "dv": "ދިލާސާގެ",
+   "where": [
+    "class-fc-eforms-seed.php:322"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:63a65e38d7e9cf22",
+   "dv": "ރަންވިލާ",
+   "where": [
+    "class-fc-eforms-seed.php:322"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:eff128be7440d6f5",
+   "dv": "މޫނިމާގެ",
+   "where": [
+    "class-fc-eforms-seed.php:322"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:fea550ac16c2eae9",
+   "dv": "ރިހިވިލާ",
+   "where": [
+    "class-fc-eforms-seed.php:322"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:1a77b756f1c3739a",
+   "dv": "ނަރުގިސްގެ",
+   "where": [
+    "class-fc-eforms-seed.php:322"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:7dd1a9ea39684325",
+   "dv": "ހުވަނދުމާގެ",
+   "where": [
+    "class-fc-eforms-seed.php:322"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:853e43b87a593629",
+   "dv": "ދޮންމާގެ",
+   "where": [
+    "class-fc-eforms-seed.php:323"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:eb16522a8890cd58",
+   "dv": "ސަބުނަމްގެ",
+   "where": [
+    "class-fc-eforms-seed.php:323"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:7690f1e5b74f58a2",
+   "dv": "ފިނިހިޔާގެ",
+   "where": [
+    "class-fc-eforms-seed.php:323"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:7f4b0157c8eac354",
+   "dv": "ފެހިގެ",
+   "where": [
+    "class-fc-eforms-seed.php:323"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:85abf17137ec2f60",
+   "dv": "ނޫގެ",
+   "where": [
+    "class-fc-eforms-seed.php:323"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:abd95cf14b189826",
+   "dv": "ރީތިގެ",
+   "where": [
+    "class-fc-eforms-seed.php:323"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:940f8113d37deb05",
+   "dv": "ސީމާވިލާ",
+   "where": [
+    "class-fc-eforms-seed.php:323"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:580238cd74660526",
+   "dv": "ލައިލާގެ",
+   "where": [
+    "class-fc-eforms-seed.php:323"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:5373591f7cc657af",
+   "dv": "މަޖީދީމަގު",
+   "where": [
+    "class-fc-eforms-seed.php:328"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:2e00fe120d690232",
+   "dv": "ބޮޑުތަކުރުފާނުމަގު",
+   "where": [
+    "class-fc-eforms-seed.php:328"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:9636c10c3e8da845",
+   "dv": "ހިތަފިނިވާމަގު",
+   "where": [
+    "class-fc-eforms-seed.php:328"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:f466d410e5f8e247",
+   "dv": "ފަރީދީމަގު",
+   "where": [
+    "class-fc-eforms-seed.php:328"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:e1c3bd0c24221518",
+   "dv": "ނިކަގަސްމަގު",
+   "where": [
+    "class-fc-eforms-seed.php:328"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:d833d980ee9cb752",
+   "dv": "ސޮސަންމަގު",
+   "where": [
+    "class-fc-eforms-seed.php:328"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:6abafe774c39ba59",
+   "dv": "ފިތުރޯނިމަގު",
+   "where": [
+    "class-fc-eforms-seed.php:329"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:cca43048a1cf1a86",
+   "dv": "ބުރުޒުމަގު",
+   "where": [
+    "class-fc-eforms-seed.php:329"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:23f9d4fb6ae29b0b",
+   "dv": "ޗާނދަނީމަގު",
+   "where": [
+    "class-fc-eforms-seed.php:329"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:94767be520aaa14f",
+   "dv": "އަމީރު އަޙްމަދުމަގު",
+   "where": [
+    "class-fc-eforms-seed.php:329"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:d897cff396b4c548",
+   "dv": "ހަނދުވަރީހިނގުން",
+   "where": [
+    "class-fc-eforms-seed.php:329"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:3e5ddefbaf2cafd1",
+   "dv": "ކަނޑުއޮޅިމަގު",
+   "where": [
+    "class-fc-eforms-seed.php:329"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a15b7acffb21ffd3",
+   "dv": "ހެންވޭރު",
+   "where": [
+    "class-fc-eforms-seed.php:333"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:bfffc89849b26aa9",
+   "dv": "ގަލޮޅު",
+   "where": [
+    "class-fc-eforms-seed.php:333"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:e3b7f0255b19d723",
+   "dv": "މާފަންނު",
+   "where": [
+    "class-fc-eforms-seed.php:333"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:c60324398012636b",
+   "dv": "މައްޗަންގޮޅި",
+   "where": [
+    "class-fc-eforms-seed.php:333"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:9bf96ded77994fea",
+   "dv": "އިންދިރާ ގާންދީ މެމޯރިއަލް ހޮސްޕިޓަލް",
+   "where": [
+    "class-fc-eforms-seed.php:340",
+    "class-fc-eforms-seed.php:354"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:1fe97e4a8e882da0",
+   "dv": "ނަރުސް",
+   "where": [
+    "class-fc-eforms-seed.php:340"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:01244d59253aa3d9",
+   "dv": "ތާޖުއްދީން ސްކޫލް",
+   "where": [
+    "class-fc-eforms-seed.php:341",
+    "class-fc-eforms-seed.php:355"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:0b518637fd88b115",
+   "dv": "މުދައްރިސް",
+   "where": [
+    "class-fc-eforms-seed.php:341"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:3e26357d8082b318",
+   "dv": "މާލެ ސިޓީ ކައުންސިލް",
+   "where": [
+    "class-fc-eforms-seed.php:342"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:bb521787b06d2330",
+   "dv": "އެސިސްޓެންޓް",
+   "where": [
+    "class-fc-eforms-seed.php:342"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:cd739c61dfecd700",
+   "dv": "ރާއްޖޭގެ ކަސްޓަމްސް",
+   "where": [
+    "class-fc-eforms-seed.php:343"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a3a1da7ab816a6c5",
+   "dv": "ކަސްޓަމްސް އޮފިސަރ",
+   "where": [
+    "class-fc-eforms-seed.php:343"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:14436eeddb952ae0",
+   "dv": "ސްޓެލްކޯ",
+   "where": [
+    "class-fc-eforms-seed.php:344"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:c2f801cf92fed169",
+   "dv": "ޓެކްނީޝަން",
+   "where": [
+    "class-fc-eforms-seed.php:344"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:2d188e8999dec14b",
+   "dv": "ބޭންކް އޮފް މޯލްޑިވްސް",
+   "where": [
+    "class-fc-eforms-seed.php:345"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:67ec8df4a2a988e9",
+   "dv": "ކޭޝިއަރ",
+   "where": [
+    "class-fc-eforms-seed.php:345"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:40c0a8ba52b4c10b",
+   "dv": "ރިސޯޓެއް",
+   "where": [
+    "class-fc-eforms-seed.php:346"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:9003bcec301d7db7",
+   "dv": "ފްރަންޓް އޮފިސް އެސިސްޓެންޓް",
+   "where": [
+    "class-fc-eforms-seed.php:346"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:4962793b30364ad7",
+   "dv": "އަމިއްލަ ވިޔަފާރި",
+   "where": [
+    "class-fc-eforms-seed.php:347"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:b12fbdccc94064f8",
+   "dv": "ވެރިފަރާތް",
+   "where": [
+    "class-fc-eforms-seed.php:347"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a5e30eecee57909f",
+   "dv": "ރަށު ކައުންސިލް",
+   "where": [
+    "class-fc-eforms-seed.php:348"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:15b95a1dc71481c2",
+   "dv": "ކައުންސިލް އޮފިސަރ",
+   "where": [
+    "class-fc-eforms-seed.php:348"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:3aa744aca7a270d6",
+   "dv": "ފިހާރައެއް",
+   "where": [
+    "class-fc-eforms-seed.php:349"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:1f694d9e68ad53b1",
+   "dv": "ސޭލްސް އެސިސްޓެންޓް",
+   "where": [
+    "class-fc-eforms-seed.php:349"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:8b42876065a430e2",
+   "dv": "މަސްވެރިކަން",
+   "where": [
+    "class-fc-eforms-seed.php:350"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:e6cde7dc4a0c7190",
+   "dv": "މަސްވެރިޔާ",
+   "where": [
+    "class-fc-eforms-seed.php:350"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:b17640ebbbd35806",
+   "dv": "ޓެކްސީ ސާވިސް",
+   "where": [
+    "class-fc-eforms-seed.php:351"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:b3f9fb44a859dedd",
+   "dv": "ޑްރައިވަރ",
+   "where": [
+    "class-fc-eforms-seed.php:351"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:620e0ae4feebf526",
+   "dv": "ހުޅުމާލެ ހޮސްޕިޓަލް",
+   "where": [
+    "class-fc-eforms-seed.php:354"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a1a2dec8aa88a469",
+   "dv": "ޓްރީޓޮޕް ހޮސްޕިޓަލް",
+   "where": [
+    "class-fc-eforms-seed.php:354"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:338776051a0d6a93",
+   "dv": "މަޖީދިއްޔާ ސްކޫލް",
+   "where": [
+    "class-fc-eforms-seed.php:355"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:2dd34d5331f537e4",
+   "dv": "ޖަމާލުއްދީން ސްކޫލް",
+   "where": [
+    "class-fc-eforms-seed.php:355"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:d8e0c4aca5c26c39",
+   "dv": "ކަލާފާނު ސްކޫލް",
+   "where": [
+    "class-fc-eforms-seed.php:355"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:6c1d6fc6801bdbf2",
+   "dv": "އިމާދުއްދީން ސްކޫލް",
+   "where": [
+    "class-fc-eforms-seed.php:355"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:23d9f5cbcc7b759b",
+   "dv": "އަމީނިއްޔާ ސްކޫލް",
+   "where": [
+    "class-fc-eforms-seed.php:355"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a697bfb0438a9e02",
+   "dv": "އިސްކަންދަރު ސްކޫލް",
+   "where": [
+    "class-fc-eforms-seed.php:355"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:45da5bfe1befdf43",
+   "dv": "ވަރިކުރުމުގެ މައްސަލަ",
+   "where": [
+    "class-fc-eforms-seed.php:358"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:115ac967a9ba3c79",
+   "dv": "ދަރިންގެ ޚަރަދުގެ މައްސަލަ",
+   "where": [
+    "class-fc-eforms-seed.php:358"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:fe3cd87b05631f09",
+   "dv": "ޙަޟާނަތުގެ މައްސަލަ",
+   "where": [
+    "class-fc-eforms-seed.php:358",
+    "class-fc-eforms-spec.php:1263"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a656a4cb09686f2e",
+   "dv": "ޢިއްދައިގެ ޚަރަދުގެ މައްސަލަ",
+   "where": [
+    "class-fc-eforms-seed.php:358"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:1026d4b88fa1cd7c",
+   "dv": "ދަރިންގެ ޚަރަދު",
+   "where": [
+    "class-fc-eforms-seed.php:359",
+    "Fm-C-B05:options.2.label_dv"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:e4343d5b08b3abe0",
+   "dv": "ޢިއްދައިގެ ޚަރަދު",
+   "where": [
+    "class-fc-eforms-seed.php:359",
+    "Fm-C-B05:options.1.label_dv"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:649b7bffed0ffdf4",
+   "dv": "ހެދުމުގެ ފިހާރަ",
+   "where": [
+    "class-fc-eforms-seed.php:363"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a20f42f07c8c4f8c",
+   "dv": "ސްކޫލް ޔުނިފޯމް",
+   "where": [
+    "class-fc-eforms-seed.php:363"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:eddee2ed4bb9f1f3",
+   "dv": "ފައިވާން",
+   "where": [
+    "class-fc-eforms-seed.php:363"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:ca807f2da98760b4",
+   "dv": "ބޭސް ފިހާރަ",
+   "where": [
+    "class-fc-eforms-seed.php:364"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:6b7fa7f4b587b05e",
+   "dv": "ބޭސް",
+   "where": [
+    "class-fc-eforms-seed.php:364"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:374ae1ca142f5e2f",
+   "dv": "ހޮސްޕިޓަލް",
+   "where": [
+    "class-fc-eforms-seed.php:364"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:237415ef96f35595",
+   "dv": "ޑޮކްޓަރު ބެއްލެވުން",
+   "where": [
+    "class-fc-eforms-seed.php:364"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:5f954fc37cee78d2",
+   "dv": "ފޮތް ފިހާރަ",
+   "where": [
+    "class-fc-eforms-seed.php:365"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:955e5ab3afa1a5a3",
+   "dv": "ފޮތާއި ލިޔާ ތަކެތި",
+   "where": [
+    "class-fc-eforms-seed.php:365"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:7c8f63a1c26a303d",
+   "dv": "ސްކޫލް",
+   "where": [
+    "class-fc-eforms-seed.php:365",
+    "class-fc-eforms-seed.php:1678"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:6e51e37678fda764",
+   "dv": "ޓިއުޝަން ފީ",
+   "where": [
+    "class-fc-eforms-seed.php:365"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:997b80757ac3ce15",
+   "dv": "ސުޕަރމާކެޓް",
+   "where": [
+    "class-fc-eforms-seed.php:366"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:06a064a23603f868",
+   "dv": "ކާބޯތަކެތި",
+   "where": [
+    "class-fc-eforms-seed.php:366"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:42c20da408a91b4b",
+   "dv": "ކިރު ފުށް",
+   "where": [
+    "class-fc-eforms-seed.php:366"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:fae1159b090b8bef",
+   "dv": "ދެމަފިރިންގެ ދެމެދުގައި ގިނައިން ޒުވާބު ހިނގައެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:376"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:fc4be81e6c6ca03a",
+   "dv": "ދެމަފިރިން މިހާރު ދިރިއުޅެނީ ވަކިންނެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:377"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:24e7b0d465b93c45",
+   "dv": "ކައިވެނި ކުރިއަށް ގެންދެވޭނެ ގޮތެއް ނެތެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:378"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:924e6109a499fbea",
+   "dv": "ޢާއިލާގެ މީހުން މެދުވެރިވިޔަސް ޞުލްޙައެއް ނުވިއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:379"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:0b4145fb631424e6",
+   "dv": "އަހަރެން ތިބާ ވަރިކޮށްފީމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:381"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:73de31155b77f565",
+   "dv": "ކަލޭ ވަރިކޮށްފިން.",
+   "where": [
+    "class-fc-eforms-seed.php:381"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a071329222bed46f",
+   "dv": "ފިރިމީހާ ރުޅިއައިސްގެން ވަރީގެ ބަސް ބުނިއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:383"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:20db6d6e520ea68b",
+   "dv": "ވަރިކުރިކަމަށް ބުނި ނަމަވެސް ފަހުން އެކަން ދޮގުކުރިއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:384"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:6230eaeea84db123",
+   "dv": "ވަރިވެފައިވޭތޯ ޔަޤީނެއް ނުވާތީއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:385"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:dbebb521c3e80447",
+   "dv": "ވަރިވެފައިވޭތޯ ކަށަވަރުކޮށްދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:387"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:47b2009ab41979e5",
+   "dv": "ދެމަފިރިންގެ ދެމެދުގައި ޚިލާފެއް ހުރެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:388"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:2f7d8bd8005ce645",
+   "dv": "ޒުވާބުތަކެއްގެ ސަބަބުން ދެމަފިރިން ވަކިން ދިރިއުޅެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:388"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:d0f34c251764710f",
+   "dv": "ޢާއިލާގެ މީހުން މެދުވެރިވެގެން ވާހަކަ ދެއްކީމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:389"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:83cb5fa31114f4f9",
+   "dv": "ދެމަފިރިން ވާހަކަދައްކައިގެން ހައްލެއް ހޯދަން މަސައްކަތްކުރީމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:389"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:bf1527e6daa76f3c",
+   "dv": "ކުދިންގެ މަޞްލަޙަތަށްޓަކައި ޞުލްޙަވުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:390"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:e337a70e9e36c34b",
+   "dv": "ކައިވެނި ކުރިއަށް ގެންދަން ބޭނުންވާތީއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:390"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:c0a38ed2db4e5af8",
+   "dv": "ދެމަފިރިންގެ ދެމެދުގައި އަދިވެސް ލޯތްބެއް ހުރެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:391"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:fd474a9cecf5d9bc",
+   "dv": "ދެފަރާތުންވެސް ވާހަކަދައްކަން ތައްޔާރެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:391"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:5403d2ff7940454b",
+   "dv": "ދެމަފިރިން އަލުން އެކުގައި ދިރިއުޅުން.",
+   "where": [
+    "class-fc-eforms-seed.php:392"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:238be6e5f5047ce3",
+   "dv": "ގޭގެ ޒިންމާތައް ހަމަހަމަކޮށް ބެހުން.",
+   "where": [
+    "class-fc-eforms-seed.php:392"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:c651ef047831cc72",
+   "dv": "ވަލީވެރިޔާ ބުނަނީ ކާވެނިކުރަން ބޭނުންވާ މީހާއަށް ނުރުހޭ ކަމަށެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:394"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:fcf400b92e38ce37",
+   "dv": "ވަލީވެރިޔާ ބުނަނީ އެ މީހާއަށް ވަޒީފާއެއް ނެތް ކަމަށެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:395"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:b4c4353b487ac5ce",
+   "dv": "ވަލީވެރިޔާ ބުނަނީ ޢާއިލާގެ މީހުން މިކަމަށް ނުރުހޭ ކަމަށެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:396"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a2d7572a00c0f68b",
+   "dv": "ކާވެނިކުރަން ބޭނުންވާ މީހާއަކީ ރަނގަޅު އަޚްލާޤެއް ހުރި މީހެކެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:399"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:9a9463877c333266",
+   "dv": "އޭނާ ވަޒީފާއެއް އަދާކުރާތީ ޚަރަދުކުރެވޭނެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:400"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:47687c5cfd1528a5",
+   "dv": "ވަލީ ނުދިނުމަށް ޝަރުޢީ ސަބަބެއް ނެތެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:401"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:8693442511be1fa7",
+   "dv": "ކުއްޖާގެ ޙަޟާނަތު ހޯދުމަށް ހުށަހަޅާ މައްސަލައެކެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:403"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:84cc5784fe835503",
+   "dv": "ވަރިވުމަށްފަހު ކުއްޖާ ބަލަހައްޓަމުން ގެންދަނީ އަހަރެންނެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:405"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:8eb1766d28d04693",
+   "dv": "ކުއްޖާއަށް ރަނގަޅު މާހައުލެއް ދެވޭނީ އަހަރެންގެ ގޭގައެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:406"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:2079224ab5aa0fdb",
+   "dv": "ކުއްޖާގެ ކިޔެވުމަށް ބޮޑަށް ސަމާލުކަން ދެނީ އަހަރެންނެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:407"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a21117fc56b95244",
+   "dv": "ކުއްޖާ ދިރިއުޅޭ ތަނަކީ ރައްކާތެރި ތަނެކެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:409"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:fb4e66145f11c96c",
+   "dv": "ކުއްޖާ ދިރިއުޅޭ ގޭގައި ޖާގަ މަދެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:409"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:6c1e4abc9b414605",
+   "dv": "ކުއްޖާގެ ޙަޟާނަތު އަހަރެންނަށް ދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:410"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:ce6c6266fa4a1ea6",
+   "dv": "ކުއްޖާއާ ބައްދަލުކުރެވޭނެ ގޮތެއް ހަމަޖައްސައިދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:410"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:206e3aacad21487c",
+   "dv": "ކުދިންނަށް ކުރަންޖެހޭ ޚަރަދު ރައްދުވާ ފަރާތުން ނުކުރާތީއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:412"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:8809cd6ca8b36548",
+   "dv": "ލިބޭ ޚަރަދު ކުދިންގެ ބޭނުންތަކަށް ނުފުދޭތީއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:413"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:d241fab474157304",
+   "dv": "ޚަރަދު ދޭން ފަށާފައި ފަހުން ހުއްޓާލީއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:414"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:e5a4ca6e45cb1d47",
+   "dv": "ކޮންމެ މަހަކު ދޭންޖެހޭ ޚަރަދު ކަނޑައަޅައިދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:416"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:912c9c40f4f277c0",
+   "dv": "ޚަރަދު ކޯޓު މެދުވެރިކޮށް ދެއްކުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:416"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:0eb9f0ec6b5bd6e3",
+   "dv": "އޭނާ އަހަރެންނަށް ތަޅައި އަނިޔާކުރިއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:418"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:29d232e6b8a360dc",
+   "dv": "އޭނާ ފޯނުން ގުޅައިގެން ބިރުދައްކައެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:419"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:0aad25577472dafc",
+   "dv": "ގެޔަށް ވަދެ ގޭގެ ތަކެތި ހަލާކުކުރިއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:420"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:e0a57343c273f4dd",
+   "dv": "ކުދިންގެ ކުރިމަތީގައި ހަޅޭއްލަވައި ގޯސް ބަސް ބުނެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:421"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:254f7ba9a93c267f",
+   "dv": "ފައިސާ ހޭދަކުރުމުގައި ހުރަސް އަޅައެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:422"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:f80766fe162859ef",
+   "dv": "ޑޮކްޓަރުގެ ލަފާއާ ޚިލާފަށް ބަލިވެރިވާން މަޖބޫރުކުރިއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:423"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:b81655cca4d83407",
+   "dv": "އަހަރެންގެ ރުހުމެއް ނެތި ބަލިވެރިވާން މަޖބޫރުކުރިއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:424"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:025929f5c6d3de79",
+   "dv": "ކޮންމެ ކަމެއް ކުރަން އޭނާގެ ހުއްދަ ހޯދަން މަޖބޫރުކުރެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:425"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:d54cd155b25dde43",
+   "dv": "ގޭގައި ބަންދުކޮށް ބޭރަށް ދާން ނުދެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:426"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:710d4b8f5dd941b2",
+   "dv": "ރުހުމެއް ނެތި ޖިންސީ ގޯނާ ކުރިއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:427"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:3e0cc32cea62ad1f",
+   "dv": "ވާހަކަ އަޑުއަހަން ގޮވާލައިފިނަމަ އޭނާ ރުޅިއައިސް އަނިޔާކުރެވިދާނެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:429"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:0a603be5a2e37c3d",
+   "dv": "އަމުރު ލަސްވެއްޖެނަމަ ލިބޭ ގެއްލުން ބޮޑުވެދާނެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:429"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:240b68ae163e6f74",
+   "dv": "ބިރުގަނެފައި ހުރުމުން ރަނގަޅަކަށް ނިދިފައެއް ނުހުރެވެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:430"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:b3c7d3a4aee1c4cf",
+   "dv": "ލިބުނު އަނިޔާއަށް ފަރުވާ ހޯދަމުން ދަނީއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:430"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:468a7d702d706f43",
+   "dv": "އޭނާއަށްވެސް އަނިޔާ ލިބިދާނެތީއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:431"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:4a830bead58dd9d6",
+   "dv": "ކުއްޖާ ހުންނަނީ އަހަރެންނާއެކުގައެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:431"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:1704fd777d17243a",
+   "dv": "އަމުރު ނެރުނުފަހުން ޙާލަތު ބަދަލުވެއްޖެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:432"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a4f09e42b6f87d7f",
+   "dv": "ދެފަރާތް މިހާރު ވަކިން ދިރިއުޅެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:432"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:3eaf4109a19be422",
+   "dv": "ކުދިންނާ ބައްދަލުކުރުމުގެ ފުރުޞަތު ދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:433"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:cd10fd21731ccf5b",
+   "dv": "އަމުރުގެ މުއްދަތު އިތުރުކޮށްދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:433"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:88eecf3ad597b380",
+   "dv": "އަމުރު ބާޠިލުކޮށްދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:433"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:48214e115c3e878b",
+   "dv": "ޙުކުމާ އެއްގޮތަށް ޚަރަދު ނުދައްކާތީ",
+   "where": [
+    "class-fc-eforms-seed.php:434"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:fe3b8b4e035118eb",
+   "dv": "ޙުކުމް ތަންފީޛު ނުކުރާތީ",
+   "where": [
+    "class-fc-eforms-seed.php:434"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:70941f6e6011049d",
+   "dv": "ޚަރަދު ނުދެއްކުމުން ތަންފީޛަށް ހުށަހެޅީމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:435"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:3762f0fe6ad09dad",
+   "dv": "ޙުކުމުގައިވާ ގޮތަށް ޚަރަދު ދެއްކުމަށް އަމުރުކޮށްދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:436"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:6b95d0b065dfc40d",
+   "dv": "ދައްކަންޖެހޭ ފައިސާ ދައްކަވައިދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:436"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:47b6eb8f39c0975d",
+   "dv": "ކުއްޖާގެ ނަސަބު ސާބިތުކޮށްދިނުމަށް ހުށަހަޅާ މައްސަލައެކެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:437"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:14cb12e39df544c4",
+   "dv": "ކުއްޖާ ލިބުނީ ދެމަފިރިން ކައިވެނިކޮށްގެން އުޅުނު ދުވަސްވަރުއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:438"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:706b4f4d23281dda",
+   "dv": "ކުއްޖާގެ އުފަން ސެޓްފިކެޓުގައި ބައްޕަގެ ނަން ލިޔެފައެއް ނުވެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:438"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:5080c305ff1ca6be",
+   "dv": "ކުއްޖާގެ ބައްޕައަކީ ރައްދުވާ ފަރާތްކަން ސާބިތުކޮށްދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:439"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:b6e6c86d8114e565",
+   "dv": "ކުއްޖާގެ ކަންތައްތައް ބެލެހެއްޓުމަށް ބަލަދުވެރިއެއް ބޭނުންވާތީއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:440"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a84ee8c6263da5ea",
+   "dv": "ކުއްޖާގެ ނަމުގައި ބޭންކް އެކައުންޓެއް ހުޅުވަން ބޭނުންވާތީއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:440"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:6d471efc77684474",
+   "dv": "ކުއްޖާއަށް ވާރުތަވެފައިވާ ބިން ބެލެހެއްޓުމަށެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:441"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:6f727a5a07053d5e",
+   "dv": "ކުއްޖާގެ ނަމުގައިވާ ފައިސާ ކުއްޖާގެ ކިޔެވުމަށް ބޭނުންކުރުމަށެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:441"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:2fbccdbf19b71a6e",
+   "dv": "ކުއްޖާއަށް ގޭގައި ރައްކާތެރިކަން ނުލިބޭތީއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:442"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:506e9a9f7c86c559",
+   "dv": "ކުއްޖާގެ ޞިއްޙަތު ބެލުމަށް މައިންބަފައިން ހުއްދަ ނުދޭތީއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:442"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a12e6f18c6ad81b9",
+   "dv": "ކުއްޖާ ރައްކާތެރި ތަނެއްގައި ބެހެއްޓުމަށް އަމުރުކުރުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:443"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:e77c9a0062b83bd2",
+   "dv": "ކުއްޖާގެ ޙާލަތު ވަޒަންކުރުމުގެ ހުއްދަ ދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:443"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:0b52dd74130c0987",
+   "dv": "ދަޢުވާ ސާބިތުނުވާތީ މައްސަލަ ނިންމާލިއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:444"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:d1e048711fc220b8",
+   "dv": "ރައްދުވާ ފަރާތުގެ ދަޢުވާ ސާބިތުވާ ކަމަށް ނިންމިއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:444"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:e7f8ac13b2913712",
+   "dv": "ހުށަހެޅި ހެކި ރަނގަޅަށް ބަލާފައި ނުވެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:445"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:0064608ca9010c5a",
+   "dv": "ނިންމުމުގައި ޤާނޫނު ރަނގަޅަށް ތަޠުބީޤުކޮށްފައި ނުވެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:445"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:d63404614cffa5ee",
+   "dv": "ޙުކުމުގެ ކޮޕީއާއި ހެކިންގެ ބަޔާން ހުށަހަޅަމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:446"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:aded9e42fb2d8845",
+   "dv": "ނިންމުން ބާޠިލުކޮށްދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:447"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:d3eca449b4315400",
+   "dv": "މައްސަލަ އަލުން ބެލުމަށް ފޮނުވުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:447"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:f933ba84d5b89672",
+   "dv": "ޢާއިލީ މައްސަލައެއް ހައްލުކޮށްދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:448"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:667fc3d023097579",
+   "dv": "ދެފަރާތުން ވާހަކަދައްކައިގެން މި މައްސަލަ ހައްލެއް ނުވިއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:449"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:af8136fa51e4d9d5",
+   "dv": "މި މައްސަލައިގެ ސަބަބުން ޢާއިލާއަށް ދަތިތަކެއް ދިމާވެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:449"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:1ca49627de8bb334",
+   "dv": "ޝަރީޢަތުން ޙުކުމެއް ކޮށްދިނުމަށް އެދެމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:450"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:06d07a5000fdd378",
+   "dv": "ވާރުތަ ބެހުމަށް މަރުސާބިތުކުރަން ބޭނުންވެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:451"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:65c7abb6ea454687",
+   "dv": "ނިޔާވި މީހާގެ ބޭންކް އެކައުންޓް ބެލެހެއްޓުމަށެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:451"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:e3bd2873518ed36b",
+   "dv": "ނިޔާވި މީހާގެ މުދާ ބެލެހެއްޓުމަށެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:451"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:d661ab89d1e78259",
+   "dv": "ކޮންމެ މަހަކު ބައްޕަ ކުދިންގެ ޚަރަދު ދައްކާނެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:453"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:91627a3f93c3095f",
+   "dv": "ކުދިންގެ ޚަރަދަށް މަހަކު ފަސް ހާސް ރުފިޔާ ދިނުމަށް އެއްބަސްވެފައިވެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:454"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:b4385da9de4fb8c7",
+   "dv": "ކުދިން ބަލަހައްޓާނީ މަންމައެވެ. ބައްޕަ ކޮންމެ ހަފްތާއަކު ކުދިންނާ ބައްދަލުކުރާނެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:455"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:43761f4ff0c3bb76",
+   "dv": "ކައިވެނީގެ ސެޓްފިކެޓް",
+   "where": [
+    "class-fc-eforms-seed.php:457",
+    "class-fc-eforms-seed.php:458"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a530617f34b6da76",
+   "dv": "ފޯނުން ފޮނުވި މެސެޖުތަކުގެ ސްކްރީންޝޮޓް",
+   "where": [
+    "class-fc-eforms-seed.php:457"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:602858df5a019f8c",
+   "dv": "ބޭންކް ސްޓޭޓްމަންޓް",
+   "where": [
+    "class-fc-eforms-seed.php:457",
+    "class-fc-eforms-seed.php:458"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:602376fdd709c257",
+   "dv": "ފުލުހުންގެ ރިޕޯޓް",
+   "where": [
+    "class-fc-eforms-seed.php:458"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:db2a73d5d6e73531",
+   "dv": "ޑޮކްޓަރުގެ ރިޕޯޓް",
+   "where": [
+    "class-fc-eforms-seed.php:458"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:c2474de78e959861",
+   "dv": "ޙުކުމުގެ ކޮޕީ",
+   "where": [
+    "class-fc-eforms-seed.php:458"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:cd83e659dd5eab97",
+   "dv": "މެސެޖުތަކުގެ ސްކްރީންޝޮޓް",
+   "where": [
+    "class-fc-eforms-seed.php:458"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:aa51812fd007b89f",
+   "dv": "ޙާދިސާ ހިނގިކަން ސާބިތުކުރުމަށް",
+   "where": [
+    "class-fc-eforms-seed.php:459"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:695f96a9e44ae901",
+   "dv": "ޚަރަދު ނުކުރާކަން ސާބިތުކުރުމަށް",
+   "where": [
+    "class-fc-eforms-seed.php:459"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:9c1c8ef3b75558bd",
+   "dv": "ކުއްޖާ ބަލަހައްޓަނީ ކާކުކަން ސާބިތުކުރުމަށް",
+   "where": [
+    "class-fc-eforms-seed.php:459"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:b51b29b4deba7b87",
+   "dv": "ކައިވެނި ކުރިކަން ސާބިތުކުރުމަށް",
+   "where": [
+    "class-fc-eforms-seed.php:459"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a827c6abb9fe836e",
+   "dv": "ދެމަފިރިންގެ ދެމެދުގައި ހިނގި ކަންތައްތައް ހެކިންނަށް އެނގެއެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:460"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:95347aceba1e269a",
+   "dv": "ހިނގި ކަންތައް ހެކިން ލޮލުން ދުށެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:460"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:7ea1b5ced053806c",
+   "dv": "ފާހަގަކޮށްލަން އިތުރު ކަމެއް ނެތެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:461"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:68a916a5483c9397",
+   "dv": "ކޯޓުން ގޮވާލާ ކޮންމެ ދުވަހަކު ހާޒިރުވާނަމެވެ.",
+   "where": [
+    "class-fc-eforms-seed.php:461"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:2bba2d56ac3aff72",
+   "dv": "އަނބިމީހާ",
+   "where": [
+    "class-fc-eforms-seed.php:466"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:ca5ccf1c7c6a29d9",
+   "dv": "ފިރިމީހާ",
+   "where": [
+    "class-fc-eforms-seed.php:466"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:36960eee83532e5b",
+   "dv": "ދަރިފުޅު",
+   "where": [
+    "class-fc-eforms-seed.php:466"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:cbe381f9091f9fcb",
+   "dv": "މަންމަ",
+   "where": [
+    "class-fc-eforms-seed.php:466",
+    "class-fc-eforms-spec.php:943",
+    "Fm-C-B07:options.0.label_dv"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:a251a3fdd116b2ab",
+   "dv": "ބައްޕަ",
+   "where": [
+    "class-fc-eforms-seed.php:466",
+    "class-fc-eforms-spec.php:943",
+    "Fm-C-B07:options.1.label_dv",
+    "Fm-C-B21:options.0.label_dv"
+   ],
+   "group": "form: shared by several forms",
+   "context": ""
+  },
+  {
+   "key": "t:2a9e865935e41eae",
+   "dv": "ކުއްޖާގެ މާމަ",
+   "where": [
+    "class-fc-eforms-seed.php:467"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:263c4937f9cb2944",
+   "dv": "ކުއްޖާގެ ކާފަ",
+   "where": [
+    "class-fc-eforms-seed.php:467"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:6fcf097edb00f882",
+   "dv": "ކޮއްކޮ",
+   "where": [
+    "class-fc-eforms-seed.php:467"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:c4ecf1cbcd14bdda",
+   "dv": "ދައިތަ",
+   "where": [
+    "class-fc-eforms-seed.php:467"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:4ece48140619c345",
+   "dv": "މަހުން މަހަށް ފައިސާ ދީގެން",
+   "where": [
+    "class-fc-eforms-seed.php:468"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:3aa8436ded25af3e",
+   "dv": "ބޭންކް އެކައުންޓަށް ފައިސާ ލައިގެން",
+   "where": [
+    "class-fc-eforms-seed.php:468"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:41b81c903e8b8584",
+   "dv": "ސޯޝަލް ވާކަރ",
+   "where": [
+    "class-fc-eforms-seed.php:469"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:5d4fc7fa1aae3b4b",
+   "dv": "ޑިރެކްޓަރ",
+   "where": [
+    "class-fc-eforms-seed.php:469"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:d551ba3a2693ce72",
+   "dv": "ފެމިލީ އެންޑް ޗިލްޑްރަން ސަރވިސް ސެންޓަރ",
+   "where": [
+    "class-fc-eforms-seed.php:469"
+   ],
+   "group": "ui: test mode",
    "context": ""
   },
   {
    "key": "t:cbad524e24e1edf7",
    "dv": "ފެމިލީ ކޯޓު",
    "where": [
-    "class-fc-eforms-spec.php:352",
+    "class-fc-eforms-seed.php:470",
+    "class-fc-eforms-spec.php:937",
     "Fm-C-B01:header.court_dv",
     "Fm-C-B02:header.court_dv",
     "Fm-C-B03C:header.court_dv",
@@ -2061,10 +4152,543 @@
    "context": ""
   },
   {
+   "key": "t:3bd2524e17b19d18",
+   "dv": "ކުއްޖާ ފަރުވާއަށް ފޮނުވުމުގެ އަމުރު",
+   "where": [
+    "class-fc-eforms-seed.php:470"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:b3586dcdd84adcad",
+   "dv": "ޕްރީސްކޫލް",
+   "where": [
+    "class-fc-eforms-seed.php:470"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:27c2d6d5aa696227",
+   "dv": "ހެނދުނު",
+   "where": [
+    "class-fc-eforms-seed.php:471"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:f863ecbd9e201cd8",
+   "dv": "މެންދުރުފަހު",
+   "where": [
+    "class-fc-eforms-seed.php:471"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:8c50df5cb025eca9",
+   "dv": "ގްރޭޑް",
+   "where": [
+    "class-fc-eforms-seed.php:471",
+    "Fm-C-B07:columns.2.label_dv"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:e868062f47e8337d",
+   "dv": "އަހަރު",
+   "where": [
+    "class-fc-eforms-seed.php:471",
+    "Fm-C-B02:subfields.0.label_dv",
+    "Fm-C-B03C:subfields.0.label_dv",
+    "Fm-C-B04:subfields.0.label_dv",
+    "Fm-C-B20:subfields.0.label_dv"
+   ],
+   "group": "form: shared by several forms",
+   "context": ""
+  },
+  {
+   "key": "t:bbc94b036e984c3e",
+   "dv": "މަސް",
+   "where": [
+    "class-fc-eforms-seed.php:471",
+    "Fm-C-B02:subfields.1.label_dv",
+    "Fm-C-B03C:subfields.1.label_dv",
+    "Fm-C-B04:subfields.1.label_dv",
+    "Fm-C-B20:subfields.1.label_dv"
+   ],
+   "group": "form: shared by several forms",
+   "context": ""
+  },
+  {
+   "key": "t:45084a7dab96a155",
+   "dv": "ދުވަސް",
+   "where": [
+    "class-fc-eforms-seed.php:472",
+    "Fm-C-B02:subfields.2.label_dv",
+    "Fm-C-B03C:subfields.2.label_dv",
+    "Fm-C-B04:subfields.2.label_dv",
+    "Fm-C-B20:subfields.2.label_dv"
+   ],
+   "group": "form: shared by several forms",
+   "context": ""
+  },
+  {
+   "key": "t:74426fc36e2f88b1",
+   "dv": "މާލެ",
+   "where": [
+    "class-fc-eforms-seed.php:977",
+    "class-fc-eforms-spec.php:932"
+   ],
+   "group": "ui: test mode",
+   "context": ""
+  },
+  {
+   "key": "t:24e69508a3404b79",
+   "dv": "<p class=\"dv\" lang=\"dv\" dir=\"rtl\">މިއީ ޓެސްޓު ކުރުމަށް ހަދާފައިވާ ސައިޓެކެވެ. ޙަޤީޤީ މަޢުލޫމާތު ނުޖައްސަވާ. <span class=\"fc-en\" lang=\"en\" dir=\"ltr\">SMS</span> ކޯޑު އަންނާނީ ތިޔަ ފަރާތުގެ ފޯނަށެވެ.</p>",
+   "where": [
+    "class-fc-eforms-seed.php:1838"
+   ],
+   "group": "ui: test mode",
+   "context": "contains HTML: keep the tags as they are"
+  },
+  {
+   "key": "t:3316c80a01ce4bb3",
+   "dv": "ފެމިލީ ކޯޓު: ތިޔަ ފަރާތުގެ ކޯޑަކީ {code}. {min} މިނެޓަށް.",
+   "where": [
+    "class-fc-eforms-sms.php:78"
+   ],
+   "group": "sms",
+   "context": ""
+  },
+  {
+   "key": "t:89fa404d652ce5ff",
+   "dv": "ފެމިލީ ކޯޓު: ފޯމު ލިބިއްޖެ. ރެފަރެންސް {ref}",
+   "where": [
+    "class-fc-eforms-sms.php:82"
+   ],
+   "group": "sms",
+   "context": ""
+  },
+  {
+   "key": "t:fe990c67c7346dff",
+   "dv": "ފެމިލީ ކޯޓު: {ref} ގެ ޙާލަތު: {status}.",
+   "where": [
+    "class-fc-eforms-sms.php:86"
+   ],
+   "group": "sms",
+   "context": ""
+  },
+  {
+   "key": "t:f12d1ae63875e992",
+   "dv": "ފެމިލީ ކޯޓު: {ref} ގެ ލިޔުމެއް ތައްޔާރު. ސްޓެޓަސް ބައްލަވާ.",
+   "where": [
+    "class-fc-eforms-sms.php:91"
+   ],
+   "group": "sms",
+   "context": ""
+  },
+  {
+   "key": "t:e658dad25205fa73",
+   "dv": "ހ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:fdaee07e98f386f9",
+   "dv": "ށ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:148"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:e42b5ff71197c0b6",
+   "dv": "ނ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:d6f881c0e9e66c5e",
+   "dv": "ރ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:1575f173eeaca97f",
+   "dv": "ބ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:9b4275493440ed12",
+   "dv": "ޅ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:148"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:1adb77a01c69e569",
+   "dv": "ކ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:acd65495f8441c58",
+   "dv": "އ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:b360858791c9bce1",
+   "dv": "ވ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:c909a1368ad433a8",
+   "dv": "މ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:52fdf2424041de7d",
+   "dv": "ފ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:852e56a917d0ffb8",
+   "dv": "ދ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:db4396996588c6fe",
+   "dv": "ތ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:cb26aed7b73cd40a",
+   "dv": "ލ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:79a7f048009eea01",
+   "dv": "ގ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:fd1571b90f773d46",
+   "dv": "ޏ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:148"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:473438213c2c0e4c",
+   "dv": "ސ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:c014273896cc567e",
+   "dv": "ޑ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:148"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:de476596a8e253a8",
+   "dv": "ޒ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:efd8cba9ec1b6c13",
+   "dv": "ޓ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:148"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:764f804f00135482",
+   "dv": "ޔ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:bb1b3660a47920c0",
+   "dv": "ޕ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:bf9ef252198d0325",
+   "dv": "ޖ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:c0e1599ed53431a3",
+   "dv": "ޗ",
+   "where": [
+    "class-fc-eforms-spec.php:60",
+    "eforms-flow.js:147"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:fa149275ff0603e1",
+   "dv": "ޕަވަރ އޮފް އެޓާރނީ",
+   "where": [
+    "class-fc-eforms-spec.php:812"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:5ccb6ad64c0edccd",
+   "dv": "ޕަވަރ އޮފް އެޓާރނީ ޙަވާލުކުރާ ފަރާތުގެ އައިޑީ ކާޑު (ބިދޭސީއެއް ނަމަ ޕާސްޕޯޓު)",
+   "where": [
+    "class-fc-eforms-spec.php:813"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:00aa6fc9b4cc4b60",
+   "dv": "ޕަވަރ އޮފް އެޓާރނީ ޙަވާލުވާ ފަރާތުގެ އައިޑީ ކާޑު",
+   "where": [
+    "class-fc-eforms-spec.php:814"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:96ec7df7ff3183e5",
+   "dv": "ޕަވަރ އޮފް އެޓާރނީއާ ޙަވާލުވާ ފަރާތުގެ ނަން",
+   "where": [
+    "class-fc-eforms-spec.php:815"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:d8c48c132f0b60c8",
+   "dv": "ޕަވަރ އޮފް އެޓާރނީއާ ޙަވާލުވާ ފަރާތުގެ ފޯނު ނަންބަރު",
+   "where": [
+    "class-fc-eforms-spec.php:816"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:345907d11d9b8132",
+   "dv": "ޚަޞްމެއް",
+   "where": [
+    "class-fc-eforms-spec.php:823"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:9564ef3ada60eace",
+   "dv": "ޚަޞްމުގެ ބަދަލުގައި މައްސަލަ ހުށަހަޅާ ފަރާތެއް",
+   "where": [
+    "class-fc-eforms-spec.php:824"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:886e95475c19bbb8",
+   "dv": "ހއ.",
+   "where": [
+    "class-fc-eforms-spec.php:922"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:e9b7b5809a3e7069",
+   "dv": "ހއ. (ތިލަދުންމަތި އުތުރުބުރި)",
+   "where": [
+    "class-fc-eforms-spec.php:922"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:1092b38e911873dc",
+   "dv": "— ރަށް ނުވަތަ ސިޓީ —",
+   "where": [
+    "class-fc-eforms-spec.php:932"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:9872a2ef6d14174c",
+   "dv": "ހުޅުމާލެ",
+   "where": [
+    "class-fc-eforms-spec.php:932"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:999a219780da7017",
+   "dv": "ވިލިމާލެ",
+   "where": [
+    "class-fc-eforms-spec.php:933"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:f484538ab0778f50",
+   "dv": "އައްޑޫ ސިޓީ",
+   "where": [
+    "class-fc-eforms-spec.php:933"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:5e61054b70bd283c",
+   "dv": "ފުވައްމުލައް ސިޓީ",
+   "where": [
+    "class-fc-eforms-spec.php:933"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:0c47830e3c04f46f",
+   "dv": "ކުޅުދުއްފުށި ސިޓީ",
+   "where": [
+    "class-fc-eforms-spec.php:934"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:88cf51c97f1f3cd5",
+   "dv": "އެހެން ރަށެއް",
+   "where": [
+    "class-fc-eforms-spec.php:934"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
+   "key": "t:39edddd7ed810065",
+   "dv": "— ކޯޓު —",
+   "where": [
+    "class-fc-eforms-spec.php:937"
+   ],
+   "group": "ui: wizard and forms list",
+   "context": ""
+  },
+  {
    "key": "t:40140c33a81b3627",
    "dv": "ސިވިލް ކޯޓު",
    "where": [
-    "class-fc-eforms-spec.php:352"
+    "class-fc-eforms-spec.php:937"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2073,7 +4697,7 @@
    "key": "t:16233c39261e9809",
    "dv": "ކްރިމިނަލް ކޯޓު",
    "where": [
-    "class-fc-eforms-spec.php:353"
+    "class-fc-eforms-spec.php:938"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2082,7 +4706,7 @@
    "key": "t:e903e938307f1092",
    "dv": "ޑްރަގް ކޯޓު",
    "where": [
-    "class-fc-eforms-spec.php:353"
+    "class-fc-eforms-spec.php:938"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2091,7 +4715,7 @@
    "key": "t:0f391a84c8619bda",
    "dv": "ޖުވަނައިލް ކޯޓު",
    "where": [
-    "class-fc-eforms-spec.php:353"
+    "class-fc-eforms-spec.php:938"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2100,7 +4724,7 @@
    "key": "t:5d2a390ba7d9d106",
    "dv": "ހައި ކޯޓު",
    "where": [
-    "class-fc-eforms-spec.php:354"
+    "class-fc-eforms-spec.php:939"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2109,7 +4733,7 @@
    "key": "t:f22695e25bc8e7df",
    "dv": "ސުޕްރީމް ކޯޓު",
    "where": [
-    "class-fc-eforms-spec.php:354"
+    "class-fc-eforms-spec.php:939"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2118,7 +4742,7 @@
    "key": "t:2e958377d0fa37d3",
    "dv": "ހުޅުމާލެ މެޖިސްޓްރޭޓް ކޯޓު",
    "where": [
-    "class-fc-eforms-spec.php:354"
+    "class-fc-eforms-spec.php:939"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2127,7 +4751,7 @@
    "key": "t:02336f273418190c",
    "dv": "އެހެން މެޖިސްޓްރޭޓް ކޯޓު",
    "where": [
-    "class-fc-eforms-spec.php:355"
+    "class-fc-eforms-spec.php:940"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2136,37 +4760,16 @@
    "key": "t:afe2fcd54fb366b2",
    "dv": "— ހައިސިއްޔަތު —",
    "where": [
-    "class-fc-eforms-spec.php:358"
+    "class-fc-eforms-spec.php:943"
    ],
    "group": "ui: wizard and forms list",
-   "context": ""
-  },
-  {
-   "key": "t:cbe381f9091f9fcb",
-   "dv": "މަންމަ",
-   "where": [
-    "class-fc-eforms-spec.php:358",
-    "Fm-C-B07:options.0.label_dv"
-   ],
-   "group": "ui: wizard and forms list",
-   "context": ""
-  },
-  {
-   "key": "t:a251a3fdd116b2ab",
-   "dv": "ބައްޕަ",
-   "where": [
-    "class-fc-eforms-spec.php:358",
-    "Fm-C-B07:options.1.label_dv",
-    "Fm-C-B21:options.0.label_dv"
-   ],
-   "group": "form: shared by several forms",
    "context": ""
   },
   {
    "key": "t:d0ebfaf53b42d493",
    "dv": "ތިމާގެ މީހެއް",
    "where": [
-    "class-fc-eforms-spec.php:359"
+    "class-fc-eforms-spec.php:944"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2175,7 +4778,7 @@
    "key": "t:3d80d704dc36eed3",
    "dv": "އެހެން މީހެއް",
    "where": [
-    "class-fc-eforms-spec.php:359"
+    "class-fc-eforms-spec.php:944"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2184,7 +4787,7 @@
    "key": "t:4b8e07de685aed84",
    "dv": "ފިރިހެން",
    "where": [
-    "class-fc-eforms-spec.php:361"
+    "class-fc-eforms-spec.php:946"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2193,7 +4796,7 @@
    "key": "t:67d6931235583e30",
    "dv": "އަންހެން",
    "where": [
-    "class-fc-eforms-spec.php:361"
+    "class-fc-eforms-spec.php:946"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2202,7 +4805,7 @@
    "key": "t:d7a407a0f7a92fa9",
    "dv": "އާއެކެވެ",
    "where": [
-    "class-fc-eforms-spec.php:362"
+    "class-fc-eforms-spec.php:947"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2211,7 +4814,7 @@
    "key": "t:43de1528a99090b7",
    "dv": "ނޫނެކެވެ",
    "where": [
-    "class-fc-eforms-spec.php:362"
+    "class-fc-eforms-spec.php:947"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2220,8 +4823,8 @@
    "key": "t:9fcefd8954411445",
    "dv": "ފުރިހަމަނަން",
    "where": [
-    "class-fc-eforms-spec.php:389",
-    "class-fc-eforms-spec.php:392",
+    "class-fc-eforms-spec.php:974",
+    "class-fc-eforms-spec.php:977",
     "Fm-C-B20:columns.0.label_dv"
    ],
    "group": "ui: wizard and forms list",
@@ -2231,7 +4834,7 @@
    "key": "t:d151cb6a64c19557",
    "dv": "ފުރިހަމަ ނަން",
    "where": [
-    "class-fc-eforms-spec.php:392",
+    "class-fc-eforms-spec.php:977",
     "Fm-C-B01:fields.0.label_dv",
     "Fm-C-B03C:columns.0.label_dv",
     "Fm-C-B07:columns.0.label_dv",
@@ -2246,7 +4849,7 @@
    "key": "t:c118a6e559deda59",
    "dv": "/\\s*\\(އަތޮޅާއި ރަށާއެކު\\)/u",
    "where": [
-    "class-fc-eforms-spec.php:393"
+    "class-fc-eforms-spec.php:978"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2255,7 +4858,7 @@
    "key": "t:0e1d1f7c89f92793",
    "dv": "ގެ ކޮޕީ",
    "where": [
-    "class-fc-eforms-spec.php:402"
+    "class-fc-eforms-spec.php:987"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2264,7 +4867,7 @@
    "key": "t:26d2fe757d62cee9",
    "dv": "ކޮޕީ ނަގަންވާނީ",
    "where": [
-    "class-fc-eforms-spec.php:402"
+    "class-fc-eforms-spec.php:987"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2273,7 +4876,7 @@
    "key": "t:3b37c8b27eadf44b",
    "dv": "ކޮޕީ",
    "where": [
-    "class-fc-eforms-spec.php:402"
+    "class-fc-eforms-spec.php:987"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2282,7 +4885,7 @@
    "key": "t:6dee295a577af2f9",
    "dv": "ފުށެއް",
    "where": [
-    "class-fc-eforms-spec.php:403"
+    "class-fc-eforms-spec.php:988"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2291,7 +4894,7 @@
    "key": "t:b039a1ae9b84d693",
    "dv": "ފުށް",
    "where": [
-    "class-fc-eforms-spec.php:403"
+    "class-fc-eforms-spec.php:988"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2300,7 +4903,7 @@
    "key": "t:9854cd0a31b75004",
    "dv": "ޞަފްޙާއެއް",
    "where": [
-    "class-fc-eforms-spec.php:403"
+    "class-fc-eforms-spec.php:988"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2309,7 +4912,7 @@
    "key": "t:5c2bfd4dc0795c36",
    "dv": "ޞަފްޙާ",
    "where": [
-    "class-fc-eforms-spec.php:403"
+    "class-fc-eforms-spec.php:988"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2318,7 +4921,7 @@
    "key": "t:bee066dc51488b94",
    "dv": "އިރުޝާދު",
    "where": [
-    "class-fc-eforms-spec.php:450"
+    "class-fc-eforms-spec.php:1035"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2327,7 +4930,7 @@
    "key": "t:ccb8ee1471a4bdd4",
    "dv": "ލިޔުންތައް",
    "where": [
-    "class-fc-eforms-spec.php:462"
+    "class-fc-eforms-spec.php:1047"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2336,7 +4939,7 @@
    "key": "t:c5b8c9be9409fd1e",
    "dv": "އަމިއްލައަށް",
    "where": [
-    "class-fc-eforms-spec.php:633",
+    "class-fc-eforms-spec.php:1218",
     "Fm-C-B01:options.0.label_dv",
     "Fm-C-B02:options.0.label_dv",
     "Fm-C-B03C:options.0.label_dv",
@@ -2359,7 +4962,7 @@
    "key": "t:e4875cd05f4eb6e0",
    "dv": "އެހެން ފަރާތެއް މެދުވެރިކޮށް",
    "where": [
-    "class-fc-eforms-spec.php:633",
+    "class-fc-eforms-spec.php:1218",
     "Fm-C-B01:options.1.label_dv",
     "Fm-C-B02:options.1.label_dv",
     "Fm-C-B03C:options.1.label_dv",
@@ -2380,7 +4983,7 @@
    "key": "t:ce6ab506fca918c7",
    "dv": "މައްސަލަ ހުށަހަޅާ ފަރާތުގެ ދާއިމީ އެޑްރެސް އޮންނަނީ ކޮންތަނަކު ހެއްޔެވެ؟",
    "where": [
-    "class-fc-eforms-spec.php:637"
+    "class-fc-eforms-spec.php:1222"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2389,7 +4992,7 @@
    "key": "t:04062f3df86d8529",
    "dv": "މައްސަލަ ހުށަހަޅާ ފަރާތް، މިހާރު ދިރިއުޅޭ އެޑްރެސް އޮންނަނީ ކޮންތަނަކު ހެއްޔެވެ؟",
    "where": [
-    "class-fc-eforms-spec.php:638"
+    "class-fc-eforms-spec.php:1223"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2398,7 +5001,7 @@
    "key": "t:1da2772aed93549c",
    "dv": "މައްސަލަ ރައްދުވާ ފަރާތުގެ ދާއިމީ އެޑްރެސް އޮންނަނީ ކޮންތަނަކު ހެއްޔެވެ؟",
    "where": [
-    "class-fc-eforms-spec.php:639"
+    "class-fc-eforms-spec.php:1224"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2407,7 +5010,7 @@
    "key": "t:6b8e2990cafd5c7a",
    "dv": "މައްސަލަ ރައްދުވާ ފަރާތް، މިހާރު ދިރިއުޅޭ އެޑްރެސް އޮންނަނީ ކޮންތަނަކު ހެއްޔެވެ؟",
    "where": [
-    "class-fc-eforms-spec.php:640"
+    "class-fc-eforms-spec.php:1225"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2416,7 +5019,7 @@
    "key": "t:7a4b4b74cc06d762",
    "dv": "މާލެ ސިޓީ",
    "where": [
-    "class-fc-eforms-spec.php:643"
+    "class-fc-eforms-spec.php:1228"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2425,7 +5028,7 @@
    "key": "t:ca14ee9f9dc1f6f6",
    "dv": "މާލެ ސިޓީ ފިޔަވައި އެހެން ރަށެއްގައި",
    "where": [
-    "class-fc-eforms-spec.php:644"
+    "class-fc-eforms-spec.php:1229"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2434,7 +5037,7 @@
    "key": "t:0340ccdae4a45bc2",
    "dv": "ރާއްޖޭން ބޭރުގައި",
    "where": [
-    "class-fc-eforms-spec.php:645"
+    "class-fc-eforms-spec.php:1230"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2443,7 +5046,7 @@
    "key": "t:25035a13422a7c99",
    "dv": "މައްސަލަ ހުށަހެޅުމުގެ ސަރަހައްދީ އިޚްތިޞާޞް ނުލިބޭ",
    "where": [
-    "class-fc-eforms-spec.php:649"
+    "class-fc-eforms-spec.php:1234"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2452,7 +5055,7 @@
    "key": "t:cc69ba80ee6684d4",
    "dv": "މައްސަލައިގެ ބާވަތް ޚިޔާރުކުރައްވާ!",
    "where": [
-    "class-fc-eforms-spec.php:658"
+    "class-fc-eforms-spec.php:1243"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2461,7 +5064,7 @@
    "key": "t:8a071f69e31862a7",
    "dv": "ވަރިއާ ގުޅޭ މައްސަލަ",
    "where": [
-    "class-fc-eforms-spec.php:660"
+    "class-fc-eforms-spec.php:1245"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2470,7 +5073,7 @@
    "key": "t:75ab618cf73b5d80",
    "dv": "ދަރިންނާ ގުޅޭ މައްސަލަ",
    "where": [
-    "class-fc-eforms-spec.php:661"
+    "class-fc-eforms-spec.php:1246"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2479,7 +5082,7 @@
    "key": "t:283dc3ba6bb6d99c",
    "dv": "ގެވެށި އަނިޔާއާ ގުޅޭ މައްސަލަ",
    "where": [
-    "class-fc-eforms-spec.php:662"
+    "class-fc-eforms-spec.php:1247"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2488,8 +5091,8 @@
    "key": "t:5c6a93691237aa1f",
    "dv": "ޢާއިލީ އެހެނިހެން މައްސަލަ",
    "where": [
-    "class-fc-eforms-spec.php:663",
-    "class-fc-eforms-spec.php:698"
+    "class-fc-eforms-spec.php:1248",
+    "class-fc-eforms-spec.php:1283"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2498,7 +5101,7 @@
    "key": "t:1e426540a463a4e8",
    "dv": "ޞުލްޙަވުމަށް އެދި",
    "where": [
-    "class-fc-eforms-spec.php:664"
+    "class-fc-eforms-spec.php:1249"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2507,7 +5110,7 @@
    "key": "t:62b3992d0884393c",
    "dv": "ބޭނުންވާ ކަމަކާ ގުޅޭ ފޯމެއް އިޚްތިޔާރު ކުރައްވާ!",
    "where": [
-    "class-fc-eforms-spec.php:668"
+    "class-fc-eforms-spec.php:1253"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2516,7 +5119,7 @@
    "key": "t:14409afad9f6b50c",
    "dv": "ވަރިކުރުމަށް ނުވަތަ ވަރިވުމަށް އެދި",
    "where": [
-    "class-fc-eforms-spec.php:670"
+    "class-fc-eforms-spec.php:1255"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2525,7 +5128,7 @@
    "key": "t:9bca6406582e3c92",
    "dv": "ވަރިސާބިތުކުރުމަށް އެދި",
    "where": [
-    "class-fc-eforms-spec.php:671"
+    "class-fc-eforms-spec.php:1256"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2534,7 +5137,7 @@
    "key": "t:841911c1b6cf28c9",
    "dv": "ވަރިވެފައިވާކަމާމެދު ޝައްކުވެގެން",
    "where": [
-    "class-fc-eforms-spec.php:672"
+    "class-fc-eforms-spec.php:1257"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2543,17 +5146,8 @@
    "key": "t:242304e24407e155",
    "dv": "ކޮން ބާވަތެއްގެ މައްސަލައެއްތޯ؟",
    "where": [
-    "class-fc-eforms-spec.php:676",
-    "class-fc-eforms-spec.php:694"
-   ],
-   "group": "ui: wizard and forms list",
-   "context": ""
-  },
-  {
-   "key": "t:fe3cd87b05631f09",
-   "dv": "ޙަޟާނަތުގެ މައްސަލަ",
-   "where": [
-    "class-fc-eforms-spec.php:678"
+    "class-fc-eforms-spec.php:1261",
+    "class-fc-eforms-spec.php:1279"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2562,7 +5156,7 @@
    "key": "t:a40152b22b00f531",
    "dv": "ޚަރަދުގެ މައްސަލަ",
    "where": [
-    "class-fc-eforms-spec.php:679"
+    "class-fc-eforms-spec.php:1264"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2571,7 +5165,7 @@
    "key": "t:8989802e36eb1e7c",
    "dv": "ނަސަބުގެ މައްސަލަ",
    "where": [
-    "class-fc-eforms-spec.php:680"
+    "class-fc-eforms-spec.php:1265"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2580,7 +5174,7 @@
    "key": "t:1844d1c701cfce49",
    "dv": "ބަލަދުވެރިކަން ސާބިތުކުރުން",
    "where": [
-    "class-fc-eforms-spec.php:681"
+    "class-fc-eforms-spec.php:1266"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2589,7 +5183,7 @@
    "key": "t:788cb03114092129",
    "dv": "ބާވަތް",
    "where": [
-    "class-fc-eforms-spec.php:685",
+    "class-fc-eforms-spec.php:1270",
     "Fm-C-B05:fields.0.text_dv"
    ],
    "group": "ui: wizard and forms list",
@@ -2599,7 +5193,7 @@
    "key": "t:214b2364ac52fa3c",
    "dv": "ރައްކާތެރިކުރުމުގެ އަމުރު",
    "where": [
-    "class-fc-eforms-spec.php:687",
+    "class-fc-eforms-spec.php:1272",
     "Fm-C-B15:options.0.label_dv",
     "Fm-C-B16:options.0.label_dv",
     "Fm-C-B28:options.1.label_dv"
@@ -2611,7 +5205,7 @@
    "key": "t:fa79b75a053994f1",
    "dv": "ރައްކާތެރިކުރުމުގެ އަވަސް އަމުރު",
    "where": [
-    "class-fc-eforms-spec.php:688",
+    "class-fc-eforms-spec.php:1273",
     "Fm-C-B15:options.1.label_dv",
     "Fm-C-B16:options.1.label_dv"
    ],
@@ -2622,7 +5216,7 @@
    "key": "t:bf7b5a235f9f2b6c",
    "dv": "ތަފްރީޤް ނުވަތަ ފަސްޚު ކުރުމުގެ އަމުރު",
    "where": [
-    "class-fc-eforms-spec.php:689",
+    "class-fc-eforms-spec.php:1274",
     "Fm-C-B15:options.2.label_dv"
    ],
    "group": "ui: wizard and forms list",
@@ -2632,7 +5226,7 @@
    "key": "t:739fad8ded72c879",
    "dv": "ރައްކާތެރިކުރުމުގެ އަމުރަށް ބަދަލު ގެނައުން ނުވަތަ ބާޠިލު ކުރުން",
    "where": [
-    "class-fc-eforms-spec.php:690"
+    "class-fc-eforms-spec.php:1275"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2641,7 +5235,7 @@
    "key": "t:ca8028f0cc632ad1",
    "dv": "ވަލީގެ މައްސަލަ (ވަލީ ހޯދުމަށް)",
    "where": [
-    "class-fc-eforms-spec.php:696"
+    "class-fc-eforms-spec.php:1281"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2650,7 +5244,7 @@
    "key": "t:043477bcf57ed3ca",
    "dv": "މަރު ސާބިތުކުރުން",
    "where": [
-    "class-fc-eforms-spec.php:697"
+    "class-fc-eforms-spec.php:1282"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2659,7 +5253,7 @@
    "key": "t:39f71636bfa1947e",
    "dv": "ކުޑަކުއްޖަކާ ގުޅޭ ކޯޓު އަމުރަކަށް އެދެން",
    "where": [
-    "class-fc-eforms-spec.php:699"
+    "class-fc-eforms-spec.php:1284"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2668,7 +5262,7 @@
    "key": "t:4cbeea2eeecb38d0",
    "dv": "ޙުކުމް ތަންފީޛުކުރުން / އިސްތިއުނާފު / އޮންލައިން ޝަރީޢަތް",
    "where": [
-    "class-fc-eforms-spec.php:700"
+    "class-fc-eforms-spec.php:1285"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2677,7 +5271,7 @@
    "key": "t:31eaa6070e0fcf15",
    "dv": "ކޮން އިޖުރާއީ ކަމެއްތޯ؟",
    "where": [
-    "class-fc-eforms-spec.php:704"
+    "class-fc-eforms-spec.php:1289"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2686,7 +5280,7 @@
    "key": "t:5adc82fd6a83222e",
    "dv": "ޙުކުމް ތަންފީޛުކުރުމަށް",
    "where": [
-    "class-fc-eforms-spec.php:706"
+    "class-fc-eforms-spec.php:1291"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2695,7 +5289,7 @@
    "key": "t:7a496c485dac6e82",
    "dv": "ނިންމުމެއް އިސްތިއުނާފު ކުރުމަށް",
    "where": [
-    "class-fc-eforms-spec.php:707"
+    "class-fc-eforms-spec.php:1292"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2704,7 +5298,7 @@
    "key": "t:e10ae5b87e71a957",
    "dv": "އޮންލައިންކޮށް ޝަރީޢަތް ހިންގުމަށް",
    "where": [
-    "class-fc-eforms-spec.php:708"
+    "class-fc-eforms-spec.php:1293"
    ],
    "group": "ui: wizard and forms list",
    "context": ""
@@ -2713,7 +5307,7 @@
    "key": "t:4d79c0c2b6a4b18e",
    "dv": "ފޯމު ފުރުމަށް",
    "where": [
-    "class-fc-eforms.php:86"
+    "class-fc-eforms.php:104"
    ],
    "group": "ui",
    "context": ""
@@ -2722,7 +5316,7 @@
    "key": "t:8fdb9620ea0c117e",
    "dv": "ް",
    "where": [
-    "eforms-flow.js:131"
+    "eforms-flow.js:147"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2731,7 +5325,7 @@
    "key": "t:8ebeaefd8cdd83af",
    "dv": "ެ",
    "where": [
-    "eforms-flow.js:131"
+    "eforms-flow.js:147"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2740,7 +5334,7 @@
    "key": "t:fbff2ae7ee3e2964",
    "dv": "ު",
    "where": [
-    "eforms-flow.js:131"
+    "eforms-flow.js:147"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2749,7 +5343,7 @@
    "key": "t:168537f4fff9dc87",
    "dv": "ި",
    "where": [
-    "eforms-flow.js:131"
+    "eforms-flow.js:147"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2758,7 +5352,7 @@
    "key": "t:53545ff964e1b4c6",
    "dv": "ޮ",
    "where": [
-    "eforms-flow.js:131"
+    "eforms-flow.js:147"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2767,7 +5361,7 @@
    "key": "t:ac73463734215b2a",
    "dv": "ަ",
    "where": [
-    "eforms-flow.js:131"
+    "eforms-flow.js:147"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2776,7 +5370,7 @@
    "key": "t:18f57f677acd0511",
    "dv": "ޤ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2785,7 +5379,7 @@
    "key": "t:803c0cbf305bbfe5",
    "dv": "ޢ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2794,7 +5388,7 @@
    "key": "t:59ca84fb79f2a744",
    "dv": "ޭ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2803,7 +5397,7 @@
    "key": "t:8718e4c27d7946b2",
    "dv": "ޜ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2812,7 +5406,7 @@
    "key": "t:3550f11369efc974",
    "dv": "ޠ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2821,7 +5415,7 @@
    "key": "t:d71eceb36d6a50d1",
    "dv": "ޫ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2830,7 +5424,7 @@
    "key": "t:932e9a1417ab587b",
    "dv": "ީ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2839,7 +5433,7 @@
    "key": "t:71d5be8f41abd022",
    "dv": "ޯ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2848,7 +5442,7 @@
    "key": "t:2fa03a8acf29c6af",
    "dv": "ާ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2857,7 +5451,7 @@
    "key": "t:96290a1d4fe132ed",
    "dv": "ޣ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2866,7 +5460,7 @@
    "key": "t:16acf1a74b2c6b7e",
    "dv": "ޙ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2875,7 +5469,7 @@
    "key": "t:940e0a7a00f23895",
    "dv": "ޛ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2884,7 +5478,7 @@
    "key": "t:863eedb7161c7c13",
    "dv": "ޚ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2893,7 +5487,7 @@
    "key": "t:f4f10549df735145",
    "dv": "ޡ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2902,7 +5496,7 @@
    "key": "t:9768a31399a3498e",
    "dv": "ޘ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2911,7 +5505,7 @@
    "key": "t:55ed88089a651f01",
    "dv": "ޝ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2920,7 +5514,7 @@
    "key": "t:a9c3f354fb715307",
    "dv": "ޥ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2929,7 +5523,7 @@
    "key": "t:ebc842b7f1409a73",
    "dv": "ޞ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2938,7 +5532,7 @@
    "key": "t:a42d19582bb80bff",
    "dv": "ޟ",
    "where": [
-    "eforms-flow.js:132"
+    "eforms-flow.js:148"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2947,7 +5541,7 @@
    "key": "t:12fb4b928eb56e88",
    "dv": "<option value=\"\">ރަށް</option>",
    "where": [
-    "eforms-flow.js:235"
+    "eforms-flow.js:251"
    ],
    "group": "ui: in-page checks",
    "context": "contains HTML: keep the tags as they are"
@@ -2956,16 +5550,7 @@
    "key": "t:fa908ee163f3948c",
    "dv": "ފައިލް 10 MB އަށްވުރެ ބޮޑުވެގެން ނުވާނެ",
    "where": [
-    "eforms-flow.js:316"
-   ],
-   "group": "ui: in-page checks",
-   "context": ""
-  },
-  {
-   "key": "t:0c258d0ebed68dbd",
-   "dv": "ފޮޓޯ، PDF ނުވަތަ ވޯޑް ފައިލެއް ހުށަހަޅުއްވާ",
-   "where": [
-    "eforms-flow.js:316"
+    "eforms-flow.js:332"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -2974,7 +5559,7 @@
    "key": "t:18c8f37aa486e8a9",
    "dv": "\"><span class=\"dv\">އެޓޭޗް ކުރުމަށް</span></label><span class=\"file-name\" id=\"",
    "where": [
-    "eforms-flow.js:327"
+    "eforms-flow.js:344"
    ],
    "group": "ui: in-page checks",
    "context": "contains HTML: keep the tags as they are"
@@ -2983,7 +5568,7 @@
    "key": "t:160e8af206541514",
    "dv": "_name\"></span></span> <button type=\"button\" class=\"btn-sm file-remove\"><span class=\"dv\">ފޮހެލާ</span></button>",
    "where": [
-    "eforms-flow.js:327"
+    "eforms-flow.js:344"
    ],
    "group": "ui: in-page checks",
    "context": "contains HTML: keep the tags as they are"
@@ -2992,7 +5577,7 @@
    "key": "t:6779bbb309362626",
    "dv": "ކެމެރާއެއް ނުފެނުނު. ފޮޓޯއެއް އެޓޭޗް ކުރައްވާ.",
    "where": [
-    "eforms-flow.js:362"
+    "eforms-flow.js:379"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -3001,7 +5586,7 @@
    "key": "t:e6f93b53df10805d",
    "dv": "ކެމެރާ ހުޅުވޭކަށް ނެތެވެ. ފޮޓޯއެއް އެޓޭޗް ކުރައްވާ.",
    "where": [
-    "eforms-flow.js:365"
+    "eforms-flow.js:382"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -3010,7 +5595,7 @@
    "key": "t:5bc4118393d7abce",
    "dv": "ކޮޕީ ވެއްޖެ",
    "where": [
-    "eforms-flow.js:385"
+    "eforms-flow.js:402"
    ],
    "group": "ui: in-page checks",
    "context": ""
@@ -4486,44 +7071,6 @@
    "context": "question"
   },
   {
-   "key": "t:986278165e90b03d",
-   "dv": "އާނއެކޭ",
-   "where": [
-    "Fm-C-B01:options.0.label_dv",
-    "Fm-C-B02:options.0.label_dv",
-    "Fm-C-B03C:options.0.label_dv",
-    "Fm-C-B04:options.0.label_dv",
-    "Fm-C-B05:options.0.label_dv",
-    "Fm-C-B07:options.0.label_dv",
-    "Fm-C-B12:options.0.label_dv",
-    "Fm-C-B15:options.0.label_dv",
-    "Fm-C-B16:options.0.label_dv",
-    "Fm-C-B17:options.0.label_dv",
-    "Fm-C-B20:options.0.label_dv"
-   ],
-   "group": "form: shared by several forms",
-   "context": "question"
-  },
-  {
-   "key": "t:8fb50190cd2bf5a7",
-   "dv": "ނޫނެކޭ",
-   "where": [
-    "Fm-C-B01:options.1.label_dv",
-    "Fm-C-B02:options.1.label_dv",
-    "Fm-C-B03C:options.1.label_dv",
-    "Fm-C-B04:options.1.label_dv",
-    "Fm-C-B05:options.1.label_dv",
-    "Fm-C-B07:options.1.label_dv",
-    "Fm-C-B12:options.1.label_dv",
-    "Fm-C-B15:options.1.label_dv",
-    "Fm-C-B16:options.1.label_dv",
-    "Fm-C-B17:options.1.label_dv",
-    "Fm-C-B20:options.1.label_dv"
-   ],
-   "group": "form: shared by several forms",
-   "context": "question"
-  },
-  {
    "key": "t:1e18f545c90c3d21",
    "dv": "މީގެ ކުރިން ކާވެންޏެއް / ކާވެނިތަކެއް ކޮށްފައިވޭތޯ؟",
    "where": [
@@ -5199,42 +7746,6 @@
     "Fm-C-B02:fields.6.label_dv"
    ],
    "group": "form: Fm-C-B02",
-   "context": "question"
-  },
-  {
-   "key": "t:e868062f47e8337d",
-   "dv": "އަހަރު",
-   "where": [
-    "Fm-C-B02:subfields.0.label_dv",
-    "Fm-C-B03C:subfields.0.label_dv",
-    "Fm-C-B04:subfields.0.label_dv",
-    "Fm-C-B20:subfields.0.label_dv"
-   ],
-   "group": "form: shared by several forms",
-   "context": "question"
-  },
-  {
-   "key": "t:bbc94b036e984c3e",
-   "dv": "މަސް",
-   "where": [
-    "Fm-C-B02:subfields.1.label_dv",
-    "Fm-C-B03C:subfields.1.label_dv",
-    "Fm-C-B04:subfields.1.label_dv",
-    "Fm-C-B20:subfields.1.label_dv"
-   ],
-   "group": "form: shared by several forms",
-   "context": "question"
-  },
-  {
-   "key": "t:45084a7dab96a155",
-   "dv": "ދުވަސް",
-   "where": [
-    "Fm-C-B02:subfields.2.label_dv",
-    "Fm-C-B03C:subfields.2.label_dv",
-    "Fm-C-B04:subfields.2.label_dv",
-    "Fm-C-B20:subfields.2.label_dv"
-   ],
-   "group": "form: shared by several forms",
    "context": "question"
   },
   {
@@ -6580,24 +9091,6 @@
    "context": "question"
   },
   {
-   "key": "t:e4343d5b08b3abe0",
-   "dv": "ޢިއްދައިގެ ޚަރަދު",
-   "where": [
-    "Fm-C-B05:options.1.label_dv"
-   ],
-   "group": "form: Fm-C-B05",
-   "context": "question"
-  },
-  {
-   "key": "t:1026d4b88fa1cd7c",
-   "dv": "ދަރިންގެ ޚަރަދު",
-   "where": [
-    "Fm-C-B05:options.2.label_dv"
-   ],
-   "group": "form: Fm-C-B05",
-   "context": "question"
-  },
-  {
    "key": "t:d47600cf8c985bcf",
    "dv": "އަނބިމީހާގެ ޚަރަދު",
    "where": [
@@ -7358,15 +9851,6 @@
    "dv": "ކުއްޖާ ކިޔަވާ ސްކޫލުގެ ނަން",
    "where": [
     "Fm-C-B07:columns.1.label_dv"
-   ],
-   "group": "form: Fm-C-B07",
-   "context": "question"
-  },
-  {
-   "key": "t:8c50df5cb025eca9",
-   "dv": "ގްރޭޑް",
-   "where": [
-    "Fm-C-B07:columns.2.label_dv"
    ],
    "group": "form: Fm-C-B07",
    "context": "question"

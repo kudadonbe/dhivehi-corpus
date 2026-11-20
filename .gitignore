@@ -10,3 +10,4 @@ secrets/
 # word-bank crawls (docs/WORDBANK.md): working files, not committed; the README is
 data/wordbank/*.json
 data/wordbank/*.tmp
+__pycache__/
