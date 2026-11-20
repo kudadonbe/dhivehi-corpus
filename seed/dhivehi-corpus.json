@@ -680,6 +680,15 @@
       ]
     },
     {
+      "key": "look.exampleFont",
+      "dv": "މިސާލުތަކުގެ ފޮންޓު",
+      "en": "Examples font",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
       "key": "look.headFont",
       "dv": "ސުރުޚީތަކުގެ ފޮންޓު",
       "en": "Heading font",
@@ -719,6 +728,15 @@
       "key": "look.sampleWords",
       "dv": "ބަސް · ދިވެހިރާއްޖެ · ޤާނޫނު",
       "en": "word · Maldives · law (in the words font)",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.sampleExample",
+      "dv": "ކުދިން ސްކޫލުގައި އަކުރު ލިޔަނީ",
+      "en": "The children are writing letters at school (in the examples font)",
       "group": "look",
       "where": [
         "src/ui/text.ts"
@@ -863,6 +881,15 @@
       "key": "font.faseyha",
       "dv": "އެމްވީ ފަޞޭހާ",
       "en": "MV Faseyha",
+      "group": "font",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "font.typewriter",
+      "dv": "އެމްވީ ޓައިޕްރައިޓަރ",
+      "en": "MV Typewriter",
       "group": "font",
       "where": [
         "src/ui/text.ts"

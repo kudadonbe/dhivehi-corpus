@@ -547,7 +547,7 @@ function Sentences({ wordId, sources }: { wordId: string; sources: Source[] }) {
           <li key={s.id}>
             {editing === s.id ? <SentenceEditor sentence={s} wordId={wordId} sources={sources} onDone={() => setEditing(null)} /> : (
               <button type="button" className="entry stacked" onClick={() => setEditing(s.id)}>
-                <Dv className="dv">{s.thaana}</Dv>
+                <Dv className="dv dv-example">{s.thaana}</Dv>
                 {s.translationEn && <span className="hint" lang="en" dir="ltr">{s.translationEn}</span>}
                 {s.dialect && <span className="pill">{t(optionKey('dialect', s.dialect))}</span>}
               </button>

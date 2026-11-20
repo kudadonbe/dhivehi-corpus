@@ -86,11 +86,13 @@ export const UI = {
   'look.title': ['ސައިޓު ފެންނަގޮތް', 'How the site looks'],
   'look.textFont': ['ސައިޓުގެ ލިޔުމުގެ ފޮންޓު', 'Interface font'],
   'look.wordFont': ['ބަސްތަކުގެ ފޮންޓު', 'Words font'],
+  'look.exampleFont': ['މިސާލުތަކުގެ ފޮންޓު', 'Examples font'],
   'look.headFont': ['ސުރުޚީތަކުގެ ފޮންޓު', 'Heading font'],
   'look.localHint': ['* މި ފޮންޓު ފެންނާނީ މި ކޮމްޕިއުޓަރުގައި އެ ފޮންޓު އިންސްޓޯލްކޮށްފައިވާނަމަ. ނެތްނަމަ ދަނބުމާ ފެންނާނެ. ހިޔާރުތައް ރައްކާވަނީ މި ބްރައުޒަރުގައި.', '* Shows only where the font is installed on this computer; elsewhere Dhanbumaa shows. Your choices are kept in this browser.'],
   'look.sampleHead': ['ދިވެހި ބަސް', 'The Dhivehi language'],
   'look.sampleText': ['ބަހަކީ ޤައުމެއްގެ ރޫޙެވެ. ކޮންމެ ބަހެއް ރަނގަޅަށް ލިޔުމަކީ އަހަރެމެންގެ ޒިންމާއެކެވެ.', 'A language is the soul of a nation. Writing every word correctly is our duty.'],
   'look.sampleWords': ['ބަސް · ދިވެހިރާއްޖެ · ޤާނޫނު', 'word · Maldives · law (in the words font)'],
+  'look.sampleExample': ['ކުދިން ސްކޫލުގައި އަކުރު ލިޔަނީ', 'The children are writing letters at school (in the examples font)'],
   'look.theme': ['އަލި ނުވަތަ އަނދިރި', 'Light or dark'],
   'look.theme.auto': ['ޑިވައިސް ފަދައިން', 'Same as the device'],
   'look.theme.light': ['އަލި', 'Light'],
@@ -107,6 +109,7 @@ export const UI = {
   'font.faruma': ['ފަރުމާ', 'Faruma'],
   'font.waheed': ['އެމްވީ ވަޙީދު', 'MV Waheed'],
   'font.faseyha': ['އެމްވީ ފަޞޭހާ', 'MV Faseyha'],
+  'font.typewriter': ['އެމްވީ ޓައިޕްރައިޓަރ', 'MV Typewriter'],
   'font.noto': ['ނޮޓޯ ސޭންސް ތާނަ', 'Noto Sans Thaana'],
 
   // ---- shared words

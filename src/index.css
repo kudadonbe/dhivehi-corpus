@@ -9,6 +9,7 @@
 @font-face { font-family: "Local Magey Huseynu"; src: local("MageyHuseynu Regular"), local("MageyHuseynu-Regular"), local("MageyHuseynu"); font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
 @font-face { font-family: "Local Faruma"; src: local("Faruma"); font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
 @font-face { font-family: "Local MV Waheed"; src: local("MV Waheed"), local("MVWaheed"); font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
+@font-face { font-family: "Local MV Typewriter"; src: local("MV Typewriter"), local("MVTypewriter"); font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
 @font-face { font-family: "Local MV Faseyha"; src: local("MV Faseyha"), local("MVFaseyha"); font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
 
 /* A working editor's desk: ink on cool paper, one lacquer red (Maldivian liyelaa work) for the
@@ -29,7 +30,7 @@
   /* The interface in Magey Huseynu where it is installed, else Dhanbumaa; the words themselves
      (lexicon, word bank, app labels) in Dhanbumaa. src/ui/look.ts changes them per person. */
   --font-dv: "Local Magey Huseynu", "Dhanbumaa", "Noto Sans Thaana", var(--font-ui);
-  --font-word: "Dhanbumaa", "Noto Sans Thaana", var(--font-ui);
+  --font-word: "Dhanbumaa", "Noto Sans Thaana", var(--font-ui); --font-example: "Local MV Typewriter", "Dhanbumaa", "Noto Sans Thaana", var(--font-ui);
   --font-dv-head: "MV Bodu", "Noto Sans Thaana", var(--font-ui);
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
@@ -144,6 +145,7 @@ textarea { font-family: var(--font-word); font-size: 19px; line-height: 1.9; res
 .group-block { display: grid; gap: 8px; min-width: 0; }
 .root-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; width: 100%; text-align: start; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none; padding: 4px 2px 6px; min-width: 0; }
 .root-head.none { font-size: 14px; color: var(--muted); margin: 0; }
+.dv-example { font-family: var(--font-example); }
 .dv-head { font-family: var(--font-word); font-weight: 700; font-size: 24px; line-height: 1.6; }
 .dv-word { font-family: var(--font-word); font-size: 22px; line-height: 1.7; }
 .latin { font-weight: 600; overflow-wrap: anywhere; }

@@ -2,10 +2,10 @@
 // browser only (localStorage); a missing or broken entry falls back to the defaults. The panel is
 // src/components/Look.tsx; the faces are declared in src/index.css.
 
-export const FONTS = ['dhanbumaa', 'bodu', 'magey', 'faruma', 'waheed', 'faseyha', 'noto'] as const
+export const FONTS = ['dhanbumaa', 'bodu', 'magey', 'faruma', 'waheed', 'faseyha', 'typewriter', 'noto'] as const
 export type FontId = (typeof FONTS)[number]
 
-// CSS family per choice. Magey Huseynu, Faruma, MV Waheed and MV Faseyha are not shipped with the
+// CSS family per choice. Magey Huseynu, Faruma, MV Waheed, MV Faseyha and MV Typewriter are not shipped with the
 // site (their licences do not say they may be): they show where the computer has them installed,
 // through the local() faces in index.css, and fall back to Dhanbumaa elsewhere.
 const FAMILY: Record<FontId, string> = {
@@ -15,9 +15,10 @@ const FAMILY: Record<FontId, string> = {
   faruma: '"Local Faruma"',
   waheed: '"Local MV Waheed"',
   faseyha: '"Local MV Faseyha"',
+  typewriter: '"Local MV Typewriter"',
   noto: '"Noto Sans Thaana"',
 }
-export const LOCAL_FONTS: readonly FontId[] = ['magey', 'faruma', 'waheed', 'faseyha']
+export const LOCAL_FONTS: readonly FontId[] = ['magey', 'faruma', 'waheed', 'faseyha', 'typewriter']
 
 export const THEMES = ['auto', 'light', 'dark'] as const
 export type Theme = (typeof THEMES)[number]
@@ -28,9 +29,9 @@ export const ACCENTS = { red: ['#a3271f', '#e0574c'], sea: ['#1c5a96', '#6aa8ea'
 export type Accent = keyof typeof ACCENTS
 
 // text: the interface (buttons, tabs, labels); word: the words themselves (lexicon, word bank, app
-// labels); head: headings.
-export interface Look { text: FontId; word: FontId; head: FontId; theme: Theme; accent: Accent }
-export const DEFAULT_LOOK: Look = { text: 'magey', word: 'dhanbumaa', head: 'bodu', theme: 'auto', accent: 'red' }
+// labels); head: headings; example: example sentences.
+export interface Look { text: FontId; word: FontId; head: FontId; example: FontId; theme: Theme; accent: Accent }
+export const DEFAULT_LOOK: Look = { text: 'magey', word: 'dhanbumaa', head: 'bodu', example: 'typewriter', theme: 'auto', accent: 'red' }
 
 const KEY = 'corpus.look'
 
@@ -42,6 +43,7 @@ export function loadLook(): Look {
       text: pick(raw.text, FONTS, DEFAULT_LOOK.text),
       word: pick(raw.word, FONTS, DEFAULT_LOOK.word),
       head: pick(raw.head, FONTS, DEFAULT_LOOK.head),
+      example: pick(raw.example, FONTS, DEFAULT_LOOK.example),
       theme: pick(raw.theme, THEMES, DEFAULT_LOOK.theme),
       accent: pick(raw.accent, Object.keys(ACCENTS) as Accent[], DEFAULT_LOOK.accent),
     }
@@ -64,6 +66,7 @@ export function applyLook(look: Look) {
   s.setProperty('--font-dv', stack(look.text))
   s.setProperty('--font-word', stack(look.word))
   s.setProperty('--font-dv-head', stack(look.head))
+  s.setProperty('--font-example', stack(look.example))
   if (look.theme === 'auto') delete root.dataset.theme
   else root.dataset.theme = look.theme
   const dark = look.theme === 'dark' || (look.theme === 'auto' && !!darkQuery()?.matches)

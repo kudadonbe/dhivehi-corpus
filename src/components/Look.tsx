@@ -26,9 +26,12 @@ export function Look({ onClose }: { onClose: () => void }) {
         <label className="field"><span>{t('look.headFont')}</span>
           <select value={look.head} onChange={(e) => set({ head: e.target.value as FontId })}>{FONTS.map(fontOption)}</select>
         </label>
+        <label className="field"><span>{t('look.exampleFont')}</span>
+          <select value={look.example} onChange={(e) => set({ example: e.target.value as FontId })}>{FONTS.map(fontOption)}</select>
+        </label>
       </div>
       <p className="hint">{t('look.localHint')}</p>
-      <p className="look-sample"><span className="sample-head">{t('look.sampleHead')}</span><br />{t('look.sampleText')}<br /><span className="dv-word">{t('look.sampleWords')}</span></p>
+      <p className="look-sample"><span className="sample-head">{t('look.sampleHead')}</span><br />{t('look.sampleText')}<br /><span className="dv-word">{t('look.sampleWords')}</span><br /><span className="dv-example">{t('look.sampleExample')}</span></p>
       <fieldset className="look-set">
         <legend>{t('look.theme')}</legend>
         <div className="chips">
