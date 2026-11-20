@@ -31,7 +31,7 @@ export interface CrawlHooks {
   onPage: (finalUrl: string, html: string) => Promise<boolean> | boolean
   shouldStop?: () => boolean
   log?: (msg: string) => void
-  // Called every few pages and at the end, with the state to save.
+  // Called every checkpointEvery pages and at the end, with the state to save.
   checkpoint?: (state: CrawlState, stats: CrawlStats) => Promise<void> | void
 }
 
@@ -87,7 +87,7 @@ function get(url: string, accept: string) {
 }
 
 // Crawl from the start URLs (or carry on from `state`), handing each readable page to onPage.
-export async function crawl(starts: string[], opts: CrawlOptions, hooks: CrawlHooks, state?: CrawlState): Promise<CrawlStats> {
+export async function crawl(starts: string[], opts: CrawlOptions, hooks: CrawlHooks, state?: CrawlState, checkpointEvery = 10): Promise<CrawlStats> {
   const log = hooks.log ?? (() => {})
   const startSites = new Set(starts.map((u) => siteOf(new URL(u).hostname)))
   const onSite = (u: URL) => opts.allHosts || startSites.has(siteOf(u.hostname))
@@ -180,7 +180,7 @@ export async function crawl(starts: string[], opts: CrawlOptions, hooks: CrawlHo
     if (meta.noindex) continue
     if (await hooks.onPage(finalUrl, html)) {
       stats.pages++
-      if (stats.pages % 10 === 0) await save()
+      if (stats.pages % checkpointEvery === 0) await save()
     }
   }
   stats.finished = queue.length === 0

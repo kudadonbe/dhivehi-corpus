@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileS
 import { cert, initializeApp } from 'firebase-admin/app'
 import { FieldValue, getFirestore, type DocumentReference } from 'firebase-admin/firestore'
 import { canonicalUrl, htmlText } from '../src/core/crawl.ts'
-import { checkWord, extractWords, fold } from '../src/core/words.ts'
+import { bankValue, checkWord, extractWords, planChunks } from '../src/core/words.ts'
 import { crawl, type CrawlState } from './crawler.ts'
 
 /* ------------------------------------------------------------------ arguments */
@@ -45,19 +45,30 @@ const db = getFirestore(initializeApp({ credential: cert(keyPath) }))
 /* ------------------------------------------------------------------ known words */
 
 // Every word the corpus already has: the lexicon's words and their dialect forms, and the bank.
+// The bank is read chunk by chunk (one read per CHUNK_MAX words), and each job's latest chunk is
+// remembered so its new words go on filling it.
 const known = new Set<string>()
+const openChunk = new Map<string, { n: number; count: number }>() // jobId → its latest chunk
 async function loadKnown() {
   const [words, forms, bank] = await Promise.all([
     db.collection('corpusWords').select('thaana').get(),
     db.collectionGroup('forms').select('thaana').get(),
-    db.collection('wordbank').select().get(),
+    db.collection('wordbank').get(),
   ])
   for (const d of [...words.docs, ...forms.docs]) {
     const t = String(d.get('thaana') ?? '').normalize('NFC').trim()
     if (t) known.add(t)
   }
-  for (const d of bank.docs) known.add(d.id)
-  console.log(`known: ${known.size} words (${words.size} lexicon words, ${forms.size} forms, ${bank.size} in the bank)`)
+  let inBank = 0
+  for (const d of bank.docs) {
+    const map = (d.get('words') ?? {}) as Record<string, string>
+    for (const w of Object.keys(map)) known.add(w)
+    inBank += Object.keys(map).length
+    const jobId = String(d.get('jobId') ?? '')
+    const n = Number(d.get('n') ?? 0)
+    if (jobId && n >= (openChunk.get(jobId)?.n ?? 0)) openChunk.set(jobId, { n, count: Object.keys(map).length })
+  }
+  console.log(`known: ${known.size} words (${words.size} lexicon words, ${forms.size} forms, ${inBank} in the bank in ${bank.size} chunks)`)
 }
 
 /* ------------------------------------------------------------------ where a job stands (local) */
@@ -79,10 +90,11 @@ function loadState(id: string): CrawlState | undefined {
 
 /* ------------------------------------------------------------------ heartbeat */
 
-// The site shows whether a worker is running: crawlWorker/pc.lastSeen, every 30 s.
+// The site shows whether a worker is running: crawlWorker/pc.lastSeen, every 2 minutes (720
+// writes a day at most, kept low for the free plan's 20,000).
 const beat = () => db.doc('crawlWorker/pc').set({ lastSeen: FieldValue.serverTimestamp() }, { merge: true }).catch(() => {})
 void beat()
-setInterval(beat, 30_000)
+setInterval(beat, 120_000)
 
 /* ------------------------------------------------------------------ a job */
 
@@ -112,20 +124,32 @@ async function runJob(ref: DocumentReference, job: Job) {
   console.log(`${resumed ? 'resume' : 'start'} ${id} ${start}`)
   await ref.update({ status: 'running', site, error: FieldValue.delete(), startedAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() })
 
-  const writer = db.bulkWriter()
-  writer.onWriteError((e) => {
-    if (e.code !== 6) console.log(`word not saved: ${e.message}`) // 6 ALREADY_EXISTS: another job has it
-    return false
-  })
+  // New words wait here and are saved in one batch at each checkpoint (every 20 pages): the chunk
+  // writes and the job's progress together, a handful of writes for hundreds of words.
+  let pending: string[] = []
+  const pendingValue = new Map<string, string>()
+  const flush = async (progress: Record<string, unknown>) => {
+    const batch = db.batch()
+    for (const plan of planChunks(id, openChunk.get(id) ?? null, pending)) {
+      const words = Object.fromEntries(plan.words.map((w) => [w, pendingValue.get(w) as string]))
+      const chunk = db.collection('wordbank').doc(plan.id)
+      if (plan.fresh) batch.create(chunk, { jobId: id, n: plan.n, site, count: plan.words.length, words, createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() })
+      else batch.set(chunk, { count: FieldValue.increment(plan.words.length), words, updatedAt: FieldValue.serverTimestamp() }, { merge: true })
+      openChunk.set(id, { n: plan.n, count: (plan.fresh ? 0 : (openChunk.get(id)?.count ?? 0)) + plan.words.length })
+    }
+    batch.update(ref, { ...progress, updatedAt: FieldValue.serverTimestamp() })
+    await batch.commit()
+    pending = []
+    pendingValue.clear()
+  }
 
   try {
     const stats = await crawl([start], { delayMs, allHosts: false, maxPages: job.maxPages || Infinity, maxFetches: Infinity }, {
       log: (m) => console.log(m),
       shouldStop: () => stopFlags.get(id) === true,
       checkpoint: async (state, s) => {
-        saveState(id, state)
-        await writer.flush()
-        await ref.update({ pagesRead, newWords, queued: s.queued, fetched: s.fetched, updatedAt: FieldValue.serverTimestamp() })
+        await flush({ pagesRead, newWords, queued: s.queued, fetched: s.fetched })
+        saveState(id, state) // only after the words are saved: a crash re-reads those pages
       },
       onPage: (finalUrl, html) => {
         pagesRead++
@@ -135,17 +159,14 @@ async function runJob(ref: DocumentReference, job: Job) {
           if (!w || known.has(w)) continue
           known.add(w)
           added++
-          void writer.create(db.collection('wordbank').doc(w), {
-            word: w, site: new URL(finalUrl).hostname, firstSeen: today, jobId: id,
-            issues: checkWord(w), fold: fold(w), at: FieldValue.serverTimestamp(),
-          })
+          pending.push(w)
+          pendingValue.set(w, bankValue(today, checkWord(w)))
         }
         newWords += added
         console.log(`${pagesRead} +${added} new (${newWords})  ${finalUrl}`)
         return true
       },
-    }, resumed)
-    await writer.close()
+    }, resumed, 20)
     const stopped = stopFlags.get(id) === true && !stats.finished
     await ref.update({
       status: stopped ? 'stopped' : 'done', pagesRead, newWords, queued: stats.queued, fetched: stats.fetched,
@@ -154,7 +175,7 @@ async function runJob(ref: DocumentReference, job: Job) {
     if (!stopped && existsSync(statePath(id))) unlinkSync(statePath(id))
     console.log(`${stopped ? 'stopped' : 'done'} ${id}: ${pagesRead} pages, ${newWords} new words`)
   } catch (e) {
-    await writer.close().catch(() => {})
+    await flush({}).catch(() => {}) // keep what was found
     await ref.update({ status: 'failed', error: String((e as Error).message ?? e).slice(0, 300), pagesRead, newWords, updatedAt: FieldValue.serverTimestamp() })
     console.log(`failed ${id}: ${(e as Error).message}`)
   } finally {

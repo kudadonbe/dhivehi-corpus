@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import {
-  checkWord, emptyBank, extractWords, fold, MAX_WORD, mergePage, parseBank, parseKnown, sortBank, splitAkuru, splitSyllables, summarise, urlHash,
+  bankValue, checkWord, emptyBank, extractWords, fold, MAX_WORD, mergePage, parseBank, parseBankValue, parseKnown, planChunks, sortBank, splitAkuru, splitSyllables, summarise, urlHash,
   type PageWords,
 } from './words'
 
@@ -199,5 +199,25 @@ describe('the bank', () => {
     })
     expect(parseBank(JSON.stringify(b))).toEqual(b)
     expect(() => parseBank('{"format":"other"}')).toThrow()
+  })
+})
+
+describe('the bank in Firestore chunks', () => {
+  it('stores a word as its date and issues, and reads it back', () => {
+    expect(bankValue('2026-11-20', ['ends_bare', 'too_long'])).toBe('2026-11-20|ends_bare,too_long')
+    expect(parseBankValue('2026-11-20|ends_bare,too_long')).toEqual({ firstSeen: '2026-11-20', issues: ['ends_bare', 'too_long'] })
+    expect(parseBankValue('2026-11-20|')).toEqual({ firstSeen: '2026-11-20', issues: [] })
+  })
+  it('fills the open chunk first, then starts new ones of at most max words', () => {
+    const words = ['a', 'b', 'c', 'd', 'e', 'f', 'g']
+    expect(planChunks('J', { n: 2, count: 3 }, words, 5)).toEqual([
+      { id: 'J-002', n: 2, fresh: false, words: ['a', 'b'] },
+      { id: 'J-003', n: 3, fresh: true, words: ['c', 'd', 'e', 'f', 'g'] },
+    ])
+  })
+  it('starts at chunk 1 for a new job, and skips a full open chunk', () => {
+    expect(planChunks('J', null, ['a'], 5)).toEqual([{ id: 'J-001', n: 1, fresh: true, words: ['a'] }])
+    expect(planChunks('J', { n: 1, count: 5 }, ['a'], 5)).toEqual([{ id: 'J-002', n: 2, fresh: true, words: ['a'] }])
+    expect(planChunks('J', { n: 1, count: 2 }, [], 5)).toEqual([])
   })
 })

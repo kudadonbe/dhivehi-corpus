@@ -42,6 +42,49 @@ per page. Breadth first, each URL once.
 `pages`) is fetched again only for its links and never read twice. The bank is saved every 10
 pages and at the end; Ctrl+C stops after the current page and saves.
 
+## Crawling from the site
+
+Editors crawl a whole website from the site's **Word bank** tab: type the address, optionally a most
+pages limit (blank: every public page), and press Crawl. A browser cannot read other websites, so the
+crawling is done by a **worker on the owner's PC**:
+
+```
+ site (Word bank tab) ──► crawlJobs/{id} ──► scripts/crawl-worker.ts on the PC ──► wordbank/{jobId}-{n}
+   address, Stop/Resume     queued/running/…     whole site, robots.txt, 1.5 s/page      new words only, in chunks
+```
+
+**Setting up the worker (once).** Firebase console → Project settings → Service accounts → Generate
+new private key; save it as `secrets/corpus-service-account.json` (never committed). Then:
+
+```sh
+pnpm crawl-worker            # [--key secrets/…json] [--delay 1500]
+```
+
+Leave it running while crawls should happen; the tab shows whether it is (a heartbeat every two
+minutes). It takes one job at a time, oldest first. Stop on the site stops after the current page;
+Resume carries on where it stopped (where a job stands is kept in `data/wordbank/jobs/`, not
+committed). A job left running when the PC was switched off is taken up again at the next start.
+
+**New words only.** At start the worker reads every word the corpus has: the lexicon's words and
+dialect forms, and the bank. A word found on a page is kept only if it is not among them, so a word
+is collected once, from whichever site has it first.
+
+**Within the free plan.** The project is on Firebase's free Spark plan: 50,000 reads, 20,000 writes
+and 20,000 deletes a day, 1 GiB stored. So the bank is kept in **chunks**, not one document per word:
+`wordbank/{jobId}-{n}` holds up to 4,000 words as a map, word → `"YYYY-MM-DD|issues"`
+(`src/core/words.ts`: `CHUNK_MAX`, `planChunks`, `bankValue`). The `words` map is not indexed
+(`firestore.indexes.json`).
+
+| | Costs |
+|---|---|
+| Crawling | One batch every 20 pages: the job's chunk or chunks and its progress, about 2 writes. A 10,000-page site: about 1,000 writes. |
+| Worker start | One read per lexicon word and form, one read per bank chunk (100,000 bank words: 25 reads). |
+| Heartbeat | One write every 2 minutes: 720 a day if left running all day. |
+| The tab | The latest chunk (one read, again at each save), the bank's size (one aggregate read), the last 20 jobs. |
+
+Each chunk records its job, site and date; a job records who asked for it. These are not corpus data,
+so they have no `corpusHistory` entries; a word moving into the lexicon is logged there as usual.
+
 ## What is stored
 
 Only new words: per word the site and date it was first found, its spelling issues and fold key;
@@ -75,6 +118,5 @@ only the words. The format is in `data/wordbank/README.md`. The bank files are n
 
 ## Next
 
-Import the bank into Firestore (a review collection, every write with its history entry) and a
-review screen: words by issue and by fold group; an editor corrects a word or
-moves it into `corpusWords`. Both need a rules change, reviewed with the project lead.
+A review screen for the bank in Firestore: words by issue and by fold group; an editor corrects a word or
+moves it into `corpusWords`. It needs a rules change, reviewed with the project lead.

@@ -270,3 +270,44 @@ export function summarise(bank: WordBank): BankSummary {
   }
   return { format: bank.format, pages: Object.keys(bank.pages).length, uniqueWords: Object.keys(bank.words).length, withIssues, issues, folds: folds.size }
 }
+
+/* ------------------------------------------------------------------ the bank in Firestore */
+
+// In Firestore the bank is kept in chunks, to stay well inside the free plan's daily reads and
+// writes: wordbank/{jobId}-{n} holds up to CHUNK_MAX words as a map, word → "YYYY-MM-DD|issues".
+// One write saves a batch of new words; reading the whole bank costs one read per chunk.
+// (Firestore allows 20,000 fields and 1 MiB a document: 4,000 short entries stay far below both.)
+export const CHUNK_MAX = 4000
+
+export const bankValue = (firstSeen: string, issues: readonly Issue[]) => firstSeen + '|' + issues.join(',')
+export function parseBankValue(v: string): { firstSeen: string; issues: Issue[] } {
+  const [firstSeen = '', codes = ''] = String(v).split('|')
+  return { firstSeen, issues: codes.split(',').filter((x): x is Issue => (ISSUES as readonly string[]).includes(x)) }
+}
+export const chunkId = (jobId: string, n: number) => `${jobId}-${String(n).padStart(3, '0')}`
+
+export interface ChunkPlan {
+  id: string
+  n: number
+  fresh: boolean // a new chunk (created), or more words in the open one
+  words: string[]
+}
+
+// Where a job's new words go: first the job's open chunk (if it has room), then new chunks of at
+// most `max` words each. `open` is the job's latest chunk.
+export function planChunks(jobId: string, open: { n: number; count: number } | null, words: readonly string[], max = CHUNK_MAX): ChunkPlan[] {
+  const plans: ChunkPlan[] = []
+  let rest = [...words]
+  let n = open ? open.n : 0
+  if (open && open.count < max && rest.length) {
+    const take = rest.slice(0, max - open.count)
+    plans.push({ id: chunkId(jobId, n), n, fresh: false, words: take })
+    rest = rest.slice(take.length)
+  }
+  while (rest.length) {
+    n++
+    plans.push({ id: chunkId(jobId, n), n, fresh: true, words: rest.slice(0, max) })
+    rest = rest.slice(max)
+  }
+  return plans
+}

@@ -48,7 +48,7 @@ export const UI = {
   'bank.stop': ['ހުއްޓާލާ', 'Stop'],
   'bank.resume': ['ކުރިއަށް ގެންދޭ', 'Resume'],
   'bank.words': ['ބޭންކުގައިވާ ބަސްތައް', 'Words in the bank'],
-  'bank.wordsHint': ['އެންމެ ފަހުން ލިބުނު ބަސްތައް. ރަތް ބަސްތަކުގެ ލިޔުމުގައި މައްސަލައެއް ހުރެދާނެ. ރިވިއުކުރުން ދެން އަންނާނެ.', 'The latest words found. Words in red may be misspelled. Reviewing comes next.'],
+  'bank.wordsHint': ['އެންމެ ފަހުން ލިބުނު ބަސްތަކުގެ ތެރެއިން. ރަތް ބަސްތަކުގެ ލިޔުމުގައި މައްސަލައެއް ހުރެދާނެ. ރިވިއުކުރުން ދެން އަންނާނެ.', 'Some of the latest words found. Words in red may be misspelled. Reviewing comes next.'],
   'bank.noWords': ['އަދި ބަހެއް ނެތް.', 'No words yet.'],
 
   // ---- appearance (src/components/Look.tsx)

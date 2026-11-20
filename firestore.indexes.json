@@ -1,1 +1,10 @@
-{ "indexes": [], "fieldOverrides": [] }
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "wordbank",
+      "fieldPath": "words",
+      "indexes": []
+    }
+  ]
+}

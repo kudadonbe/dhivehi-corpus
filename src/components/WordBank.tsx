@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { addDoc, collection, doc, getCountFromServer, limit, onSnapshot, orderBy, query, serverTimestamp, updateDoc, type Timestamp } from 'firebase/firestore'
+import { addDoc, collection, doc, getAggregateFromServer, limit, onSnapshot, orderBy, query, serverTimestamp, sum, updateDoc, type Timestamp } from 'firebase/firestore'
 import { db } from '../firebase'
 import { crawlAddress } from '../core/crawl'
-import type { Issue } from '../core/words'
+import { parseBankValue, type Issue } from '../core/words'
 import { useT } from '../ui/i18n'
 import type { UiKey } from '../ui/text'
 
@@ -14,7 +14,8 @@ type Status = 'queued' | 'running' | 'stopped' | 'done' | 'failed'
 interface Job { id: string; url: string; site: string; status: Status; stopRequested: boolean; pagesRead: number; newWords: number; queued: number; requestedBy: string; error: string }
 interface BankWord { word: string; site: string; firstSeen: string; issues: Issue[] }
 
-const ONLINE_MS = 90_000 // the worker beats every 30 s
+const ONLINE_MS = 5 * 60_000 // the worker beats every 2 minutes
+const SHOWN = 60 // words shown from the latest chunk
 
 export function WordBank({ me }: { me: string }) {
   const t = useT()
@@ -35,15 +36,22 @@ export function WordBank({ me }: { me: string }) {
         const x = d.data()
         return { id: d.id, url: String(x.url ?? ''), site: String(x.site ?? ''), status: x.status as Status, stopRequested: x.stopRequested === true, pagesRead: Number(x.pagesRead ?? 0), newWords: Number(x.newWords ?? 0), queued: Number(x.queued ?? 0), requestedBy: String(x.requestedBy ?? ''), error: String(x.error ?? '') }
       })), () => setJobs([]))
-    const offWords = onSnapshot(query(collection(db, 'wordbank'), orderBy('at', 'desc'), limit(60)), (s) =>
-      setWords(s.docs.map((d) => ({ word: d.id, site: String(d.get('site') ?? ''), firstSeen: String(d.get('firstSeen') ?? ''), issues: (d.get('issues') ?? []) as Issue[] }))), () => setWords([]))
+    // The bank is kept in chunks of up to 4,000 words (src/core/words.ts, CHUNK_MAX): the latest
+    // chunk is one read, however many words it holds.
+    const offWords = onSnapshot(query(collection(db, 'wordbank'), orderBy('updatedAt', 'desc'), limit(1)), (s) => {
+      const d = s.docs[0]
+      const map = (d?.get('words') ?? {}) as Record<string, string>
+      const site = String(d?.get('site') ?? '')
+      setWords(Object.entries(map).slice(-SHOWN).map(([word, v]) => ({ word, site, ...parseBankValue(v) })))
+    }, () => setWords([]))
     return () => { clearInterval(tick); offWorker(); offJobs(); offWords() }
   }, [])
 
-  // The bank's size, again whenever a crawl reports progress.
+  // The bank's size (the chunks' counts added up: one read per 1,000 chunks), again whenever a crawl
+  // reports progress.
   const progress = jobs.reduce((n, j) => n + j.newWords, 0)
   useEffect(() => {
-    getCountFromServer(collection(db, 'wordbank')).then((c) => setTotal(c.data().count), () => setTotal(null))
+    getAggregateFromServer(collection(db, 'wordbank'), { words: sum('count') }).then((a) => setTotal(a.data().words ?? 0), () => setTotal(null))
   }, [progress])
 
   const online = lastSeen !== null && now - lastSeen < ONLINE_MS

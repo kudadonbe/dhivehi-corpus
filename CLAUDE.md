@@ -63,8 +63,10 @@ Scripts: `export-fc-eforms.py`, `export-madhoshi.py` and `export-fc-website.py` 
 `src/core/seed.test.ts`); they leave out other apps' copies (eForms specs), tests, and people's names;
 `migrate-taxiq.mjs` copies TaxiQ's corpus with firebase-admin (dry run unless `--write`; takes
 service-account files, docs/MIGRATION.md); `crawl-words.ts` (`pnpm crawl`, Node 24 runs the .ts directly)
-fills the word bank in `data/wordbank/` (docs/WORDBANK.md), logic in `src/core/words.ts` and `crawl.ts`:
-store only words and counts, never page text.
+fills the word bank in `data/wordbank/` (docs/WORDBANK.md), logic in `src/core/words.ts` and `crawl.ts`;
+`crawl-worker.ts` (`pnpm crawl-worker`, on the owner's PC) does the crawls started from the site's Word bank
+tab into `wordbank/` chunks. Only new, unique words, never page text; mind the free plan's daily reads and
+writes (bundle writes, as the chunks do).
 
 ## Rules
 

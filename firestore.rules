@@ -280,7 +280,8 @@ service cloud.firestore {
               && request.resource.data.stopRequested == false));
       allow delete: if isAdmin() && resource.data.status in ['done', 'stopped', 'failed'];
     }
-    // One document per word (its id is the word): new, unique words only, written by the worker.
+    // The bank in chunks: wordbank/{jobId}-{n} holds up to 4,000 new, unique words as a map
+    // (src/core/words.ts, CHUNK_MAX), so a crawl costs few writes. Written by the worker only.
     match /wordbank/{word} {
       allow read: if isEditor();
       allow write: if false;

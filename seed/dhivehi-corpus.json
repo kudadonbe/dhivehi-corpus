@@ -357,8 +357,8 @@
     },
     {
       "key": "bank.wordsHint",
-      "dv": "އެންމެ ފަހުން ލިބުނު ބަސްތައް. ރަތް ބަސްތަކުގެ ލިޔުމުގައި މައްސަލައެއް ހުރެދާނެ. ރިވިއުކުރުން ދެން އަންނާނެ.",
-      "en": "The latest words found. Words in red may be misspelled. Reviewing comes next.",
+      "dv": "އެންމެ ފަހުން ލިބުނު ބަސްތަކުގެ ތެރެއިން. ރަތް ބަސްތަކުގެ ލިޔުމުގައި މައްސަލައެއް ހުރެދާނެ. ރިވިއުކުރުން ދެން އަންނާނެ.",
+      "en": "Some of the latest words found. Words in red may be misspelled. Reviewing comes next.",
       "group": "bank",
       "where": [
         "src/ui/text.ts"
