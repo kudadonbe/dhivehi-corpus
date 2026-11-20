@@ -158,6 +158,222 @@
       ]
     },
     {
+      "key": "look.open",
+      "dv": "ފެންނަގޮތް",
+      "en": "Appearance",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.title",
+      "dv": "ސައިޓު ފެންނަގޮތް",
+      "en": "How the site looks",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.textFont",
+      "dv": "ލިޔުމުގެ ފޮންޓު",
+      "en": "Text font",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.headFont",
+      "dv": "ސުރުޚީތަކުގެ ފޮންޓު",
+      "en": "Heading font",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.localHint",
+      "dv": "* މި ފޮންޓު ފެންނާނީ މި ކޮމްޕިއުޓަރުގައި އެ ފޮންޓު އިންސްޓޯލްކޮށްފައިވާނަމަ. ނެތްނަމަ ނޮޓޯ ސޭންސް ތާނަ ފެންނާނެ. ހިޔާރުތައް ރައްކާވަނީ މި ބްރައުޒަރުގައި.",
+      "en": "* Shows only where the font is installed on this computer; elsewhere Noto Sans Thaana shows. Your choices are kept in this browser.",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.sampleHead",
+      "dv": "ދިވެހި ބަސް",
+      "en": "The Dhivehi language",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.sampleText",
+      "dv": "ބަހަކީ ޤައުމެއްގެ ރޫޙެވެ. ކޮންމެ ބަހެއް ރަނގަޅަށް ލިޔުމަކީ އަހަރެމެންގެ ޒިންމާއެކެވެ.",
+      "en": "A language is the soul of a nation. Writing every word correctly is our duty.",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.theme",
+      "dv": "އަލި ނުވަތަ އަނދިރި",
+      "en": "Light or dark",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.theme.auto",
+      "dv": "ޑިވައިސް ފަދައިން",
+      "en": "Same as the device",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.theme.light",
+      "dv": "އަލި",
+      "en": "Light",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.theme.dark",
+      "dv": "އަނދިރި",
+      "en": "Dark",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.accent",
+      "dv": "މައި ކުލަ",
+      "en": "Accent colour",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.accent.red",
+      "dv": "ލިޔެލާ ރަތް",
+      "en": "Lacquer red",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.accent.sea",
+      "dv": "ކަނޑު ނޫ",
+      "en": "Sea blue",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.accent.lagoon",
+      "dv": "ފަޅު ފެހިނޫ",
+      "en": "Lagoon teal",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.accent.palm",
+      "dv": "ރުއް ފެހި",
+      "en": "Palm green",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "look.reset",
+      "dv": "ފުރަތަމަ ހުރި ގޮތަށް",
+      "en": "Back to the default",
+      "group": "look",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "font.dhanbumaa",
+      "dv": "ދަނބުމާ",
+      "en": "Dhanbumaa",
+      "group": "font",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "font.bodu",
+      "dv": "އެމްވީ ބޮޑު",
+      "en": "MV Bodu",
+      "group": "font",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "font.magey",
+      "dv": "މަގޭ ހުސޭނު",
+      "en": "Magey Huseynu",
+      "group": "font",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "font.faruma",
+      "dv": "ފަރުމާ",
+      "en": "Faruma",
+      "group": "font",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "font.waheed",
+      "dv": "އެމްވީ ވަޙީދު",
+      "en": "MV Waheed",
+      "group": "font",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "font.faseyha",
+      "dv": "އެމްވީ ފަޞޭހާ",
+      "en": "MV Faseyha",
+      "group": "font",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "font.noto",
+      "dv": "ނޮޓޯ ސޭންސް ތާނަ",
+      "en": "Noto Sans Thaana",
+      "group": "font",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
       "key": "common.search",
       "dv": "ހޯދާ",
       "en": "Search",

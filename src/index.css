@@ -5,6 +5,11 @@
 @font-face { font-family: "MV Bodu"; src: url("./fonts/mv-bodu.otf") format("opentype"); font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
 @font-face { font-family: "Dhanbumaa"; src: url("./fonts/Dhanbumaa-Regular.otf") format("opentype"); font-weight: 400 500; font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
 @font-face { font-family: "Dhanbumaa"; src: url("./fonts/Dhanbumaa-Bold.otf") format("opentype"); font-weight: 600 900; font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
+/* Faces the site does not ship (no licence to): used where this computer has them (src/ui/look.ts). */
+@font-face { font-family: "Local Magey Huseynu"; src: local("MageyHuseynu Regular"), local("MageyHuseynu-Regular"), local("MageyHuseynu"); font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
+@font-face { font-family: "Local Faruma"; src: local("Faruma"); font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
+@font-face { font-family: "Local MV Waheed"; src: local("MV Waheed"), local("MVWaheed"); font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
+@font-face { font-family: "Local MV Faseyha"; src: local("MV Faseyha"), local("MVFaseyha"); font-display: swap; unicode-range: U+0780-07BF, U+060C, U+061B, U+061F, U+FDF2; }
 
 /* A working editor's desk: ink on cool paper, one lacquer red (Maldivian liyelaa work) for the
    actions; corrected = green, correct as is = slate, to review = amber. */
@@ -184,3 +189,12 @@ button.danger.armed { background: var(--accent); color: var(--accent-ink); font-
 .changes ins { text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Appearance panel (src/components/Look.tsx). */
+.look { margin-top: 16px; }
+.look-set { border: 0; padding: 0; margin: 0; min-width: 0; }
+.look-set legend { font-size: 14px; color: var(--muted); padding: 0; }
+.look-set .chips { margin: 6px 0 0; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 99px; margin-inline-end: 6px; vertical-align: middle; box-shadow: 0 0 0 1px var(--rule); }
+.look-sample { margin: 0; padding: 10px 14px; border: 1px dashed var(--rule); border-radius: 10px; font-size: 19px; overflow-wrap: anywhere; }

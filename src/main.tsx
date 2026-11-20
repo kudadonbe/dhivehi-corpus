@@ -6,6 +6,11 @@ import './index.css'
 import App from './App.tsx'
 import { AuthProvider } from './auth.tsx'
 import { UiTextProvider } from './ui/i18n.tsx'
+import { applyLook, loadLook, watchDevice } from './ui/look.ts'
+
+// The person's fonts and colours (src/ui/look.ts), before the first paint.
+applyLook(loadLook())
+watchDevice(loadLook)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

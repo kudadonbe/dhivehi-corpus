@@ -5,6 +5,7 @@ import { Apps } from './components/Apps'
 import { Editors } from './components/Editors'
 import { Labels } from './components/Labels'
 import { Lexicon } from './components/Lexicon'
+import { Look } from './components/Look'
 import { useT } from './ui/i18n'
 import type { UiKey } from './ui/text'
 
@@ -14,6 +15,7 @@ export default function App() {
   const { ready, user, email, editor, admin, error, signIn, signOut } = useAuth()
   const t = useT()
   const [view, setView] = useState<View>('labels')
+  const [look, setLook] = useState(false)
   const tabs: [View, UiKey][] = [['labels', 'nav.labels'], ['apps', 'nav.apps'], ['lexicon', 'nav.lexicon'], ...(admin ? [['editors', 'nav.editors'] as [View, UiKey]] : [])]
   const Email = <bdi dir="ltr">{email}</bdi>
 
@@ -27,8 +29,12 @@ export default function App() {
             <p className="tag">{t('app.tagline')}</p>
           </div>
         </div>
-        {user && <div className="who">{Email}<button type="button" className="quiet" onClick={signOut}>{t('auth.signOut')}</button></div>}
+        <div className="who">
+          {user && <>{Email}<button type="button" className="quiet" onClick={signOut}>{t('auth.signOut')}</button></>}
+          <button type="button" className="quiet" aria-expanded={look} onClick={() => setLook((v) => !v)}>{t('look.open')}</button>
+        </div>
       </header>
+      {look && <Look onClose={() => setLook(false)} />}
 
       {!configured ? (
         <main className="gate"><h2>{t('gate.notSetUp.title')}</h2><p>{t.rich('gate.notSetUp.body', { file: <code>.env.local</code>, doc: <code>docs/SETUP.md</code> })}</p></main>
