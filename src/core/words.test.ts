@@ -162,6 +162,8 @@ describe('the bank', () => {
     const bank = mergePage(emptyBank(), page('h1', ['ދިވެހި']))
     expect([...parseKnown(JSON.stringify(bank))]).toEqual(['ދިވެހި'])
     expect([...parseKnown('["ކޯޓު", 3, "ދިވެހި"]')]).toEqual(['ކޯޓު', 'ދިވެހި'])
+    const lexicon = { format: 'dhivehi-corpus', version: 1, words: [{ thaana: 'ބަސް', forms: [{ thaana: 'ބަހު' }] }, { thaana: '', latin: 'draft' }] }
+    expect([...parseKnown(JSON.stringify(lexicon))]).toEqual(['ބަސް', 'ބަހު'])
     expect([...parseKnown('ކޯޓު\r\n\r\n ދިވެހި \n')]).toEqual(['ކޯޓު', 'ދިވެހި'])
   })
 

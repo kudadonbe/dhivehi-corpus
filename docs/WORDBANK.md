@@ -26,7 +26,7 @@ node scripts/crawl-words.ts <startUrl...> [--max-pages 200] [--max-fetches N] [-
 | `--delay` | Milliseconds between two requests to one host (default 1500); a longer robots.txt `Crawl-delay` wins. |
 | `--same-host` | Stay on the start hosts, `www.` or not (the default). `--all-hosts` follows links anywhere: use with care. |
 | `--out` | The bank file (default `data/wordbank/bank.json`); the summary goes beside it as `<name>.summary.json`. |
-| `--known` | Words to pass over, never collected (the lexicon's words, say): a word bank, a JSON array of words, or one word a line. |
+| `--known` | Words to pass over, never collected: the lexicon download from the site (Lexicon → download; its words and dialect forms), a word bank, a JSON array of words, or one word a line. |
 
 Node 24 runs the TypeScript script directly (type stripping); the logic is in `src/core/words.ts`
 and `src/core/crawl.ts`, unit tested, and the script is type-checked by `pnpm build`.

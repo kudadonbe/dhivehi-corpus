@@ -230,11 +230,15 @@ export function mergePage(bank: WordBank, page: PageWords, known: ReadonlySet<st
   return { ...bank, pages: { ...bank.pages, [page.urlHash]: page.date }, words }
 }
 
-// Words to pass over, read from a file: a word bank (its words), a JSON array, or one word a line.
+// Words to pass over, read from a file: the lexicon download from the site (its words and their
+// dialect forms), a word bank (its words), a JSON array, or one word a line.
 export function parseKnown(text: string): Set<string> {
   const t = text.trim()
   let list: string[]
-  if (t.startsWith('{')) list = Object.keys(parseBank(t).words)
+  const lexicon = t.startsWith('{') ? (JSON.parse(t) as { format?: string; words?: { thaana?: string; forms?: { thaana?: string }[] }[] }) : null
+  if (lexicon?.format === 'dhivehi-corpus' && Array.isArray(lexicon.words)) {
+    list = lexicon.words.flatMap((w) => [w.thaana ?? '', ...(w.forms ?? []).map((f) => f.thaana ?? '')])
+  } else if (t.startsWith('{')) list = Object.keys(parseBank(t).words)
   else if (t.startsWith('[')) list = (JSON.parse(t) as unknown[]).filter((x): x is string => typeof x === 'string')
   else list = t.split(/\r?\n/)
   return new Set(list.map((w) => w.trim().normalize('NFC')).filter(Boolean))
