@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
-  collection, collectionGroup, doc, getDocs, onSnapshot, query, where, writeBatch,
+  collection, collectionGroup, doc, FieldPath, getDocs, onSnapshot, query, where, writeBatch,
   serverTimestamp, type DocumentData, type DocumentReference, type Query, type WriteBatch,
 } from 'firebase/firestore'
 import { auth, db } from './firebase'
@@ -182,4 +182,45 @@ export async function exportLexicon(): Promise<string> {
   }
   const lexiconHistory = history.filter((h) => !['corpusStrings', 'corpusApps'].includes(String((h as Record<string, unknown>).collection)))
   return JSON.stringify(buildExport({ roots, words: words as (Record<string, unknown> & { id: string })[], forms, sentences, sources, history: lexiconHistory }, new Date()), null, 2)
+}
+
+/* ------------------------------------------------------------------ the word bank's review */
+
+// An editor's decision on a bank word: its new entry (bankValue: added, fixed or rejected), and the
+// spelling to push to the lexicon as a draft word, if any. A pushed word is written with its history
+// entry like any lexicon word; the decision goes into the bank chunk in the same batch, so the two
+// never disagree. The rules read each history entry and allow 20 reads a batch: 12 pushes a batch.
+export interface BankDecision { chunkId: string; word: string; value: string; push: string | null; note: string }
+const PUSH_PER_BATCH = 12
+const MARKS_PER_BATCH = 400
+
+export async function reviewBank(ds: readonly BankDecision[], onProgress?: (done: number, total: number) => void) {
+  const by = me()
+  let i = 0
+  while (i < ds.length) {
+    const b = writeBatch(db)
+    const marks = new Map<string, (string | FieldPath)[]>()
+    let pushes = 0
+    let n = 0
+    while (i < ds.length && n < MARKS_PER_BATCH) {
+      const d = ds[i]
+      if (d.push) {
+        if (pushes === PUSH_PER_BATCH) break
+        const ref = doc(collection(db, 'corpusWords'))
+        put(b, 'corpusWords', ref, ref.id, content(emptyWord(), { ...emptyWord(), thaana: d.push, notes: d.note }), null)
+        pushes++
+      }
+      const args = marks.get(d.chunkId) ?? []
+      args.push(new FieldPath('words', d.word), d.value)
+      marks.set(d.chunkId, args)
+      n++
+      i++
+    }
+    for (const [chunkId, args] of marks) {
+      const [first, firstValue, ...rest] = args
+      b.update(doc(db, 'wordbank', chunkId), first as FieldPath, firstValue, ...rest, 'reviewedBy', by, 'reviewedAt', serverTimestamp())
+    }
+    await b.commit()
+    onProgress?.(i, ds.length)
+  }
 }

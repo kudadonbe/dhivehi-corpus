@@ -167,6 +167,276 @@
       ]
     },
     {
+      "key": "bank.tab.crawl",
+      "dv": "ކްރޯލް",
+      "en": "Crawl",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.tab.review",
+      "dv": "ރިވިއު",
+      "en": "Review",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.hint",
+      "dv": "ކްރޯލުން ލިބުނު ކޮންމެ ބަހެއް ބަލާ: ރަނގަޅު ބަސް ބަސްފޮތަށް ފޮނުވާ، ލިޔުން ގޯސްނަމަ ރަނގަޅުކުރޭ، ބަހެއް ނޫންނަމަ އެގޮތަށް ލަފާކުރޭ. ރިވިއުކުރި ބަސް ބޭންކުގައި ހުރެ، އަލުން ނުނަގާނެ.",
+      "en": "Go through the words the crawls found: send a good word to the lexicon, fix a misspelled one, or mark what is not a word. A reviewed word stays in the bank and is never collected again.",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.filter.todo",
+      "dv": "ރިވިއުކުރަން",
+      "en": "To review",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.filter.flagged",
+      "dv": "ލިޔުމުގައި މައްސަލަ",
+      "en": "Flagged",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.filter.added",
+      "dv": "ބަސްފޮތަށް",
+      "en": "In the lexicon",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.filter.fixed",
+      "dv": "ރަނގަޅުކުރެވި",
+      "en": "Fixed",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.filter.rejected",
+      "dv": "ބަހެއް ނޫން",
+      "en": "Not a word",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.pick",
+      "dv": "ހޮވާ",
+      "en": "Pick",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.pickShown",
+      "dv": "ފެންނަ {n} ހޮވާ",
+      "en": "Pick the {n} shown",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.addPicked",
+      "dv": "ހޮވި {n} ބަސްފޮތަށް",
+      "en": "Send {n} picked to the lexicon",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.rejectPicked",
+      "dv": "ހޮވި {n} ބަހެއް ނޫން",
+      "en": "Mark {n} picked not a word",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.add",
+      "dv": "ބަސްފޮތަށް ފޮނުވާ",
+      "en": "Send to the lexicon",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.markAdded",
+      "dv": "ބަސްފޮތުގައި ހުރި، ނިންމާ",
+      "en": "Already in the lexicon: done",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.fix",
+      "dv": "ލިޔުން ރަނގަޅުކުރޭ",
+      "en": "Fix the spelling",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.reject",
+      "dv": "ބަހެއް ނޫން",
+      "en": "Not a word",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.undo",
+      "dv": "އަނބުރާ ރިވިއުއަށް",
+      "en": "Back to review",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.rightSpelling",
+      "dv": "ރަނގަޅު ލިޔުން",
+      "en": "The right spelling",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.saveFix",
+      "dv": "ރަނގަޅުކޮށް ބަސްފޮތަށް",
+      "en": "Fix and send to the lexicon",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.inLexicon",
+      "dv": "ބަސްފޮތުގައި ހުރި",
+      "en": "In the lexicon",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.variants",
+      "dv": "ވައްތަރު ލިޔުންތައް:",
+      "en": "Spelled alike:",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.more",
+      "dv": "އިތުރު {n}",
+      "en": "{n} more",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.done",
+      "dv": "{n} ބަސް ރިވިއުކުރެވިއްޖެ، {pushed} ބަސްފޮތަށް.",
+      "en": "{n} words reviewed, {pushed} sent to the lexicon.",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "review.notThaana",
+      "dv": "{n} ބަހުގައި އަރަބި އަކުރު ހުރެއްޖެ: ފުރަތަމަ ލިޔުން ރަނގަޅުކުރޭ.",
+      "en": "{n} words have Arabic letters mixed in: fix the spelling first.",
+      "group": "review",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "issue.orphan_sign",
+      "dv": "އަކުރެއް ނެތް ފިލިއެއް",
+      "en": "Sign with no letter",
+      "group": "issue",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "issue.double_sign",
+      "dv": "ދެ ފިލި",
+      "en": "Two signs on a letter",
+      "group": "issue",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "issue.bare_letter",
+      "dv": "ފިލި ނެތް އަކުރެއް",
+      "en": "Letter with no sign",
+      "group": "issue",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "issue.ends_bare",
+      "dv": "ނިމެނީ ފިލި ނެތް އަކުރަކުން",
+      "en": "Ends with no sign",
+      "group": "issue",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "issue.arabic_mixed",
+      "dv": "އަރަބި އަކުރު",
+      "en": "Arabic letters",
+      "group": "issue",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "issue.too_long",
+      "dv": "ވަރަށް ދިގު",
+      "en": "Very long",
+      "group": "issue",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
       "key": "bank.title",
       "dv": "ބަސްތަކުގެ ބޭންކު",
       "en": "Word bank",

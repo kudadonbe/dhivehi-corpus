@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import {
-  bankValue, checkWord, emptyBank, extractWords, fold, MAX_WORD, mergePage, parseBank, parseBankValue, parseKnown, planChunks, sortBank, splitAkuru, splitSyllables, summarise, urlHash,
-  type PageWords,
+  bankValue, checkWord, emptyBank, pushSpelling, reviewFilter, reviewQueue, extractWords, fold, MAX_WORD, mergePage, parseBank, parseBankValue, parseKnown, planChunks, sortBank, splitAkuru, splitSyllables, summarise, urlHash,
+  type BankChunk, type PageWords,
 } from './words'
 
 // Broken spellings built from code points, so the fault is plain to see.
@@ -205,8 +205,8 @@ describe('the bank', () => {
 describe('the bank in Firestore chunks', () => {
   it('stores a word as its date and issues, and reads it back', () => {
     expect(bankValue('2026-11-20', ['ends_bare', 'too_long'])).toBe('2026-11-20|ends_bare,too_long')
-    expect(parseBankValue('2026-11-20|ends_bare,too_long')).toEqual({ firstSeen: '2026-11-20', issues: ['ends_bare', 'too_long'] })
-    expect(parseBankValue('2026-11-20|')).toEqual({ firstSeen: '2026-11-20', issues: [] })
+    expect(parseBankValue('2026-11-20|ends_bare,too_long')).toEqual({ firstSeen: '2026-11-20', issues: ['ends_bare', 'too_long'], state: '', fix: '' })
+    expect(parseBankValue('2026-11-20|')).toEqual({ firstSeen: '2026-11-20', issues: [], state: '', fix: '' })
   })
   it('fills the open chunk first, then starts new ones of at most max words', () => {
     const words = ['a', 'b', 'c', 'd', 'e', 'f', 'g']
@@ -221,3 +221,34 @@ describe('the bank in Firestore chunks', () => {
     expect(planChunks('J', { n: 1, count: 2 }, [], 5)).toEqual([])
   })
 })
+
+describe('reviewing the bank', () => {
+  const chunks: BankChunk[] = [
+    { id: 'J-001', site: 'a.mv', words: { 'ޤާނޫނު': '2026-11-20|', 'ކޯޓ': '2026-11-20|ends_bare', 'ދިވެހި': '2026-11-20||added' } },
+    { id: 'J-002', site: 'a.mv', words: { 'ގާނޫނު': '2026-11-20|', 'ބަސް': '2026-11-20||fixed|ބަސް' } },
+  ]
+  const lexicon = new Set(['ދިވެހި'])
+  it('keeps the review state in the entry', () => {
+    expect(bankValue('2026-11-20', [], 'fixed', 'ބަސް')).toBe('2026-11-20||fixed|ބަސް')
+    expect(parseBankValue('2026-11-20|ends_bare|rejected')).toEqual({ firstSeen: '2026-11-20', issues: ['ends_bare'], state: 'rejected', fix: '' })
+    expect(parseBankValue('2026-11-20|')).toMatchObject({ state: '', fix: '' })
+  })
+  it('lists flagged words first, then spelling variants, together', () => {
+    const q = reviewQueue(chunks, lexicon)
+    expect(q.map((x) => x.word)).toEqual(['ކޯޓ', 'ގާނޫނު', 'ޤާނޫނު', 'ބަސް', 'ދިވެހި'])
+    expect(q.find((x) => x.word === 'ޤާނޫނު')!.variants).toEqual(['ގާނޫނު'])
+    expect(q.find((x) => x.word === 'ދިވެހި')!.inLexicon).toBe(true)
+  })
+  it('filters by state', () => {
+    const q = reviewQueue(chunks, lexicon)
+    expect(q.filter((x) => reviewFilter(x, 'todo')).map((x) => x.word)).toEqual(['ކޯޓ', 'ގާނޫނު', 'ޤާނޫނު'])
+    expect(q.filter((x) => reviewFilter(x, 'flagged')).map((x) => x.word)).toEqual(['ކޯޓ'])
+    expect(q.filter((x) => reviewFilter(x, 'added')).map((x) => x.word)).toEqual(['ދިވެހި'])
+  })
+  it('pushes the fix if there is one, nothing if the lexicon has it, never Arabic letters', () => {
+    expect(pushSpelling('ޤާނޫނު', '', lexicon)).toBe('ޤާނޫނު')
+    expect(pushSpelling('ދިވެހ', 'ދިވެހި', lexicon)).toBeNull()
+    expect(pushSpelling('ބަސްع', '', lexicon)).toBe('not_thaana')
+  })
+})
+

@@ -279,10 +279,26 @@ export function summarise(bank: WordBank): BankSummary {
 // (Firestore allows 20,000 fields and 1 MiB a document: 4,000 short entries stay far below both.)
 export const CHUNK_MAX = 4000
 
-export const bankValue = (firstSeen: string, issues: readonly Issue[]) => firstSeen + '|' + issues.join(',')
-export function parseBankValue(v: string): { firstSeen: string; issues: Issue[] } {
-  const [firstSeen = '', codes = ''] = String(v).split('|')
-  return { firstSeen, issues: codes.split(',').filter((x): x is Issue => (ISSUES as readonly string[]).includes(x)) }
+// A bank word's entry: "YYYY-MM-DD|issues" while it waits for review, then "…|state|fix" once an
+// editor has decided: added (pushed to the lexicon), fixed (misspelled; fix is the right spelling,
+// pushed to the lexicon if new) or rejected (not a word). A reviewed word stays in the bank, so it
+// is never collected again.
+export const BANK_STATES = ['', 'added', 'fixed', 'rejected'] as const
+export type BankState = (typeof BANK_STATES)[number]
+export interface BankEntry { firstSeen: string; issues: Issue[]; state: BankState; fix: string }
+
+export function bankValue(firstSeen: string, issues: readonly Issue[], state: BankState = '', fix = ''): string {
+  const v = firstSeen + '|' + issues.join(',')
+  return state ? v + '|' + state + (fix ? '|' + fix : '') : v
+}
+export function parseBankValue(v: string): BankEntry {
+  const [firstSeen = '', codes = '', state = '', fix = ''] = String(v).split('|')
+  return {
+    firstSeen,
+    issues: codes.split(',').filter((x): x is Issue => (ISSUES as readonly string[]).includes(x)),
+    state: (BANK_STATES as readonly string[]).includes(state) ? (state as BankState) : '',
+    fix,
+  }
 }
 export const chunkId = (jobId: string, n: number) => `${jobId}-${String(n).padStart(3, '0')}`
 
@@ -311,3 +327,56 @@ export function planChunks(jobId: string, open: { n: number; count: number } | n
   }
   return plans
 }
+
+/* ------------------------------------------------------------------ review */
+
+export interface BankChunk { id: string; site: string; words: Record<string, string> }
+export interface ReviewItem extends BankEntry {
+  word: string
+  chunkId: string
+  site: string
+  fold: string
+  inLexicon: boolean // already a lexicon word (or a form): nothing to push
+  variants: string[] // other words with the same fold, in the bank or the lexicon
+}
+
+// Every bank word with its review state, for the review screen. Flagged words first, then words
+// with spelling variants, then the rest; within each, grouped by fold so variants sit together.
+export function reviewQueue(chunks: readonly BankChunk[], lexicon: ReadonlySet<string>): ReviewItem[] {
+  const byFold = new Map<string, Set<string>>()
+  const note = (w: string) => {
+    const f = fold(w)
+    let set = byFold.get(f)
+    if (!set) byFold.set(f, (set = new Set()))
+    set.add(w)
+  }
+  for (const w of lexicon) note(w)
+  const items: ReviewItem[] = []
+  for (const c of chunks) {
+    for (const [word, v] of Object.entries(c.words)) {
+      note(word)
+      items.push({ word, chunkId: c.id, site: c.site, fold: fold(word), inLexicon: lexicon.has(word), variants: [], ...parseBankValue(v) })
+    }
+  }
+  for (const it of items) it.variants = [...(byFold.get(it.fold) ?? [])].filter((w) => w !== it.word).sort(byCodePoint)
+  const rank = (it: ReviewItem) => (it.issues.length ? 0 : it.variants.length ? 1 : 2)
+  return items.sort((a, b) => rank(a) - rank(b) || byCodePoint(a.fold, b.fold) || byCodePoint(a.word, b.word))
+}
+
+export type ReviewFilter = 'todo' | 'flagged' | 'added' | 'fixed' | 'rejected'
+export function reviewFilter(it: ReviewItem, f: ReviewFilter): boolean {
+  if (f === 'todo') return it.state === ''
+  if (f === 'flagged') return it.state === '' && it.issues.length > 0
+  return it.state === f
+}
+
+// What pushing a word to the lexicon takes: the spelling to add (the fix, if it was misspelled), or
+// null when the lexicon has it already (then the bank word is only marked). Arabic letters mixed in
+// cannot go into the lexicon (its rules take Thaana only): fix the spelling first.
+export function pushSpelling(word: string, fix: string, lexicon: ReadonlySet<string>): string | null | 'not_thaana' {
+  const target = (fix || word).normalize('NFC').trim()
+  if (lexicon.has(target)) return null
+  if (checkWord(target).includes('arabic_mixed')) return 'not_thaana'
+  return target
+}
+

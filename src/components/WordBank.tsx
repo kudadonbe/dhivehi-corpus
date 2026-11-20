@@ -4,6 +4,7 @@ import { db } from '../firebase'
 import { crawlAddress } from '../core/crawl'
 import { parseBankValue, type Issue } from '../core/words'
 import { useT } from '../ui/i18n'
+import { BankReview } from './BankReview'
 import type { UiKey } from '../ui/text'
 
 // The word bank: crawl a whole website for new, unique Thaana words. The crawling is done by the
@@ -19,6 +20,7 @@ const SHOWN = 60 // words shown from the latest chunk
 
 export function WordBank({ me }: { me: string }) {
   const t = useT()
+  const [view, setView] = useState<'crawl' | 'review'>('crawl')
   const [url, setUrl] = useState('')
   const [maxPages, setMaxPages] = useState('')
   const [err, setErr] = useState('')
@@ -76,6 +78,11 @@ export function WordBank({ me }: { me: string }) {
   return (
     <section className="wordbank">
       <h2>{t('bank.title')}</h2>
+      <div className="chips" role="tablist">
+        <button type="button" role="tab" className="chip" aria-selected={view === 'crawl'} onClick={() => setView('crawl')}>{t('bank.tab.crawl')}</button>
+        <button type="button" role="tab" className="chip" aria-selected={view === 'review'} onClick={() => setView('review')}>{t('bank.tab.review')}</button>
+      </div>
+      {view === 'review' ? <BankReview /> : (<>
       <p className="hint">{t('bank.hint')}</p>
       <p className={online ? 'status worker on' : 'status worker off'} role="status">
         <span className="dot" aria-hidden="true" /> {t(online ? 'bank.workerOn' : 'bank.workerOff')}
@@ -130,6 +137,7 @@ export function WordBank({ me }: { me: string }) {
           ))}
         </ul>
       )}
+      </>)}
     </section>
   )
 }

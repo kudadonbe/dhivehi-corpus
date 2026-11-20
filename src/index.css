@@ -213,4 +213,9 @@ button.danger.armed { background: var(--accent); color: var(--accent-ink); font-
 .bank-word.flagged { border-color: var(--accent); }
 .bank-word.flagged .dv-word { color: var(--accent); }
 .bank-word .hint { font-size: 11px; }
+.review-bulk { margin: 8px 0; }
+.review-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.review-head input[type="checkbox"] { width: auto; min-height: 0; }
+.review-row .variants { font-size: 17px; }
+.review-fix { max-width: 260px; font-size: 19px; }
 

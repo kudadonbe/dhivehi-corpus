@@ -282,9 +282,17 @@ service cloud.firestore {
     }
     // The bank in chunks: wordbank/{jobId}-{n} holds up to 4,000 new, unique words as a map
     // (src/core/words.ts, CHUNK_MAX), so a crawl costs few writes. Written by the worker only.
-    match /wordbank/{word} {
+    match /wordbank/{chunk} {
       allow read: if isEditor();
-      allow write: if false;
+      // Review (src/lexicon.ts reviewBank): an editor changes the entries of words already in the
+      // chunk ("date|issues" → "date|issues|state|fix"), never adds or removes one, and signs it.
+      allow update: if isEditor()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['words', 'reviewedBy', 'reviewedAt'])
+        && request.resource.data.reviewedBy == email() && request.resource.data.reviewedAt == request.time
+        && request.resource.data.words.diff(resource.data.words).addedKeys().size() == 0
+        && request.resource.data.words.diff(resource.data.words).removedKeys().size() == 0
+        && request.resource.data.words.diff(resource.data.words).changedKeys().size() <= 400;
+      allow create, delete: if false;
     }
     // The worker's heartbeat, so the site can say whether it is running.
     match /crawlWorker/{id} {
