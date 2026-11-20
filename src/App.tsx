@@ -6,17 +6,18 @@ import { Editors } from './components/Editors'
 import { Labels } from './components/Labels'
 import { Lexicon } from './components/Lexicon'
 import { Look } from './components/Look'
+import { WordBank } from './components/WordBank'
 import { useT } from './ui/i18n'
 import type { UiKey } from './ui/text'
 
-type View = 'labels' | 'apps' | 'lexicon' | 'editors'
+type View = 'labels' | 'apps' | 'lexicon' | 'wordbank' | 'editors'
 
 export default function App() {
   const { ready, user, email, editor, admin, error, signIn, signOut } = useAuth()
   const t = useT()
   const [view, setView] = useState<View>('labels')
   const [look, setLook] = useState(false)
-  const tabs: [View, UiKey][] = [['labels', 'nav.labels'], ['apps', 'nav.apps'], ['lexicon', 'nav.lexicon'], ...(admin ? [['editors', 'nav.editors'] as [View, UiKey]] : [])]
+  const tabs: [View, UiKey][] = [['labels', 'nav.labels'], ['apps', 'nav.apps'], ['lexicon', 'nav.lexicon'], ['wordbank', 'nav.wordbank'], ...(admin ? [['editors', 'nav.editors'] as [View, UiKey]] : [])]
   const Email = <bdi dir="ltr">{email}</bdi>
 
   return (
@@ -58,6 +59,7 @@ export default function App() {
             {view === 'labels' && <Labels />}
             {view === 'apps' && <Apps admin={admin} />}
             {view === 'lexicon' && <Lexicon />}
+            {view === 'wordbank' && <WordBank me={email} />}
             {view === 'editors' && admin && <Editors me={email} />}
           </main>
         </>

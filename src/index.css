@@ -198,3 +198,19 @@ button.danger.armed { background: var(--accent); color: var(--accent-ink); font-
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 99px; margin-inline-end: 6px; vertical-align: middle; box-shadow: 0 0 0 1px var(--rule); }
 .look-sample { margin: 0; padding: 10px 14px; border: 1px dashed var(--rule); border-radius: 10px; font-size: 19px; overflow-wrap: anywhere; }
+
+/* Word bank (src/components/WordBank.tsx). */
+.worker { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.worker .dot { width: 10px; height: 10px; border-radius: 99px; background: var(--muted); }
+.worker.on .dot { background: var(--fixed); }
+.bank-head { margin: 20px 0 4px; }
+.bank-head .count { color: var(--muted); font-size: 0.8em; font-variant-numeric: tabular-nums; }
+.pill.job-running { color: var(--fixed); }
+.pill.job-failed { color: var(--accent); }
+.pill.job-queued, .pill.job-stopped { color: var(--todo); }
+.bank-words { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.bank-word { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 2px 12px; display: grid; justify-items: start; min-width: 0; }
+.bank-word.flagged { border-color: var(--accent); }
+.bank-word.flagged .dv-word { color: var(--accent); }
+.bank-word .hint { font-size: 11px; }
+

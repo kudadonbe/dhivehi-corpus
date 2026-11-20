@@ -256,6 +256,41 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ---- word bank: crawls started from the site (docs/WORDBANK.md, "Crawling from the site").
+    // The crawl worker on the owner's PC (scripts/crawl-worker.ts, firebase-admin) does the crawl
+    // and writes progress and words; these rules only govern what editors may do from the site.
+    // Not corpus data, so no corpusHistory: a job records who asked for it, a bank word records its
+    // job, site and date, and a word moving into corpusWords is logged there as usual.
+    match /crawlJobs/{id} {
+      function asked(d) {
+        return d.keys().hasOnly(['url', 'maxPages', 'status', 'stopRequested', 'requestedBy', 'requestedAt'])
+          && str(d.url, 500) && d.url.matches('https?://[^ ]+')
+          && d.maxPages is int && d.maxPages >= 0 && d.maxPages <= 1000000
+          && d.status == 'queued' && d.stopRequested == false
+          && d.requestedBy == email() && d.requestedAt == request.time;
+      }
+      allow read: if isEditor();
+      allow create: if isEditor() && asked(request.resource.data);
+      // Stop a queued or running crawl, or resume a stopped or failed one; nothing else.
+      allow update: if isEditor()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stopRequested', 'status'])
+        && ((resource.data.status in ['queued', 'running'] && request.resource.data.stopRequested == true
+              && request.resource.data.status == resource.data.status)
+          || (resource.data.status in ['stopped', 'failed'] && request.resource.data.status == 'queued'
+              && request.resource.data.stopRequested == false));
+      allow delete: if isAdmin() && resource.data.status in ['done', 'stopped', 'failed'];
+    }
+    // One document per word (its id is the word): new, unique words only, written by the worker.
+    match /wordbank/{word} {
+      allow read: if isEditor();
+      allow write: if false;
+    }
+    // The worker's heartbeat, so the site can say whether it is running.
+    match /crawlWorker/{id} {
+      allow read: if isEditor();
+      allow write: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

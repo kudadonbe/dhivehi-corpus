@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canonicalUrl, decodeEntities, htmlLinks, htmlText, metaRobots, parseRobots, robotsAllows, siteOf } from './crawl'
+import { canonicalUrl, crawlAddress, decodeEntities, htmlLinks, htmlText, metaRobots, parseRobots, robotsAllows, siteOf } from './crawl'
 import { extractWords } from './words'
 
 const UA = 'dhivehi-corpus-wordbank/0.1'
@@ -83,3 +83,17 @@ describe('HTML', () => {
     expect(metaRobots('<meta name="description" content="noindex">')).toEqual({ noindex: false, nofollow: false })
   })
 })
+
+describe('crawlAddress', () => {
+  it('takes an address as typed, adding https:// when left out', () => {
+    expect(crawlAddress('mihaaru.com')).toBe('https://mihaaru.com/')
+    expect(crawlAddress('  https://sun.mv/news ')).toBe('https://sun.mv/news')
+  })
+  it('refuses what is not a web address', () => {
+    expect(crawlAddress('')).toBeNull()
+    expect(crawlAddress('ftp://x.mv/')).toBeNull()
+    expect(crawlAddress('hello')).toBeNull()
+    expect(crawlAddress('two words.mv')).toBeNull()
+  })
+})
+

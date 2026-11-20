@@ -23,6 +23,15 @@ export function canonicalUrl(href: string, base?: string): string | null {
 }
 
 // Hosts count as the same site with or without "www.".
+// An address typed on the site (Word bank), as the page to start a crawl from: https:// added when
+// left out; null if it is not a web page address.
+export function crawlAddress(typed: string): string | null {
+  const t = typed.trim()
+  if (!t || /\s/.test(t)) return null
+  const u = canonicalUrl(/^https?:\/\//i.test(t) ? t : 'https://' + t)
+  return u && new URL(u).hostname.includes('.') ? u : null
+}
+
 export const siteOf = (host: string) => host.toLowerCase().replace(/^www\./, '')
 
 /* ------------------------------------------------------------------ robots.txt */

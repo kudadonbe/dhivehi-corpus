@@ -11,6 +11,7 @@
     "test": "vitest run",
     "preview": "vite preview",
     "crawl": "node scripts/crawl-words.ts",
+    "crawl-worker": "node scripts/crawl-worker.ts",
     "deploy": "pnpm build && firebase deploy --only hosting",
     "rules": "firebase deploy --only firestore:rules,firestore:indexes",
     "release": "pnpm build && firebase deploy --only hosting,firestore:rules,firestore:indexes"

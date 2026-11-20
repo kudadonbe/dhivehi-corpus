@@ -59,6 +59,15 @@
       ]
     },
     {
+      "key": "nav.wordbank",
+      "dv": "ބަސްތަކުގެ ބޭންކު",
+      "en": "Word bank",
+      "group": "nav",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
       "key": "nav.editors",
       "dv": "އެޑިޓަރުން",
       "en": "Editors",
@@ -153,6 +162,213 @@
       "dv": "{email} އަކީ އެޑިޓަރުންގެ ލިސްޓުގައިވާ އެޑްރެހެއް ނޫން. މި އެޑްރެސް އިތުރުކުރުމަށް އެޑްމިނެއްގެ ކިބައިން އެދިވަޑައިގެން، ދެން ޕޭޖު ރީލޯޑް ކުރައްވާ.",
       "en": "{email} is not on the list of editors. Ask an admin to add this address, then reload.",
       "group": "gate",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.title",
+      "dv": "ބަސްތަކުގެ ބޭންކު",
+      "en": "Word bank",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.hint",
+      "dv": "ވެބްސައިޓެއްގެ ހުރިހާ ޕަބްލިކް ސަފްޙާއެއް ކިޔައި، އާ ބަސްތައް ހޯދާ. ކޮންމެ ބަހެއް ރައްކާވަނީ އެއްފަހަރު. ބަސްފޮތުގައި ނުވަތަ ބޭންކުގައި ހުރި ބަސްތައް އަލުން ނުނަގާ.",
+      "en": "Read every public page of a website and collect its new words. Each word is kept once; words already in the lexicon or the bank are not collected again.",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.workerOn",
+      "dv": "ކްރޯލަރު ހިނގަނީ",
+      "en": "The crawler is running",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.workerOff",
+      "dv": "ކްރޯލަރު ނުހިނގާ. ކޮމްޕިއުޓަރުގައި pnpm crawl-worker ހިންގަވާ.",
+      "en": "The crawler is not running. Start it on the PC with pnpm crawl-worker.",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.url",
+      "dv": "ވެބްސައިޓުގެ އެޑްރެސް",
+      "en": "Website address",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.maxPages",
+      "dv": "އެންމެ ގިނަވެގެން ސަފްޙާ",
+      "en": "Most pages",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.allPages",
+      "dv": "ހުރިހާ",
+      "en": "All",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.crawl",
+      "dv": "ކްރޯލް ކުރޭ",
+      "en": "Crawl",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.waitsForWorker",
+      "dv": "ކްރޯލަރު ފެށުމުން ފަށާނެ.",
+      "en": "Starts when the crawler runs.",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.crawls",
+      "dv": "ކްރޯލްތައް",
+      "en": "Crawls",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.noCrawls",
+      "dv": "އަދި ކްރޯލެއް ނުކުރޭ.",
+      "en": "No crawls yet.",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.status.queued",
+      "dv": "ފެށުމަށް އިންތިޒާރުގައި",
+      "en": "Waiting",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.status.running",
+      "dv": "ކިޔަނީ",
+      "en": "Reading",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.status.stopped",
+      "dv": "ހުއްޓާލެވިފައި",
+      "en": "Stopped",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.status.done",
+      "dv": "ނިމިއްޖެ",
+      "en": "Done",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.status.failed",
+      "dv": "ނުނިމުނު",
+      "en": "Failed",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.progress",
+      "dv": "{pages} ސަފްޙާ ކިޔެވިއްޖެ، {words} އާ ބަސް، {left} ސަފްޙާ ބާކީ",
+      "en": "{pages} pages read, {words} new words, {left} pages left",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.by",
+      "dv": "ފެށީ {who}",
+      "en": "Started by {who}",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.stop",
+      "dv": "ހުއްޓާލާ",
+      "en": "Stop",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.resume",
+      "dv": "ކުރިއަށް ގެންދޭ",
+      "en": "Resume",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.words",
+      "dv": "ބޭންކުގައިވާ ބަސްތައް",
+      "en": "Words in the bank",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.wordsHint",
+      "dv": "އެންމެ ފަހުން ލިބުނު ބަސްތައް. ރަތް ބަސްތަކުގެ ލިޔުމުގައި މައްސަލައެއް ހުރެދާނެ. ރިވިއުކުރުން ދެން އަންނާނެ.",
+      "en": "The latest words found. Words in red may be misspelled. Reviewing comes next.",
+      "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "bank.noWords",
+      "dv": "އަދި ބަހެއް ނެތް.",
+      "en": "No words yet.",
+      "group": "bank",
       "where": [
         "src/ui/text.ts"
       ]
