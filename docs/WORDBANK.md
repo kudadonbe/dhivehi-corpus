@@ -116,7 +116,24 @@ only the words. The format is in `data/wordbank/README.md`. The bank files are n
 - **Fold** (`fold`): ށ ޝ ޞ ޟ ޒ ޛ ޜ ޡ ޘ → ސ, ޙ ޚ → ހ, ޠ → ތ, ޢ → އ, ޣ ޤ → ގ, ޥ → ވ, as aqd's
   normaliser, so ޤާނޫނު and ގާނޫނު share a key. Only a grouping key: the written word stays the identity.
 
-## Next
+## Review: from the bank to the lexicon
 
-A review screen for the bank in Firestore: words by issue and by fold group; an editor corrects a word or
-moves it into `corpusWords`. It needs a rules change, reviewed with the project lead.
+The Word bank tab's **Review** view (`src/components/BankReview.tsx`) lists every bank word, flagged
+spellings first and spelling variants (same fold) side by side. For each word, or many picked at once:
+
+| Decision | The bank entry | The lexicon |
+|---|---|---|
+| **Send to the lexicon** | `date|issues|added` | a draft word with this spelling (notes: the site and date), with its history entry |
+| **Fix the spelling** | `date|issues|fixed|<right spelling>` | the right spelling as a draft word, if the lexicon does not have it yet |
+| **Not a word** | `date|issues|rejected` (can be put back to review) | nothing |
+
+A word the lexicon already has (as a word or a dialect form) is only marked. A word with Arabic
+letters mixed in is not sent until its spelling is fixed (the lexicon takes Thaana only). Every
+reviewed word stays in the bank, so a crawl never collects it again, whatever was decided.
+
+Writes (`reviewBank` in `src/lexicon.ts`): up to 12 lexicon words a batch (the rules read each
+history entry, 20 reads a batch at most) with their bank decisions in the same batch, so the bank
+and the lexicon never disagree; decisions without a lexicon word go 400 a batch. The rules let an
+editor change existing entries of a chunk only, never add or remove a word.
+
+Draft words then get their meaning, root and forms in the Lexicon tab, and are verified there.
