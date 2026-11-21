@@ -13,6 +13,7 @@
 | 9 | **Public project** (decided 2026-11-18): repo public, data CC BY-SA 4.0, code MIT; anyone reads the lexicon; anyone signed in suggests words, forms, sentences and label corrections; editors review and publish | Next |
 | 10 | **Dhivehi interface** (lead, 2026-11-18: "corpus UI as Thaana as possible"): every interface string in `src/ui/text.ts`, page right to left; the site is app `dhivehi-corpus` in its own corpus (`seed/dhivehi-corpus.json`), so staff check the drafted Dhivehi on the App labels page and corrections show live | **Built 2026-11-18** (v0.2.0); Dhivehi draft awaits staff review |
 | 11 | **Word bank crawler**: `scripts/crawl-words.ts` reads Dhivehi websites (robots.txt, 1.5 s per host) into `data/wordbank/bank.json`, every distinct Thaana word with counts, spelling issues and a fold key, as a review queue (docs/WORDBANK.md) | **Built 2026-11-18**; Firestore import + review screen = next |
+| 12 | **Grammar**: each word in parts (root, stem, endings with what they do) and each sentence as a tree (each word's role and the word it depends on), as on corpus.quran.com. The Grammar tab is a placeholder with one sample (root ލިޔ, `src/core/grammar.ts`); the grammar's names and sentence analysis come from Dhivehi grammar books the lead will share. Then: fields on `corpusWords` and `corpusSentences` (TaxiQ's model and the rules change together) | **Placeholder 2026-11-21**; awaits the grammar books |
 
 ## Decided (project lead, 2026-11-17)
 

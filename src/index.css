@@ -26,6 +26,8 @@
   --checked: #55657f;
   --todo: #a86a00;
   --focus: #2b5fd9;
+  --seg-ending: #1c5a96; /* grammar: a word's endings; its root is --accent */
+  --seg-partner: #0f6b6b; /* grammar: the second word of a compound */
   --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   /* The interface in Magey Huseynu where it is installed, else Dhanbumaa; the words themselves
      (lexicon, word bank, app labels) in Dhanbumaa. src/ui/look.ts changes them per person. */
@@ -37,13 +39,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #12161f; --sheet: #1a202c; --ink: #e7eaf0; --muted: #9aa3b5; --rule: #2c3445;
-    --accent: #e0574c; --accent-ink: #12161f; --fixed: #4cc38a; --checked: #94a3bd; --todo: #e0a33a; --focus: #7aa2ff;
+    --accent: #e0574c; --accent-ink: #12161f; --fixed: #4cc38a; --checked: #94a3bd; --todo: #e0a33a; --focus: #7aa2ff; --seg-ending: #6aa8ea; --seg-partner: #4cc0bd;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #12161f; --sheet: #1a202c; --ink: #e7eaf0; --muted: #9aa3b5; --rule: #2c3445;
-  --accent: #e0574c; --accent-ink: #12161f; --fixed: #4cc38a; --checked: #94a3bd; --todo: #e0a33a; --focus: #7aa2ff;
+  --accent: #e0574c; --accent-ink: #12161f; --fixed: #4cc38a; --checked: #94a3bd; --todo: #e0a33a; --focus: #7aa2ff; --seg-ending: #6aa8ea; --seg-partner: #4cc0bd;
   color-scheme: dark;
 }
 
@@ -227,3 +229,41 @@ button.danger.armed { background: var(--accent); color: var(--accent-ink); font-
 .review-row .variants { font-size: 17px; }
 .review-fix { max-width: 260px; font-size: 19px; }
 
+
+/* Grammar (src/components/Grammar.tsx): a placeholder; words in parts, a sentence as a tree. */
+.grammar { display: grid; gap: 14px; }
+.grammar h3 { margin-top: 12px; }
+.gram-root { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.gram-root-letters { font-size: 56px; line-height: 1.4; color: var(--accent); font-weight: 700; }
+.gram-root dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; }
+.gram-root dt { color: var(--muted); }
+.gram-root dd { margin: 0; }
+.seg-root { color: var(--accent); font-weight: 700; }
+.seg-ending { color: var(--seg-ending); }
+.seg-partner { color: var(--seg-partner); }
+.gram-legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; color: var(--muted); font-size: 14px; }
+.gram-legend .key::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-inline-end: 6px; vertical-align: -1px; background: var(--c); }
+.seg-root-key { --c: var(--accent); } .seg-ending-key { --c: var(--seg-ending); } .seg-partner-key { --c: var(--seg-partner); }
+.term.pending { border-bottom: 1px dashed currentColor; cursor: help; }
+.gram-scroll { overflow-x: auto; }
+.gram-table { border-collapse: collapse; width: 100%; min-width: 620px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; font-size: 15px; }
+.gram-table th { text-align: start; font-weight: 600; color: var(--muted); font-size: 13px; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+.gram-table td { padding: 8px 14px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.gram-table tr:last-child td { border-bottom: 0; }
+.gram-word { font-size: 24px; line-height: 1.6; white-space: nowrap; }
+.gram-latin { font-family: var(--font-mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+.gram-terms { display: flex; flex-wrap: wrap; gap: 6px; }
+.gram-terms .term { font-size: 13px; border-radius: 5px; padding: 1px 7px; background: var(--paper); border: 1px solid var(--rule); }
+.gram-terms .term.pending { border-bottom-style: dashed; border-bottom-color: var(--muted); }
+.gram-sentence { font-size: 26px; margin: 0; }
+.gram-tree { display: block; padding: 8px; }
+.gram-tree svg { display: block; height: auto; }
+.gram-arc { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.gram-arrow { fill: var(--muted); }
+.gram-role { fill: var(--muted); font-size: 14px; font-family: var(--font-dv); }
+.gram-tok { fill: var(--ink); font-size: 30px; }
+.gram-tok .seg-root { fill: var(--ink); font-weight: 400; }
+.gram-tok.gram-head .seg-root { fill: var(--accent); font-weight: 700; }
+.gram-tok .seg-ending { fill: var(--seg-ending); }
+.gram-gloss { fill: var(--muted); font-size: 13px; font-family: var(--font-ui); }
+.gram-tags { fill: var(--ink); font-size: 13px; font-family: var(--font-dv); }

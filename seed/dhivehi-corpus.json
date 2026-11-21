@@ -68,6 +68,15 @@
       ]
     },
     {
+      "key": "nav.grammar",
+      "dv": "ވިޔާކަރަނަ",
+      "en": "Grammar",
+      "group": "nav",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
       "key": "nav.editors",
       "dv": "އެޑިޓަރުން",
       "en": "Editors",
@@ -639,6 +648,132 @@
       "dv": "އަދި ބަހެއް ނެތް.",
       "en": "No words yet.",
       "group": "bank",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.title",
+      "dv": "ބަހުގެ ބިނާ",
+      "en": "How the language is built",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.sample",
+      "dv": "ނަމޫނާ",
+      "en": "Sample",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.intro",
+      "dv": "މި ސަފްހާއަކީ ނަމޫނާއެއް: މޫބަހެއް، އެ މޫބަހުން ހެދޭ ބަސްތައް، އަދި ޖުމްލައެއްގެ ބިނާ ފެންނާނެ ގޮތް. ތަހުލީލަކީ ފުރަތަމަ ޑްރާފްޓެއް. ވިޔާކަރަނަ ނަންތައް އަންނާނީ ދިވެހި ވިޔާކަރަނަ ފޮތްތަކުން.",
+      "en": "A sample: how a root, the words built on it, and a sentence’s structure will show. The analysis is a first draft; the grammar names will come from Dhivehi grammar books.",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.meaning",
+      "dv": "މާނަ",
+      "en": "Meaning",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.words",
+      "dv": "ބަސްތައް",
+      "en": "Words",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.familyH",
+      "dv": "{root} އިން ހެދޭ ބަސްތައް",
+      "en": "Words built on {root}",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.col.word",
+      "dv": "ބަސް",
+      "en": "Word",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.col.built",
+      "dv": "ހެދިފައިވާ ގޮތް",
+      "en": "Built as",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.col.kind",
+      "dv": "ބާވަތް",
+      "en": "Kind",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.col.meaning",
+      "dv": "މާނަ",
+      "en": "Meaning",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.sentenceH",
+      "dv": "ޖުމްލައެއްގެ ބިނާ",
+      "en": "How a sentence is built",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.sentenceHint",
+      "dv": "ދިވެހި ޖުމްލައެއްގައި ކަން ބަސް އަންނަނީ ފަހަތުގައި، އެހެންވެ ގަސް ފަށަނީ އެންމެ ފަހު ބަހުން. ކަނާތުން ވާތަށް ކިޔާ.",
+      "en": "Dhivehi puts the verb last, so the tree hangs from the final word. Read right to left.",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.termToCome",
+      "dv": "ދިވެހި ނަން އަދި ނުލިޔެވޭ",
+      "en": "Dhivehi name to come",
+      "group": "gram",
+      "where": [
+        "src/ui/text.ts"
+      ]
+    },
+    {
+      "key": "gram.namesNote",
+      "dv": "ވިޔާކަރަނަ ނަމެއްގެ ދިވެހި ނަން ނުލިޔެވެނީސް، ދަށުން ރޮނގު ދަމާފައި އިނގިރޭސި ނަން ފެންނާނެ.",
+      "en": "Until a grammar name has its Dhivehi name, the English one shows, underlined.",
+      "group": "gram",
       "where": [
         "src/ui/text.ts"
       ]
