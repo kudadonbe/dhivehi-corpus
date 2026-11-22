@@ -130,3 +130,37 @@ app stops needing them from `published/`.
 
 Examples in this repo: `scripts/export-fc-eforms.py` (a text-keyed app) and `seed/fc-eforms.json`
 (its first export, 1,110 strings).
+
+## 7. Reading the lexicon (public, no key)
+
+The lexicon is public, CC BY-SA 4.0: anyone may read it, for any use, crediting "Dhivehi corpus
+(kd-dhivehi-corpus.web.app)" and sharing alike. It is served as static files on the site, so a
+read costs nothing and needs no key or sign-in. CORS is open; files are cached for an hour.
+
+| File | Format | What |
+|---|---|---|
+| `https://kd-dhivehi-corpus.web.app/api/index.json` | | The files, their formats, counts and `generatedAt` |
+| `https://kd-dhivehi-corpus.web.app/api/lexicon-1.json` | `dhivehi-corpus/lexicon-1` | Everything: `sources`, `roots`, `words` (each with its dialect `forms`), `sentences` |
+| `https://kd-dhivehi-corpus.web.app/api/spellings-1.txt` | text, one per line | Every spelling the lexicon knows (words and dialect forms), sorted |
+| `https://kd-dhivehi-corpus.web.app/llms.txt` | llms.txt | The same, described for AI agents |
+
+```json
+{
+  "format": "dhivehi-corpus/lexicon-1", "licence": "CC BY-SA 4.0", "attribution": "…", "generatedAt": "2026-11-22T…",
+  "counts": { "roots": 0, "words": 2, "verifiedWords": 0, "forms": 0, "sentences": 0, "sources": 0 },
+  "words": [ { "id": "…", "thaana": "ޚިދުމަތް", "latin": "", "rootId": "", "pos": "", "meaningEn": "", "meaningDv": "",
+               "category": "", "scientificName": "", "partUsed": "", "notes": "", "sources": [], "verified": false,
+               "updated": "2026-11-20", "forms": [ { "dialect": "addu", "thaana": "…", "speaker": "elder, Hithadhoo", … } ] } ],
+  "roots": [ … ], "sentences": [ … ], "sources": [ … ]
+}
+```
+
+- `verified: false` is a draft, not yet checked by an editor; keep to `verified: true` for checked entries.
+- Ids are stable: `rootId`, `sentences[].wordIds` and `sources` point at them.
+- Not in the files: editors' emails, the edit history, source permission notes.
+- Text is Unicode NFC.
+
+The files are rebuilt by `pnpm publish-lexicon` (`scripts/publish-lexicon.ts`, the rules of what
+is public in `src/core/publicLexicon.ts`), committed (the repo keeps each release) and deployed.
+A new field may be added to `lexicon-1`; renaming or removing one means `lexicon-2`, with
+`lexicon-1` kept until its readers have moved.

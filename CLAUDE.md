@@ -68,7 +68,9 @@ Scripts: `export-fc-eforms.py`, `export-madhoshi.py` and `export-fc-website.py` 
 service-account files, docs/MIGRATION.md); `crawl-words.ts` (`pnpm crawl`, Node 24 runs the .ts directly)
 fills the word bank in `data/wordbank/` (docs/WORDBANK.md), logic in `src/core/words.ts` and `crawl.ts`;
 `crawl-worker.ts` (`pnpm crawl-worker`, on the owner's PC) does the crawls started from the site's Word bank
-tab into `wordbank/` chunks; `bank-text.ts` (`pnpm bank-text`) adds a local text's new words (shared
+tab into `wordbank/` chunks; `publish-lexicon.ts` (`pnpm publish-lexicon`) writes the public read API's files into
+`public/api/` (docs/API.md section 7; what is public in `src/core/publicLexicon.ts`, never emails or history);
+`bank-text.ts` (`pnpm bank-text`) adds a local text's new words (shared
 Firestore code in `bank-store.ts`). Only new, unique words, never page text; mind the free plan's daily reads and
 writes (bundle writes, as the chunks do).
 

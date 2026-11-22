@@ -1,0 +1,31 @@
+{
+  "name": "Dhivehi corpus: public API",
+  "licence": "CC BY-SA 4.0",
+  "attribution": "Dhivehi corpus (kd-dhivehi-corpus.web.app), CC BY-SA 4.0",
+  "docs": "https://github.com/kudadonbe/dhivehi-corpus/blob/main/docs/API.md",
+  "generatedAt": "2026-11-22T03:36:47.533Z",
+  "files": [
+    {
+      "path": "/api/lexicon-1.json",
+      "format": "dhivehi-corpus/lexicon-1",
+      "what": "The whole lexicon: roots, words with their dialect forms, sentences, sources",
+      "counts": {
+        "roots": 0,
+        "words": 2,
+        "verifiedWords": 0,
+        "forms": 0,
+        "sentences": 0,
+        "sources": 0
+      }
+    },
+    {
+      "path": "/api/spellings-1.txt",
+      "format": "text/plain, one spelling a line",
+      "what": "Every spelling the lexicon knows (words and dialect forms)"
+    }
+  ],
+  "corrections": {
+    "what": "An app's corrected Dhivehi labels, live",
+    "url": "https://firestore.googleapis.com/v1/projects/kd-dhivehi-corpus/databases/(default)/documents/published/{app}"
+  }
+}

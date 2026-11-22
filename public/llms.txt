@@ -1,0 +1,19 @@
+# Dhivehi corpus
+
+> An open corpus of the Dhivehi language (ދިވެހި, written in Thaana, right to left): a lexicon of
+> roots, words, dialect forms and example sentences, with their sources. Data CC BY-SA 4.0: credit
+> "Dhivehi corpus (kd-dhivehi-corpus.web.app)" and share alike. No key needed.
+
+## Read
+
+- [API index](https://kd-dhivehi-corpus.web.app/api/index.json): the files below, their formats and counts
+- [Lexicon](https://kd-dhivehi-corpus.web.app/api/lexicon-1.json): format `dhivehi-corpus/lexicon-1`; `words[]` (thaana, latin, rootId, pos, meaningEn, meaningDv, forms[] by dialect, verified), `roots[]`, `sentences[]`, `sources[]`
+- [Spellings](https://kd-dhivehi-corpus.web.app/api/spellings-1.txt): every spelling the lexicon knows, one per line
+- [API documentation](https://github.com/kudadonbe/dhivehi-corpus/blob/main/docs/API.md): the formats, and how apps read corrected Dhivehi labels
+
+## Notes
+
+- `verified: false` marks a draft entry: not yet checked by an editor.
+- Text is Unicode NFC. Dhivehi fili (vowel signs) follow their letter; sukun (ް) marks no vowel.
+- The files are rebuilt when the corpus is published; `generatedAt` says when.
+- Contributing words or corrections: https://github.com/kudadonbe/dhivehi-corpus (CONTRIBUTING.md)

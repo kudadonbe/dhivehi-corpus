@@ -1,0 +1,53 @@
+{
+ "format": "dhivehi-corpus/lexicon-1",
+ "licence": "CC BY-SA 4.0",
+ "attribution": "Dhivehi corpus (kd-dhivehi-corpus.web.app), CC BY-SA 4.0",
+ "generatedAt": "2026-11-22T03:36:47.533Z",
+ "counts": {
+  "roots": 0,
+  "words": 2,
+  "verifiedWords": 0,
+  "forms": 0,
+  "sentences": 0,
+  "sources": 0
+ },
+ "sources": [],
+ "roots": [],
+ "words": [
+  {
+   "id": "lwzmIXK8irplIjDhQIJf",
+   "thaana": "ޚިދުމަތް",
+   "latin": "",
+   "rootId": "",
+   "pos": "",
+   "meaningEn": "",
+   "meaningDv": "",
+   "category": "",
+   "scientificName": "",
+   "partUsed": "",
+   "notes": "Word bank: dba.gov.mv, 2026-11-20",
+   "sources": [],
+   "verified": false,
+   "updated": "2026-11-20",
+   "forms": []
+  },
+  {
+   "id": "zNDloGaxEbzqaXFHndwO",
+   "thaana": "މަޢުލޫމާތު",
+   "latin": "",
+   "rootId": "",
+   "pos": "",
+   "meaningEn": "",
+   "meaningDv": "",
+   "category": "",
+   "scientificName": "",
+   "partUsed": "",
+   "notes": "Word bank: dba.gov.mv, 2026-11-20",
+   "sources": [],
+   "verified": false,
+   "updated": "2026-11-20",
+   "forms": []
+  }
+ ],
+ "sentences": []
+}
