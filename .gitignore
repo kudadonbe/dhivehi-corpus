@@ -11,3 +11,5 @@ secrets/
 data/wordbank/*.json
 data/wordbank/*.tmp
 __pycache__/
+# outside texts read for words only (docs/WORDBANK.md): kept on this PC, never committed
+data/sources/

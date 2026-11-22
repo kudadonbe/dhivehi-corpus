@@ -85,6 +85,26 @@ and 20,000 deletes a day, 1 GiB stored. So the bank is kept in **chunks**, not o
 Each chunk records its job, site and date; a job records who asked for it. These are not corpus data,
 so they have no `corpusHistory` entries; a word moving into the lexicon is logged there as usual.
 
+## Words from a text
+
+A text on this PC (a book, a translation, documents) goes into the bank the same way: only new,
+unique words, and nothing of the text itself.
+
+```sh
+pnpm bank-text data/sources/dv.divehi.txt --source tanzil.net/dv.divehi --dry-run   # counts and a sample
+pnpm bank-text data/sources/dv.divehi.txt --source tanzil.net/dv.divehi             # saves
+```
+
+`--source` names where the words came from; it shows on the review screen and in each lexicon
+entry made from them. The run is a finished job in the Word bank tab ("pages" = lines). A Thaana
+word right after a word in Arabic letters is its ending (`عالم ތަކުގެ`) and is left out. Texts go
+in `data/sources/`, which git ignores: a text's licence may not allow sharing it, even when its
+words may be collected.
+
+- **2026-11-22: the Dhivehi Quran translation** (Office of the President of Maldives, `dv.divehi`
+  from tanzil.net, text of 2022-05-03): 6,236 verses, 16,223 new words. Tanzil's terms allow
+  non-commercial use, so the text stays on the PC; only the words are kept.
+
 ## What is stored
 
 Only new words: per word the site and date it was first found, its spelling issues and fold key;

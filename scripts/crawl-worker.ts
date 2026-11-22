@@ -10,16 +10,16 @@
 // the site can stop a job and resume it later (where it stands is kept in data/wordbank/jobs/).
 // Writes with firebase-admin, so the rules do not apply: the key never enters the repo (secrets/).
 import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
-import { cert, initializeApp } from 'firebase-admin/app'
-import { FieldValue, getFirestore, type DocumentReference } from 'firebase-admin/firestore'
+import { FieldValue, type DocumentReference } from 'firebase-admin/firestore'
 import { canonicalUrl, htmlText } from '../src/core/crawl.ts'
-import { bankValue, checkWord, extractWords, planChunks } from '../src/core/words.ts'
+import { bankValue, checkWord, extractWords } from '../src/core/words.ts'
+import { addChunkWrites, DEFAULT_KEY, loadKnown as loadKnownFrom, openCorpus, type Known } from './bank-store.ts'
 import { crawl, type CrawlState } from './crawler.ts'
 
 /* ------------------------------------------------------------------ arguments */
 
 const args = process.argv.slice(2)
-let keyPath = 'secrets/corpus-service-account.json'
+let keyPath = DEFAULT_KEY
 let delayMs = 1500
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--key') keyPath = args[++i] ?? ''
@@ -29,46 +29,18 @@ for (let i = 0; i < args.length; i++) {
     process.exit(2)
   }
 }
-if (!existsSync(keyPath)) {
-  console.error(`no service-account key at ${keyPath}: see docs/WORDBANK.md, "Crawling from the site"`)
-  process.exit(2)
-}
 if (!Number.isFinite(delayMs) || delayMs < 500) delayMs = 1500
-
-const key = JSON.parse(readFileSync(keyPath, 'utf8')) as { project_id?: string }
-if (key.project_id !== 'kd-dhivehi-corpus') {
-  console.error(`the key is for project ${key.project_id ?? '?'}, not kd-dhivehi-corpus`)
-  process.exit(2)
-}
-const db = getFirestore(initializeApp({ credential: cert(keyPath) }))
+const db = openCorpus(keyPath)
 
 /* ------------------------------------------------------------------ known words */
 
 // Every word the corpus already has: the lexicon's words and their dialect forms, and the bank.
 // The bank is read chunk by chunk (one read per CHUNK_MAX words), and each job's latest chunk is
 // remembered so its new words go on filling it.
-const known = new Set<string>()
-const openChunk = new Map<string, { n: number; count: number }>() // jobId → its latest chunk
+let bank: Known = { words: new Set(), openChunk: new Map() }
+const known = { has: (w: string) => bank.words.has(w), add: (w: string) => bank.words.add(w) }
 async function loadKnown() {
-  const [words, forms, bank] = await Promise.all([
-    db.collection('corpusWords').select('thaana').get(),
-    db.collectionGroup('forms').select('thaana').get(),
-    db.collection('wordbank').get(),
-  ])
-  for (const d of [...words.docs, ...forms.docs]) {
-    const t = String(d.get('thaana') ?? '').normalize('NFC').trim()
-    if (t) known.add(t)
-  }
-  let inBank = 0
-  for (const d of bank.docs) {
-    const map = (d.get('words') ?? {}) as Record<string, string>
-    for (const w of Object.keys(map)) known.add(w)
-    inBank += Object.keys(map).length
-    const jobId = String(d.get('jobId') ?? '')
-    const n = Number(d.get('n') ?? 0)
-    if (jobId && n >= (openChunk.get(jobId)?.n ?? 0)) openChunk.set(jobId, { n, count: Object.keys(map).length })
-  }
-  console.log(`known: ${known.size} words (${words.size} lexicon words, ${forms.size} forms, ${inBank} in the bank in ${bank.size} chunks)`)
+  bank = await loadKnownFrom(db)
 }
 
 /* ------------------------------------------------------------------ where a job stands (local) */
@@ -130,13 +102,7 @@ async function runJob(ref: DocumentReference, job: Job) {
   const pendingValue = new Map<string, string>()
   const flush = async (progress: Record<string, unknown>) => {
     const batch = db.batch()
-    for (const plan of planChunks(id, openChunk.get(id) ?? null, pending)) {
-      const words = Object.fromEntries(plan.words.map((w) => [w, pendingValue.get(w) as string]))
-      const chunk = db.collection('wordbank').doc(plan.id)
-      if (plan.fresh) batch.create(chunk, { jobId: id, n: plan.n, site, count: plan.words.length, words, createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp() })
-      else batch.set(chunk, { count: FieldValue.increment(plan.words.length), words, updatedAt: FieldValue.serverTimestamp() }, { merge: true })
-      openChunk.set(id, { n: plan.n, count: (plan.fresh ? 0 : (openChunk.get(id)?.count ?? 0)) + plan.words.length })
-    }
+    addChunkWrites(db, batch, bank, id, site, new Map(pending.map((w) => [w, pendingValue.get(w) as string])))
     batch.update(ref, { ...progress, updatedAt: FieldValue.serverTimestamp() })
     await batch.commit()
     pending = []
